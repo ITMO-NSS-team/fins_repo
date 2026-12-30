@@ -1,0 +1,44 @@
+[flow] determining system 403 x 60 (1 s; null space 0 s): dimension 14; projectable 14 (projection onto (x, y, t, c) of rank 11), vertical 3, decaying-compatible 6 (projection of rank 6)
+  smallest singular values (rows normalised): 0.0e+00 8.0e-36 1.5e-19 2.5e-18 1.0e-17 1.3e-17 1.7e-17 2.0e-17 2.5e-17 2.9e-17 5.1e-17 5.6e-17 7.4e-17 8.3e-17 7.5e-02 1.3e-01 1.4e-01 1.5e-01 1.9e-01 1.9e-01 2.1e-01 2.2e-01 2.4e-01 2.5e-01
+  basis (reduced echelon form):
+    d_x
+    x d_x + y d_y + 2*psi d_psi
+    y d_x - x d_y
+    t d_x - y d_psi
+    t*y d_x - t*x d_y + (-(x**2 + y**2)/2) d_psi
+    t**2 d_x - 2*t*y d_psi
+    d_y
+    t d_y + x d_psi
+    t**2 d_y + 2*t*x d_psi
+    d_t
+    t d_t - psi d_psi
+    d_psi
+    t d_psi
+    t**2 d_psi
+  projectable basis:
+    d_x
+    x d_x + y d_y + 2*psi d_psi
+    y d_x - x d_y
+    t d_x - y d_psi
+    t*y d_x - t*x d_y + (-(x**2 + y**2)/2) d_psi
+    t**2 d_x - 2*t*y d_psi
+    d_y
+    t d_y + x d_psi
+    t**2 d_y + 2*t*x d_psi
+    d_t
+    t d_t - psi d_psi
+    d_psi
+    t d_psi
+    t**2 d_psi
+  vertical basis:
+    d_psi
+    t d_psi
+    t**2 d_psi
+  decaying-compatible basis:
+    d_x
+    x d_x + y d_y + 2*psi d_psi
+    y d_x - x d_y
+    d_y
+    d_t
+    t d_t - psi d_psi
+  named fields in the algebra: d_x: yes, d_y: yes, d_t: yes, rotation: yes, S: yes, D1 = t d_t - psi d_psi: yes, D2 = x d_x + y d_y + 2 psi d_psi: yes, boost_x = t d_x - y d_psi: yes, boost_y = t d_y + x d_psi: yes, accel_x = t^2 d_x - 2 t y d_psi: yes, accel_y = t^2 d_y + 2 t x d_psi: yes, frame = t rotation + (x^2 + y^2)/2 d_psi: yes, frame' = t rotation - (x^2 + y^2)/2 d_psi: no, d_psi: yes, t d_psi: yes, t^2 d_psi: yes

@@ -1,0 +1,47 @@
+{
+ "verdicts": {
+  "NP0": {
+   "text": "A81's refinement count r* = 3 for KdV and BO",
+   "met": true,
+   "detail": "10/10",
+   "failed": []
+  },
+  "NP1": {
+   "text": "BO multipliers: own count 4 at weights 0-3 = cosymmetry count; missing < 1e-6 (reference, densities); Helmholtz < 1e-6",
+   "met": true,
+   "detail": "10/10",
+   "failed": []
+  },
+  "NP2": {
+   "text": "shares of D_x Lambda >= 1 - 1e-9 (BO weights 1-3, KdV ranks 2, 4, 6), the constant a Casimir",
+   "met": true,
+   "detail": "10/10",
+   "failed": []
+  },
+  "NP3": {
+   "text": "BO weight-1 operator D_x: other coefficients < 1e-6, next eigenvalue > 1e-2",
+   "met": true,
+   "detail": "10/10",
+   "failed": []
+  },
+  "NP4": {
+   "text": "KdV weight-3 operator (1/2) u_x + u D + (1/4) D^3: coefficient error < 1e-6, next eigenvalue > 1e-2",
+   "met": true,
+   "detail": "10/10",
+   "failed": []
+  }
+ },
+ "missing": [],
+ "seeds": [
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121
+ ]
+}

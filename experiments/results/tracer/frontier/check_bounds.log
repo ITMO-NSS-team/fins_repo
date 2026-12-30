@@ -1,0 +1,10 @@
+psi f0: b 0.001: lb/ex 0.999, ub/ex 1.010; b 0.0079: lb/ex 0.999, ub/ex 1.011; b 0.063: lb/ex 0.998, ub/ex 1.010; b 0.5: lb/ex 1.000, ub/ex 1.020; b 4: lb/ex 0.997, ub/ex 1.019; b 32: lb/ex 0.996, ub/ex 1.030
+psi f1: b 0.001: lb/ex 0.999, ub/ex 1.009; b 0.0079: lb/ex 0.999, ub/ex 1.009; b 0.063: lb/ex 0.999, ub/ex 1.010; b 0.5: lb/ex 1.000, ub/ex 1.017; b 4: lb/ex 0.999, ub/ex 1.013; b 32: lb/ex 1.000, ub/ex 1.005
+psi f2: b 0.001: lb/ex 1.000, ub/ex 1.008; b 0.0079: lb/ex 0.999, ub/ex 1.012; b 0.063: lb/ex 1.000, ub/ex 1.025; b 0.5: lb/ex 0.999, ub/ex 1.014; b 4: lb/ex 0.998, ub/ex 1.023; b 32: lb/ex 1.000, ub/ex 1.077
+energy f0: b 0.001: lb/ex 0.995, ub/ex 1.002; b 0.0079: lb/ex 1.000, ub/ex 1.002; b 0.063: lb/ex 1.000, ub/ex 1.001; b 0.5: lb/ex 1.000, ub/ex 1.004; b 4: lb/ex 0.999, ub/ex 1.016; b 32: lb/ex 1.000, ub/ex 1.005
+energy f1: b 0.001: lb/ex 0.995, ub/ex 1.002; b 0.0079: lb/ex 1.000, ub/ex 1.001; b 0.063: lb/ex 1.000, ub/ex 1.018; b 0.5: lb/ex 0.999, ub/ex 1.007; b 4: lb/ex 0.999, ub/ex 1.012; b 32: lb/ex 0.999, ub/ex 1.039
+energy f2: b 0.001: lb/ex 0.996, ub/ex 1.002; b 0.0079: lb/ex 1.000, ub/ex 1.003; b 0.063: lb/ex 1.000, ub/ex 1.021; b 0.5: lb/ex 0.998, ub/ex 1.018; b 4: lb/ex 1.000, ub/ex 1.015; b 32: lb/ex 1.000, ub/ex 1.001
+enstrophy f0: b 0.001: lb/ex 0.994, ub/ex 1.001; b 0.0079: lb/ex 0.999, ub/ex 1.009; b 0.063: lb/ex 0.999, ub/ex 1.009; b 0.5: lb/ex 0.999, ub/ex 1.007; b 4: lb/ex 1.000, ub/ex 1.016; b 32: lb/ex 0.999, ub/ex 1.010
+enstrophy f1: b 0.001: lb/ex 0.995, ub/ex 1.001; b 0.0079: lb/ex 0.999, ub/ex 1.008; b 0.063: lb/ex 0.999, ub/ex 1.007; b 0.5: lb/ex 0.999, ub/ex 1.008; b 4: lb/ex 1.000, ub/ex 1.013; b 32: lb/ex 1.000, ub/ex 1.004
+enstrophy f2: b 0.001: lb/ex 0.996, ub/ex 1.001; b 0.0079: lb/ex 1.000, ub/ex 1.007; b 0.063: lb/ex 0.999, ub/ex 1.010; b 0.5: lb/ex 0.999, ub/ex 1.020; b 4: lb/ex 0.999, ub/ex 1.010; b 32: lb/ex 0.998, ub/ex 1.017
+all bounds hold

@@ -1,0 +1,12 @@
+seed0_beta0.0_L16.0 {'d_t': '6.1915e-09', 'rotation': '8.7419e-03', 'S': '8.4240e-03', 'heat boost': '9.0086e-02'}
+seed0_beta0.5_L16.0 {'d_t': '1.5884e-08', 'rotation': '3.1841e-02', 'S': '5.1305e-02', 'heat boost': '9.0463e-02'}
+seed0_beta0.0_L24.0 {'d_t': '6.4096e-09', 'rotation': '1.7333e-03', 'S': '3.4798e-03', 'heat boost': '9.0340e-02'}
+seed0_beta0.5_L24.0 {'d_t': '1.7648e-08', 'rotation': '3.1087e-02', 'S': '5.2004e-02', 'heat boost': '9.0925e-02'}
+seed0_beta0.0_L32.0 {'d_t': '6.4681e-09', 'rotation': '5.4951e-04', 'S': '1.9294e-03', 'heat boost': '9.0355e-02'}
+seed0_beta0.5_L32.0 {'d_t': '1.8387e-08', 'rotation': '3.0828e-02', 'S': '5.2725e-02', 'heat boost': '9.1038e-02'}
+seed1_beta0.0_L16.0 {'d_t': '1.1357e-09', 'rotation': '3.9047e-03', 'S': '1.2135e-02', 'heat boost': '5.5600e-02'}
+seed1_beta0.5_L16.0 {'d_t': '1.7268e-09', 'rotation': '1.2316e-02', 'S': '1.5687e-02', 'heat boost': '5.7553e-02'}
+seed1_beta0.0_L24.0 {'d_t': '1.2838e-09', 'rotation': '7.6232e-04', 'S': '5.5723e-03', 'heat boost': '5.6708e-02'}
+seed1_beta0.5_L24.0 {'d_t': '2.2371e-09', 'rotation': '9.4064e-03', 'S': '1.4773e-02', 'heat boost': '5.8967e-02'}
+seed1_beta0.0_L32.0 {'d_t': '1.3391e-09', 'rotation': '2.4063e-04', 'S': '3.1738e-03', 'heat boost': '5.7070e-02'}
+seed1_beta0.5_L32.0 {'d_t': '2.6269e-09', 'rotation': '8.5386e-03', 'S': '1.4876e-02', 'heat boost': '5.9424e-02'}

@@ -1,0 +1,57 @@
+== d_x: 0 nonzero coefficients
+== d_y: 0 nonzero coefficients
+== d_t: 0 nonzero coefficients
+== rot = x d_y - y d_x: 12 nonzero coefficients
+   eq1: [-aq + bq] * (P_010*P_210 | P_010*P_030 | P_020^2)
+   eq1: [-be] * (P_010)
+   eq1: [aq - bq] * (P_100*P_120 | P_100*P_300 | P_200^2)
+   eq2: [-ac + bc] * (C*P_020 | P_010*C_010)
+   eq2: [2*(kx - ky)] * (C_110)
+   eq2: [ac - bc] * (C*P_200 | P_100*C_100)
+== S = x d_x + y d_y + 2t d_t: 1 nonzero coefficients
+   eq1: [3*be] * (P_100)
+== d_c: 1 nonzero coefficients
+   eq2: [ac - bc] * (P_110)
+== c d_c: 0 nonzero coefficients
+== t d_x - y d_psi: 3 nonzero coefficients
+   eq1: [-aq - 1] * (P_120 | P_300)
+   eq2: [-ac - 1] * (C_100)
+== t d_y + x d_psi: 4 nonzero coefficients
+   eq1: [-bq - 1] * (P_030 | P_210)
+   eq1: [be] * (1)
+   eq2: [-bc - 1] * (C_010)
+== t^2 d_x - 2ty d_psi: 3 nonzero coefficients
+   eq1: [-2*(aq + 1)] * (t*P_120 | t*P_300)
+   eq2: [-2*(ac + 1)] * (t*C_100)
+== t^2 d_y + 2tx d_psi: 4 nonzero coefficients
+   eq1: [-2*(bq + 1)] * (t*P_030 | t*P_210)
+   eq1: [2*be] * (t)
+   eq2: [-2*(bc + 1)] * (t*C_010)
+== t rot + (x^2+y^2)/2 d_psi: 20 nonzero coefficients
+   eq1: [-aq + bq] * (t*P_010*P_210 | t*P_010*P_030 | t*P_020^2)
+   eq1: [-be] * (t*P_010)
+   eq1: [-bq - 1] * (x*P_030 | x*P_210)
+   eq1: [2*(aq - bq)] * (P_110)
+   eq1: [aq + 1] * (y*P_120 | y*P_300)
+   eq1: [aq - bq] * (t*P_100*P_120 | t*P_100*P_300 | t*P_200^2)
+   eq1: [be] * (x)
+   eq2: [-ac + bc] * (t*C*P_020 | t*P_010*C_010)
+   eq2: [-bc - 1] * (x*C_010)
+   eq2: [2*(kx - ky)] * (t*C_110)
+   eq2: [ac + 1] * (y*C_100)
+   eq2: [ac - bc] * (t*C*P_200 | t*P_100*C_100)
+== t rot - (x^2+y^2)/2 d_psi: 20 nonzero coefficients
+   eq1: [-2*(aq - bq)] * (P_110)
+   eq1: [-aq + bq] * (t*P_010*P_210 | t*P_010*P_030 | t*P_020^2)
+   eq1: [-be] * (t*P_010 | x)
+   eq1: [1 - aq] * (y*P_120 | y*P_300)
+   eq1: [aq - bq] * (t*P_100*P_120 | t*P_100*P_300 | t*P_200^2)
+   eq1: [bq - 1] * (x*P_030 | x*P_210)
+   eq2: [-ac + bc] * (t*C*P_020 | t*P_010*C_010)
+   eq2: [1 - ac] * (y*C_100)
+   eq2: [2*(kx - ky)] * (t*C_110)
+   eq2: [ac - bc] * (t*C*P_200 | t*P_100*C_100)
+   eq2: [bc - 1] * (x*C_010)
+== d_psi: 0 nonzero coefficients
+== t d_psi: 0 nonzero coefficients
+== t^2 d_psi: 0 nonzero coefficients

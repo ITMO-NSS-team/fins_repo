@@ -1,0 +1,47 @@
+[f] determining system 1817 x 105 (5 s; null space 0 s): dimension 15; projectable 15 (projection onto (x, y, t, c) of rank 12), vertical 3, decaying-compatible 7 (projection of rank 7)
+  smallest singular values (rows normalised): 0.0e+00 3.4e-18 4.5e-18 8.1e-18 1.2e-17 1.3e-17 2.2e-17 2.6e-17 3.6e-17 4.7e-17 5.5e-17 5.8e-17 7.5e-17 1.2e-16 1.3e-16 4.3e-02 5.6e-02 8.1e-02 8.7e-02 8.7e-02 8.7e-02 8.8e-02 8.8e-02 8.8e-02
+  basis (reduced echelon form):
+    d_x
+    x d_x + y d_y + 2*t d_t
+    y d_x - x d_y
+    t d_x - y d_psi
+    t*y d_x - t*x d_y + (-(x**2 + y**2)/2) d_psi
+    t**2 d_x - 2*t*y d_psi
+    d_y
+    t d_y + x d_psi
+    t**2 d_y + 2*t*x d_psi
+    d_t
+    d_psi
+    t d_psi
+    t**2 d_psi
+    d_c
+    c d_c
+  projectable basis:
+    d_x
+    x d_x + y d_y + 2*t d_t
+    y d_x - x d_y
+    t d_x - y d_psi
+    t*y d_x - t*x d_y + (-(x**2 + y**2)/2) d_psi
+    t**2 d_x - 2*t*y d_psi
+    d_y
+    t d_y + x d_psi
+    t**2 d_y + 2*t*x d_psi
+    d_t
+    d_psi
+    t d_psi
+    t**2 d_psi
+    d_c
+    c d_c
+  vertical basis:
+    d_psi
+    t d_psi
+    t**2 d_psi
+  decaying-compatible basis:
+    d_x
+    x d_x + y d_y + 2*t d_t
+    y d_x - x d_y
+    d_y
+    d_t
+    d_c
+    c d_c
+  named fields in the algebra: d_x: yes, d_y: yes, d_t: yes, rotation: yes, S: yes, D1 = t d_t - psi d_psi: no, D2 = x d_x + y d_y + 2 psi d_psi: no, boost_x = t d_x - y d_psi: yes, boost_y = t d_y + x d_psi: yes, accel_x = t^2 d_x - 2 t y d_psi: yes, accel_y = t^2 d_y + 2 t x d_psi: yes, frame = t rotation + (x^2 + y^2)/2 d_psi: yes, frame' = t rotation - (x^2 + y^2)/2 d_psi: no, d_psi: yes, t d_psi: yes, t^2 d_psi: yes, d_c: yes, c d_c: yes, c^2 d_c: no

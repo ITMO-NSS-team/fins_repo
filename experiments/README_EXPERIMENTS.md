@@ -14,6 +14,13 @@ wording of their date; where it differs from the paper:
 - *PDE paper*, *paper_pde*, *the paper* with a section or table number: earlier drafts; numbering refers to those
   drafts. *The paper's own grid* and *Section 6 of the paper* (vision) refer to the earlier conference version.
 
+Experiment IDs 73-86 exist in two lines that ran in parallel from commit f9c3057 and were merged on 09.11.2026
+(branch integration): line A (partially observed flows, emulator audit, generalised symmetries; exp73-exp82) and line D
+(conservation laws; exp73-exp86). Script names differ (exp81_nonlocal_jets.py is A81, exp81_twopencil.py is D81); in
+this log and in the papers an ID is written with its line, A73-A82 and D73-D86, where the bare number is ambiguous.
+Entries written before the merge keep the bare number of their own line. To keep new numbers apart without
+coordination, line D continues from exp87 and line A from exp101.
+
 The first block below (exp1-exp14) tests the earlier conference version: whether its Proposition 1 holds, whether its
 ground-truth algebras hold on the periodic setup, and whether its main result is overstated. It ran CPU-only with
 torch 2.13 and numpy/scipy; without `neuraloperator`, `make_fno` falls back to `SimpleFNO2d`. Experiments 1-4 and 8
@@ -181,6 +188,98 @@ experiments/
                                  by determining equation + windowed JVP
   exp14_nonlinear_breaking.py    eps^2 detection law on a nonlinear operator
                                  (forced Burgers)
+  -- line D (conservation laws; D73-D86) --
+  jets.py                        jet calculus (sympy, exact): D_x, Euler
+                                 operator, D_t along u_t = F, Hereman's rank
+                                 grading, the quotient by total derivatives,
+                                 symbolic densities and fluxes (scoring)
+  nljets.py                      densities with H u factors (torch): the
+                                 quotient read from autograd gradients;
+                                 alpha != 1: G = H Lambda^(alpha - 1)
+  conslaw.py                     functionals on padded grids, the
+                                 conservation pencil, own count, graded
+                                 readout, scores, weak-form fluxes, noise
+                                 low-pass and lag-difference pencil, weak-
+                                 form pencil in time, noise detection, the
+                                 variance-ratio count (pooled; per
+                                 trajectory: development only; two cuts;
+                                 the shallow pencil's guarded count; the
+                                 weak-form white-noise test and check)
+  cosym.py                       multipliers by adjoint transport (VJPs)
+  kdv.py                         KdV and Burgers by full-circle ETDRK4
+  bbm.py                         BBM by full-circle ETDRK4 (humps data)
+  exp73_conservation.py          conserved densities (exact flow or a
+                                 learned stepper) and the ported baselines
+  exp73_steppers.py              KdV steppers on kdv.py's data (exp39 recipe)
+  exp74_multipliers.py           multipliers and their pairing with exp46's
+                                 symmetries (Noether operators)
+  exp75_two_stage.py             weak SINDy, then the identified equation's
+                                 conservation laws (Hereman's condition);
+                                 audit of a stepper by the same route
+  exp76_ablation.py              ablations of the pencil: normaliser, count
+                                 rule, readout (saved pencils); the class
+                                 without the quotient
+  exp76_summary.py               tables and verdicts of exp75 and exp76
+  (exp77: exp73 --weak, the weak-form pencil, conslaw.pencil_weak)
+  exp78_noisecount.py            noise-aware count on exp73 --auto-denoise --save-series runs, verdicts NC1-NC7
+  exp79_summary.py               BBM, outside the symbolic-regression
+                                 library: tables and verdicts BB1-BB8
+  exp79_lead.py                  Tang et al.'s leading-term fit with a
+                                 degree filtration (BBM, no grading)
+  exp80_twocut.py                two-cut noise-aware count on exp73
+                                 --shallow-factor runs, verdicts TC1-TC6
+  exp81_twopencil.py             two-pencil noise-aware count on the same
+                                 runs, verdicts TP1-TP6
+  exp82_weakcheck.py             the two-pencil count with a weak-form
+                                 check at the shallow cut, verdicts TW1-TW7
+  exp83_raised.py                global vs per-trajectory raised cut
+                                 under exp82's count, verdicts RC1-RC6
+  exp84_owncut.py                the method with the per-trajectory cut
+                                 (own plateau), verdicts RO1-RO6
+  exp85_exact.py                 exp82's count with exact nulls (Imhof),
+                                 rescoring and verdicts EX1-EX3
+  neural_cons.py                 PyTorch ports of ConservNet, ConCerNet,
+                                 COMET, FINDE and neural deflation
+  exp86_neural.py                neural baselines on the pencil's data:
+                                 runs, K sweeps, scoring, verdicts NB1-NB4
+  colab/FINS_nb16_neural_baselines_colab.ipynb
+                                 the exp86 grid on a Colab GPU
+  exp87_integrable.py            conservation laws of A81's eight equations
+                                 (A81's solver), the refinement count, the
+                                 joint fingerprint with A81, verdicts IN0-IN3
+  exp88_noether.py               BO multipliers in A81's nonlocal class and
+                                 Noether pairings (BO, KdV) at A81's
+                                 refinement count, verdicts NP0-NP4
+  exp89_deep_bo.py               BO one level deeper: mixed class (factors
+                                 times G of a product), fifth multiplier,
+                                 K5, pairing, fifth density, DH0-DH5
+  exp89_posthoc.py               exp89 post hoc: A81's floor at 1e-13, the
+                                 multiplier count with the graded checks
+  exp90_ladder.py                the joint fingerprint through learned
+                                 steppers on an accuracy ladder (data and
+                                 budget scaled together), verdicts E0-E6
+  colab/FINS_nb20_emulator_ladder_colab.ipynb
+                                 the exp90 ladder on a Colab GPU
+  exp91_ladder64.py              exp90's ladder with float64 steppers, E0-E7
+  colab/FINS_nb21_ladder64_colab.ipynb
+                                 the exp91 ladder on a Colab GPU
+  exp92_tangent.py               exp91's ladder with tangent-supervised
+                                 steppers (perturbed simulator pairs), E0-E8
+  colab/FINS_nb22_tangent_colab.ipynb
+                                 the exp92 ladder on a Colab GPU
+  -- line A (hidden variables, emulator audit, generalised symmetries; A73-A82) --
+  exp73_projected_algebra.py     point symmetries of the (psi, c) system and the observed algebra
+  exp74_two_stage_qc.py          equal-access two-stage rows on (q, c) and on c alone
+  exp75_lcurve.py                L-curve of the best hidden lift (CGLS path)
+  exp76_beta_tracer.py           the tracer on the beta-plane, simulator arm
+  exp77_lift_frontier.py         certified budget frontier of the hidden lift (Golub-Kahan, duality bound)
+  exp78_latent_control.py        the latent model without a flow (negative control), encoder-consistent readout
+  exp79_consequence.py           augmentation by the observed vs the heat-closure algebra
+  exp80_passive_latent.py        passive latent model with a bottleneck on long rollouts; zdiag, verdicts PL0-PL8
+  exp81_nonlocal_jets.py         generalised and nonlocal symmetries through the exact solver, refinement rule, J0-J7
+  exp82_learned_jets.py          the same through learned 1-D steppers (float64-clean FNO), eta, Weyl, L0-L5
+  colab/FINS_nb15_latent_control_colab.ipynb ... FINS_nb19_learned_jets_colab.ipynb
+                                 A78, A79, A80 (development, registered), A82 on a Colab GPU
   (two patch files, since merged into pde/ground_truth.py and
    pde/method_fins.py and removed)
   results/*.csv                  outputs of these runs
@@ -912,6 +1011,3329 @@ correction -- a spacing bug, a degeneracy penalty, an anchor that no longer
 pins the deflated norm, a scale-invariant normalisation -- and none injects
 symmetry knowledge. The progression v1 -> v2 -> v3, each step diagnosed
 before it was applied, is the method section the revision should tell.
+
+**Merge of lines A and D (09.11.2026; branch integration).**
+Line D arrived as fins_conservation.bundle (tip bf7fe13, prerequisite f9c3057; verified, fetched into
+refs/remotes/d/conservation) and fins_repo_full.zip (byte-identical to the bundle tip, 3250 files). Merged into line A's
+tip 5f41bab with --no-ff.
+- The trees are disjoint apart from two files: README_EXPERIMENTS.md (both lines prepended their log at the same place;
+  merged by hand into the two blocks below, and every non-empty line of either version is present) and
+  paper_figures/make_fig_method.py (changed in A only; A's version kept). Every other file of the merged tree is
+  byte-identical to its tip. Neither line modifies a module the other imports, and line D's new modules (jets, nljets,
+  conslaw, cosym, kdv, bbm, neural_cons) shadow no import of line A.
+- Line A re-checked in the merged tree: A80's verdicts, A81's and A82's summaries recomputed from the stored runs are
+  identical to the stored files; a live A81 run (bo, seed 0) is bit-identical to its development output. Line D's
+  scripts were not run here (code from another session's bundle); a smoke run of D73 and D85 in line D's session on
+  this branch is the matching check.
+- Points where A81-A82 meet line D (notes, no code changed; paper A, A73-A80, is a separate line with no dependence
+  on line D):
+  - A81's refinement rule counts symmetries without the equation (24/24); D74's Noether pairing used the true dimension
+    (exp46's own count 2, 2, 3) and can be registered with it.
+  - BO: D73 has its densities, A81 its generalised symmetries in a nonlocal class with G = H (K4 at round-off); D_x of
+    BO's multipliers in A81's span is a data-driven Noether pairing for a nonlocal equation.
+  - neuralop 2.0's SpectralConv returns complex64 whatever the input: JVPs and VJPs through D's steppers (exp39 recipe,
+    D73) are single precision in the spectral layers; A82's Stepper is float64-clean.
+  - D's kdv.py (full-circle ETDRK4) replaces pde/data_generation's KdV solver for D; A81 uses exp46's integrating-factor
+    RK4 and is not affected by that solver's contour error.
+- Line D in the merged tree (12.11.2026, line D's session): the 11.11 integration bundle (tip c1f5bab, with A101)
+  fetched, line D's later commits (exp86's results, conservation 3efb7f6) merged into it (the log by hand: exp86's
+  results at the top of line D's block, the 23:50 Note in its pre-registration; every non-empty line of both sides
+  present). Smoke check: D73 rerun on the registered KdV and BO runs of seed 42 (data seed 1042) gives pencils, spectra
+  and eigenvectors bit-identical to the stored npz (N, D, lam, V, Vt), and KdV's fluxes equal; the stored json differ
+  only in the scoring fields corrected after those runs (missing, containment; their registered computation is
+  conslaw.missing_unscaled) and in option fields added since. D85's exact recount of three registered runs (seed 102:
+  KdV 1e-3, BO and KS 1e-2) equals the stored exact_posthoc.json records field for field.
+
+### Branch A: partially observed flows and emulator audit (A73-A80); nonlocal generalised symmetries (A81-A82)
+
+Branch direction-a-hidden-tracer; newest first. Two topics ran on this branch and are not one paper: A73-A80 (hidden
+variables, emulator audit; paper A; claude/brief_A_hidden_variables_emulators.md, claude/FINS_A_gpu_plan.md) and
+A81-A82 (generalised and nonlocal symmetries, integrability; closer to line D and a nonlocal-PDE paper;
+claude/FINS_generalised_symmetries_81_82.md).
+
+#### A102: robustness of A101's balance laws to measurement noise and temporal thinning
+
+**A101 robustness (exp102) -- development and pre-registration (19.11.2026; development on seeds 1003-1004;
+predictions R0, T2, T4 and N1-N3 for fresh seeds 47-51, notebook 23, written before any run on them).**
+Duplication check: D77-D86 corrupt one-dimensional conservation data; exp48 tests noise/thinning for symmetry
+discovery; A69-A80 contain no measurement-noise or temporal-thinning arm for the tracer. A102 instead corrupts the
+2D tracer's density-production balance pencil, including its accumulated Simpson production and clean-metric scoring.
+Question: does A101's hidden-flow information survive acquisition corruption, and which parts survive: the counts, the
+spans, the first broken balance's ordering, or only its dose response?
+Method (exp102_balance_robust.py): one simulation per (a, seed), a = 0, 0.25, 0.5, 1, produces five conditions:
+clean, i.i.d. Gaussian noise 1e-3 and 1e-2, and every second or fourth snapshot. Noise is scaled by each clean
+trajectory's standard deviation; the same standardised draw is used at both levels and every flow for that seed.
+Thinning preserves the physical window and start spacing (K and every divided by the factor, dt multiplied by it).
+No filtering, lag correction or weak-form repair is used. Each condition is scored in its own D and in the clean D;
+missing_clean prevents the noisy metric from hiding contamination. Raw functional series can be saved for an audit,
+but the registered notebook saves JSON and logs.
+Development:
+- A small smoke run's clean arm equals exp101 bit for bit: conservation and balance eigenvalues, counts and missing.
+  Its small ensemble is not a scientific result.
+- At 64^2, 16 trajectories, 65 snapshots (seeds 1003-1004), clean and thinned spans retain the expected broad
+  behaviour, but counts can fail at weak flow or thin 4. Thin 4's with-flow missing_clean values are 0.006-0.027 and
+  lam4/lam3 is 102-208 at the three nonzero flows. Hence thinning verdicts concern spans, ordering and dose, not the
+  fragile clean count.
+- Noise gives a different answer. At 1e-3 the no-flow span's missing_clean is 1.6e-4 on the development seed, while
+  the with-flow spans are 0.953-0.982 and the own balance count is 13 against the truth 3. At 1e-2 the with-flow own
+  count is 1 and missing_clean is 0.953-1.006. Nevertheless lam4 increases over a = 0.25, 0.5, 1 at both noise levels
+  on the development flow seed. The raw pencil can therefore retain an amplitude signal while failing to recover the
+  closed balance span. This motivates separate noise verdicts rather than a claim of general noise robustness.
+Pre-registration (full A101 settings, 128^2, 64 trajectories, 129 snapshots, seeds 47-51):
+- R0: fresh clean data reproduce A101's count/span/separation checks: mass at every a, 13 balances at a = 0 and 3 at a > 0,
+  clean-metric missing < 1e-3, lam4/lam3 >= 1e4 at a > 0 (20/20 rows).
+- T2, T4: at every a, clean-metric balance and mass missing < 0.05; at a > 0, lam4/lam3 > 10; lam4 strictly increases
+  over a = 0.25, 0.5, 1 on at least 4/5 seeds. No own-count requirement (20/20 rows per condition).
+- N1: lam4 strictly increases over the three nonzero flows on at least 4/5 seeds at each noise level.
+- N2: at 1e-3 the no-flow balance span has missing_clean < 0.05 on at least 4/5 seeds; the mass span has
+  missing_cons_clean < 0.05 at every flow and both noise levels (40/40 flow-noise-seed rows).
+- N3: a deliberately demanding span test at 1e-3: all three with-flow balances have missing_clean < 0.2 on every
+  nonzero flow and seed. Development predicts that this may fail; a failure limits law recovery, not the N1 dose signal.
+  At 1e-2 counts and spans are reported descriptively, without a robustness claim.
+Commands: notebook 23 (`FINS_nb23_balance_robust_colab.ipynb`); per (a, seed)
+`python exp102_balance_robust.py run --flow <a> --seed <s> --save <runs>/a<a>_s<s>`, then
+`python exp102_balance_robust.py summary --runs <runs> --seeds 47,48,49,50,51 --save <stem>`.
+
+**A101 robustness (exp102) -- results and implementation correction (19.11.2026; notebook 23, seeds 47-51).**
+Runs: `results/balance102/reg/` (100 condition JSON and completion markers) and
+`results/balance102/summary102.json`. All 20 simulations completed. Verdicts: R0, T2, T4 and N1-N3 all MET.
+R0 is 20/20; T2 and T4 are each 20/20 with strictly increasing lam4 on 5/5 seeds; N1 holds on 5/5 at each noise
+level; N2 holds for no-flow on 4/5 and for mass on 40/40 rows; N3 holds on 15/15. At 1e-2 noise the with-flow own
+count is 2 while clean-metric missing remains 7.8e-4 to 7.2e-2 at a=0.25, 2.1e-4 to 5.1e-3 at a=0.5 and
+4.3e-5 to 2.4e-4 at a=1. The first broken balance increases with a on 5/5 at every condition; its a=1 over a=0.25
+ratio is 48.6-73.9 at 1e-3 and 4.65-16.0 at 1e-2. Hence the amplitude signal and span are more robust than the count.
+Implementation note: the first notebook's completion check used a:g and therefore looked for a0/a1 instead of
+a0.0/a1.0, producing a false NOT YET for those ten runs; the summary cell used --out where the CLI requires --save.
+Both are corrected in the notebook. The bug affected only status reporting and the summary call, never the saved
+scientific records or the independently recomputed verdicts. No simulation was rerun because of it.
+
+#### A101: conservation and balance laws of the observed tracer, from snapshots alone (bridge between paper A and line D)
+
+**Balance laws of a tracer observed without its flow (exp101) -- results (11.11.2026; CPU, two threads; seeds 42-46,
+20 runs, about 4 minutes each).**
+Runs: runsA/reg101 of this container (json and npz with the raw functional series); results/balance101/reg/ (json,
+logs), summary101.json and summary101.log. Verdicts: B0-B5 all MET.
+- B0: 13 densities and 44 productions modulo total derivatives in every run; the heat closure's productions in the
+  class to 4.9e-15.
+- B1: the conservation pencil counts one law at every a, int c (missing <= 1.1e-15); the next eigenvalue is 1.2e-2 to
+  3.8e-2 with and without the flow.
+- B2: with no flow 13 closed balances on 5/5 seeds, the largest 6.4e-13 to 1.2e-12, the next 1.2e-2 to 2.2e-2 (ratio
+  9.7e9 to 2.2e10), missing against the heat closure's balances 9.5e-12 to 5.5e-11.
+- B3: with the flow 3 closed balances on 15/15 runs (int c, int c^2, int c^3; missing 1.9e-14 to 2.4e-12), the third at
+  1.3e-15 to 4.7e-15.
+- B4: the first broken balance over the third closed one: 3.1e6 to 5.1e6 at a = 0.25, 1.9e7 to 3.8e7 at 0.5, 8.7e7 to
+  3.6e8 at 1.
+- B5: the first broken balance at a = 0.25, 0.5, 1: 3.1e-6 to 5.1e-6, 1.9e-5 to 3.8e-5, 8.7e-5 to 3.6e-4; it rises
+  with a on every seed, 21, 54, 76, 50, 69 times from 0.25 to 1 (seed 42 the closest to the registered 16).
+Not registered: the first broken direction's density mixes c^2 and c^3 with c c_x^2, c c_y^2 and the quadratic
+gradients on every run (c^2 and c^3 among its five largest coefficients on 15/15): the balance the flow breaks least
+is a correction of the int F(c) family, not a pure gradient density.
+Independent check (11.11.2026; a separate agent's own code on the raw functional series, numpy, scipy and exact
+fractions, no repository code; scratchpad, not in the repository): B0-B5 MET, equal to summary101.json. Its quotient
+is derived both symbolically (its own 2D Euler operator: ranks 13 and 44) and from the data; the heat productions as
+kappa E(rho) Lap c. Theoretical laws read directly: int c 3e-32 at every a; the 13 heat balances at a = 0 at most
+5.5e-13 each (2.2e-12 over their span); the balances of int c, c^2, c^3 at a > 0 at most 1.0e-15; the ten gradient
+densities' heat balances at a > 0 4.4e-5 to 0.19; nothing beyond the three closes with the flow and nothing of the 13
+breaks without it. Corrections to the pre-registration's wording (no verdict depends on them): "windows of 32
+snapshots" are windows of 32 lags (33 snapshots), and both normaliser blocks are averaged over the window-start
+states (7 per trajectory), not all snapshots; with the literal reading the eigenvalues move by up to 3 times and the
+verdicts stay (B4's smallest ratio 6.8e6, B5's ratios 20.9-79.4). B4's lam_3 is clipped at the 1e-12 floor (unclipped,
+the smallest ratio is 6.4e8). At a = 0 the 13th eigenvalue reaches 1.0e-12 and 1.2e-12 on seeds 45 and 46: a count
+below the floor would give 12 there; the ratio count is unaffected (gap 1e10). B5's weakest seed (42) is 21 against
+16 (development 75-100). The json keep 24 of the 57 balance eigenvalues.
+Meaning: from snapshots of c alone, with no equation and no operator, strict conservation laws are blind to the hidden
+flow (int c only, with and without it), while closed balance laws are not: with no flow c's equation is closed and all
+13 densities balance; with a flow only int F(c) keeps a closed balance and the other ten are broken by the hidden
+strain, detected at a quarter of the flow's amplitude three to five million times above the closed ones. This is the
+data-level counterpart of the observed algebra (A73): the heat closure's ten false balance laws play the role of its
+false symmetries, and the hidden flow breaks both; symmetries need an operator (A69, A80), balance laws need only
+snapshots. It also adds balance laws, not run in line D, to the pencil's repertoire.
+
+**Balance laws of a tracer observed without its flow (exp101) -- development and pre-registration (11.11.2026; CPU;
+development on data seeds 1001-1002; predictions B0-B5 for seeds 42-46 written before any run on them).**
+Question: paper A reads the hidden flow's effect on the observed tracer c through symmetries, which need an operator
+(the full system's simulator, A69, or an emulator learned from c, A80). Line D reads conservation laws from snapshots
+alone. What do c's snapshots alone say about the hidden flow, through conservation and balance laws?
+Method: exp101_tracer_balance.py, exp69's system (hidden vorticity scaled by a; data seed 6100 + s). Two pencils over
+local functionals of c, D73's drift / spread pencil re-implemented in 2D (line D's code is not imported):
+- conservation: densities of degree <= 3 in (c, c_x, c_y), 13 modulo total derivatives;
+- balance: those densities with productions of degree <= 3 in (c, its first and second derivatives), 44 modulo total
+  derivatives; (a, b) is a closed balance law iff a . I(t) - b . int_0^t S ds is constant on every trajectory (Simpson
+  over the snapshots); normaliser block diagonal: the densities' spread plus the productions' size over the window.
+- Classes modulo total derivatives from values on 384 random band-limited fields (functionals on a 2x padded grid,
+  exact for degree 3). Truth: with no flow every density with the heat closure's production (read on the random fields
+  by a directional derivative; the class holds them to 4.9e-15); with a flow int c, int c^2, int c^3 with
+  -kappa int F''(c) |grad c|^2 (the advection integrates out for an incompressible flow); a density with gradients
+  picks up -int rho_{grad c} . (grad u)^T grad c, which no production of c alone matches.
+- Count: D73's own count (largest ratio of consecutive eigenvalues) with eigenvalues clipped at 1e-12 (noise-free
+  data; D73's 1e-6 would count the weak flow's first broken balance, 7e-6 at a = 0.25 on seed 1001, as closed).
+Development (each fix in order):
+1. Rows scaled by their own rms let total derivatives (zero rows) survive the quotient (19 densities instead of 13):
+   rows are scaled by the product of their factors' rms.
+2. exp69's pyqg filter is an extra dissipation the local class cannot express; the 2/3 rule is used, with the initial
+   c projected on it (with no flow the dynamics is then exactly c_t = kappa Lap c).
+3. A normaliser built from [I; tau S] together is singular: the production class contains the densities' functionals
+   (|grad c|^2 is both), so a density and the same functional as a production cancel in it (12 null directions, the
+   heat closure's balances lost). Block diagonal instead; centred spread for densities, size for productions (a
+   production's mean drives the drift).
+4. With these: seed 1001 at 64^2 (32 trajectories): no flow 13 balances <= 5.1e-11, next 0.45, missing 0.0000; a = 1:
+   3 balances (c^3's at 2.8e-10, spatial: 9.2e-14 at 128^2), next 7.4e-4, missing 0.0000; a = 0.25, 0.5: 3, next 7.4e-6,
+   5.8e-5. Conservation: one law (int c) at every a.
+5. Halving the snapshot spacing and the substep lowers the no-flow balances 16 times (5.1e-11 -> 3.2e-12, not the
+   h^8 of Simpson and RK4 together); the broken ones double because N then summed twice the lags: N and D are now
+   averaged per drift term and per state.
+6. Seed 1002 at 128^2 (64 trajectories, the registered setting): no flow 13, ratio 7.5e9, missing 3e-11; a = 0.25: 3,
+   ratio 1.6e6, first broken 1.6e-6; a = 1: 3, ratio 1.2e8, first broken 1.2e-4; conservation 1 everywhere.
+Reading of development: strict conservation laws are blind to the hidden flow (only int c, with and without it); the
+balance laws are not: with no flow c's equation is closed and every density has a closed balance (13), with the flow
+only int F(c) keeps one (3). The flow's breaking of the other ten is read from c's snapshots alone, with no operator,
+and at a = 0.25 still a million times above the closed ones; symmetries need an operator for the same information.
+
+Pre-registration (seeds 42-46; a = 0, 0.25, 0.5, 1; 128^2, 64 trajectories, 129 snapshots, dt 0.05, 2 substeps,
+kappa 0.05, the 2/3 rule, windows of 32 snapshots every 16):
+- B0: 13 densities and 44 productions modulo total derivatives; the heat closure's productions in the class to 1e-12.
+- B1: conservation own count 1, the direction int c (missing < 1e-3), at every a (20/20).
+- B2: a = 0: balance own count 13, missing < 1e-3 against the heat closure's 13 balances (5/5).
+- B3: a > 0: balance own count 3, missing < 1e-3 against the balances of int c, int c^2, int c^3 (15/15).
+- B4: a > 0: lam_4 / lam_3 >= 1e4 (15/15).
+- B5: lam_4 rises with a over 0.25, 0.5, 1 and lam_4(1) / lam_4(0.25) >= 16 (5/5).
+Expected weak point: none of the margins is close in development (B4: 1.6e6 at the weakest flow); B5's ratio was 75
+and 100. Reported without prediction: what the first broken direction is made of; the time-refinement drop.
+Commands: `python exp101_tracer_balance.py run --flow <a> --seed <s> --save balance101/reg/a<a>_s<s>` for each pair,
+then `python exp101_tracer_balance.py summary --runs balance101/reg --seeds 42,43,44,45,46 --save <stem>`.
+
+#### A81-A82: generalised and nonlocal symmetries, integrability (not part of paper A)
+
+**exp81's test through learned 1-D steppers (exp82) -- results (09.11.2026; notebook 19, Colab A100; seeds 42-44,
+27 steppers).**
+Runs: results/learned82/ (runs/: 27 json; logs/: training and readout logs; summary82.json recomputed here from the
+json, equal to the notebook's summary82_notebook.json). Verdicts: L0 MET (207/207 levels), L1 NOT MET (4/9),
+L2 MET (3/3), L3 MET (3/3), L4 MET (18/18), L5 NOT MET (bo 0/3, fkdv 3/3).
+- The budget was not an accuracy ladder past 8000 steps. One-step error over the increment: 1.6e-3 to 6.9e-3 at 2000,
+  1.0e-3 to 2.3e-3 at 8000, 0.57e-3 to 3.4e-3 at 32000; worse at 32000 than at 8000 on 4 of 9 (bo s42 1.4e-3 -> 2.7e-3,
+  fkdv s42 1.4e-3 -> 3.4e-3, fkdv s44, bob s42). The 32000-step runs spike under the one-cycle peak (bo s42: held-out
+  4.8e-2 at step 4000; fkdv s42: 3.1e-2 at step 8000) and end with a training loss of 1e-7 to 2e-7 (relative error
+  about 4e-4) against held-out 0.6e-3 to 3.4e-3: they overfit the 1024 trajectories. Hence L1 (u_x floor at 32000 below
+  a quarter of 2000's: bo 2/3, fkdv 0/3, bob 2/3) and L5 for bo (w4's learned quotient, 32000 over 8000: 0.93, 0.62,
+  0.89, against at most 0.5): the floor did not fall, so neither could K4's quotient. The registered refinement-by-
+  budget rule is untested rather than refuted; fkdv's side of L5 holds (1.05, 0.98, 1.01).
+- L2: through the 32000-step steppers BO's lowest at w4 is K4, missing 0.016, 0.008, 0.011 (all 9 steppers <= 0.036).
+- L3: fkdv's w5.5 breaking is measured and certified: learned / exact 1.29, 1.07, 1.19 at 32000 (1.06-1.79 over all 9
+  steppers), rho 199, 1344, 288, and sqrt(lam) - eta = +0.016, +0.021, +0.016 (positive on all 9).
+- L4: rho of bo 10.5-89.0 and of bob 8.6-99.0 (the largest, bob s44 at 8000, 1 % under the threshold): bob's breaking
+  (3.9e-10 to 2.5e-9) is invisible and BOB reads like BO; the separation from fkdv (smallest rho 199) is a factor 2,
+  not the factor 70 of development, because rho rises when the u_x floor falls faster than the floor at w4 (bo at 8000:
+  35-89).
+- Weyl's bound held at all 207 levels; eta at w4 is 0.026-0.087, so no exact symmetry is certified (as expected).
+Post hoc (not registered): across the nine steppers of each equation, the log-log slope of w*'s learned quotient on
+the u_x floor is 0.60 (bo), 0.58 (bob), 0.03 (fkdv), and on the one-step error 0.88, 0.89, 0.19: BO's and BOB's
+quotients follow the stepper's accuracy, fkdv's stays at its breaking. A rule over steppers of different accuracy, not
+over budgets of one recipe, is what L5 meant to test; it would need registration on new runs.
+Independent check (09.11.2026; a separate agent's own script on the raw json and logs; scratchpad, not in the
+repository): every row and verdict equal to summary82.json. Its notes: 9 of the 207 Weyl levels are fkdv's w2.5,
+which holds u_x alone and meets the bound with equality by construction (198 levels test anything); L1's floor ratios
+32000 / 2000 are 0.71, 0.10, 0.24 (bo), 0.69, 0.068, 0.040 (bob), 5.2, 1.01, 2.3 (fkdv: the floor rose); rho and the
+learned / exact ratio change by under 0.6 % if lam_weyl replaces lam (no verdict changes); L2's missing is the w4
+level's (the class's is about 1.00). Held-out error at the end, 32000 over 8000 steps: 1.89, 0.45, 1.13 (bo), 2.25,
+0.93, 2.10 (fkdv), 2.02, 0.39, 0.43 (bob); over the last 8000 steps the training error falls 3-7x to 2.6-4.4e-4 while
+the held-out error stays flat (fkdv s42: best 1.97e-3 at step 19000, final 3.38e-3): overfitting, not saturation.
+Meaning: through a learned emulator, FINS still identifies the nonlocal K4 as a direction, measures a breaking above the
+emulator's own floor to within 7-30 % and, with eta from the simulator, certifies it; a breaking below the floor
+(BOB's) reads as integrable. The emulator's accuracy, not the method, sets the resolution, and longer training of one
+recipe did not raise it (overfitting): an accuracy ladder needs more data or regularisation, not more steps.
+
+**exp81's test through learned 1-D steppers (exp82) -- development and pre-registration (08.11.2026; development on
+seed 0 on the CPU; predictions L0-L5 for seeds 42-44, notebook 19, written before any run on them).**
+Question: exp81 told integrable from near-integrable equations through the exact solver, by refining it. With only a
+learned emulator of the solver (no equation, no resolution knob), what of the generalised symmetries survives, and is
+there an equation-free analogue of the refinement rule?
+Method: exp82_learned_jets.py. A stepper u(t) -> u(t + dt) at the snapshot spacing: u + F(u), F a 1-D FNO (lift, four
+Fourier layers of 64 rfft modes with pointwise skips, GELU, projection; width 64), written here because neuralop 2.0's
+SpectralConv returns complex64 whatever the input, which caps a float64 tangent at single precision (a float64 neuralop
+FNO broke shift equivariance by 1e-9; this one by 4e-16). No coordinate channel: exactly translation-equivariant.
+Trained (float32, TF32 off) on exp81's solver trajectories (8600 + s; held-out 9600 + s) on 4-step rollouts, each step's
+error over its own increment, Adam with a one-cycle schedule; the budget (training steps) is the accuracy ladder. FINS:
+the rollout's exact tangent in float64 on exp81's data (4600 + s), exp81's class and reference; on the same data the
+exact transport gives the exact pencil and eta = ||D^(-1/2)(A_theta - A)||_2 per level (exact normaliser D), and Weyl's
+bound |sqrt(lam_theta,i) - sqrt(lam_i)| <= eta.
+Statistics: the stepper's own floor = the lowest learned quotient at u_x's weight (u_x is an exact symmetry of the
+stepper by construction, so its quotient is the stepper's trajectory error read from data alone: equation-free and
+simulator-free); rho = w*'s lowest learned quotient over that floor; the learned over exact quotient at w*; the
+certified lower bound sqrt(lam_theta) - eta (needs the simulator: an audit quantity).
+
+Development (seed 0; 512 trajectories, batch 32; budget -> one-step error over the increment; floor; w*'s lowest
+learned / exact; rho; eta at w*; certified lower bound):
+
+| eq | budget | one-step | u_x floor | w* learned / exact | rho | eta | sqrt(lam) - eta |
+|---|---|---|---|---|---|---|---|
+| bo (w4) | 1000 | 4.7e-3 | 6.6e-6 | 2.9e-5 / -7e-17 | 4.4 | 9.4e-2 | -8.9e-2 |
+| bo (w4) | 4000 | 9.5e-4 | 5.2e-7 | 5.3e-6 / -7e-17 | 10.2 | 8.3e-2 | -8.1e-2 |
+| fkdv (w5.5) | 1000 | 3.1e-3 | 1.2e-6 | 8.8e-4 / 6.9e-4 | 746 | 1.4e-2 | +1.5e-2 |
+| fkdv (w5.5) | 4000 | 1.0e-3 | 1.3e-7 | 7.3e-4 / 6.9e-4 | 5641 | 8.5e-3 | +1.9e-2 |
+| bob (w4) | 4000 | 1.0e-3 | 5.8e-7 | 5.3e-6 / 2.5e-9 | 9.2 | 9.5e-2 | -9.3e-2 |
+
+Through the stepper BO's lowest at w4 is still K4 (missing 0.0022, 0.0003), but its quotient is the stepper's floor at
+that weight, which falls with the budget more slowly than u_x's (rho 4.4 -> 10.2: the stepper's error grows with the
+derivatives a direction carries). fkdv's breaking at w5.5 is measured (learned / exact 1.28, 1.06) and plateaus as the
+floor falls; with eta from the simulator it is certified (sqrt(lam) - eta > 0). bob's breaking (2.5e-9) is far below
+the floor: through the stepper BO and BOB read the same (5.3e-6 at w4 on both). Over the whole class the learned
+pencil's lowest three are not the exact algebra (missing 1.00 for bo; at w* it is): mixed-weight directions sit at the
+floor too. eta is a worst case over each level (0.08-0.1 at bo's w4: directions near the stepper's 64-mode cut-off), so
+Weyl's bound never certifies an exact symmetry; it certifies only breakings above eta. Weyl's bound held at 40/40
+levels. Not run: kdv, mkdv, kdvb (their dispersion rotates the top modes by hundreds of radians per snapshot step).
+
+Pre-registration (seeds 42-44; bo, fkdv, bob; budgets 2000, 8000, 32000; 1024 trajectories, batch 64, 64 modes, width
+64, 4-step rollouts, lr 1e-3; notebook 19):
+- L0: Weyl's bound holds at every level of every run (27 runs).
+- L1: the u_x floor at budget 32000 is below a quarter of its value at 2000 (9/9).
+- L2: bo, budget 32000: the lowest learned direction at w4 is K4, missing < 0.05 (3/3).
+- L3: fkdv, budget 32000, w5.5: rho >= 100, learned / exact quotient in [0.8, 1.5], and sqrt(lam) - eta > 0 (3/3).
+- L4: bo and bob, w4: rho < 100 at every budget (18/18): for bo the exact K4 reads as consistent with exact; for bob
+  the breaking is below the stepper's floor, so the stepper reads it as integrable (a registered resolution limit).
+- L5: from budget 8000 to 32000, w*'s learned quotient falls to at most half for bo (it follows the floor) and stays
+  above half for fkdv (plateau at the breaking) (3/3 each).
+Expected weak points: L4 for bo at 32000 (rho grew 4.4 -> 10.2 over a 4x budget in development); L5 if training
+saturates between 8000 and 32000.
+Commands: notebook 19 (experiments/colab/FINS_nb19_learned_jets_colab.ipynb): per (equation, seed, budget)
+`python exp82_learned_jets.py train --pde <eq> --seed <s> --budget <b> --modes 64 --width 64 --layers 4 --roll 4
+--n-traj 1024 --batch 64 --lr 1e-3`, then `... fins ... --save <runs>/<eq>_s<s>_b<b>`; verdicts:
+`python exp82_learned_jets.py summary --runs <runs> --seeds 42,43,44 --pdes bo,fkdv,bob --budgets 2000,8000,32000`.
+
+**Generalised symmetries of nonlocal equations and an integrability test through the solution operator (exp81) --
+results (08.11.2026; CPU, two threads; seeds 42-44, 60 runs).**
+Runs: runsA/reg81 of this container; results/jets81/ (runs/: the 60 json files; logs/; summary81.json with the rows,
+the dose response and the verdicts). Ranges over seeds; base -> refined (substeps x4).
+- J1: FINS's lowest r match the reference on held-out data in all 24 refined runs, missing <= 1e-4.
+- J2: lam2 at most 1.3e-13 at base and 6e-16 refined, except ks (4.6e-9 to 4.2e-8 -> 2.5e-13 to 3.0e-12: the time
+  error, converging).
+- J3: lam3, integrable: at most 1.1e-15 refined; mkdv's base values (1.4e-10, 5.6e-9, 5.0e-10) are time error and fall
+  by 1e-5 to 1e-7. Near-integrable, unchanged by refinement to two digits: kdvb 1.5e-10, 4.2e-10, 1.1e-9; bob 1.8e-8,
+  7.3e-9, 4.1e-9; fkdv 1.9e-8, 8.2e-9, 6.3e-9; ks 1.8e-2, 3.1e-2, 1.2e-2.
+- J4: at w*, integrable at most 3.9e-16 refined (BO's K4 among them); fkdv's w5.5 5.3e-4 to 6.9e-4 and bob's w4 3.9e-10
+  to 2.5e-9, both plateaus.
+- J5: kdvb's w7 over nu = 0.03, 0.1, 0.3: slopes 2.15, 2.19, 2.19 (lam3: 2.73-2.77, steeper as in development).
+- J6: the local two-stage row on BO: missing 1.02-1.07 (right-hand side error 0.22-0.27: no term for H).
+- J7: the oracle row (local + O at alpha + 1): missing 0.000 on bo, fkdv, bob, every seed.
+Verdicts: J0 MET (24/24), J1 MET (24/24), J2 MET (24/24), J3 MET (24/24), J4 MET (18/18), J5 MET (3/3), J6 MET (3/3),
+J7 MET (9/9).
+Not registered: prof-free (residual-chosen beta) misses fkdv's algebra on 3/3 (missing 0.999-1.000, right-hand side
+error 0.11-0.17) and KdV's on seed 43 (1.000: it adds O^3.155 u with coefficient -0.025 to an otherwise correct KdV,
+right-hand side error 3.5e-3, and the commutator of that K-hat loses K5). The local row misses kdvb on seed 42 (0.504:
+it drops the 0.1 u_xx term, error 3.3e-2) and bob by 0.11-0.17. The generic-field reference's tolerance rank is 3 for
+kdvb in all nine kdvb runs (third eigenvalue 2.4e-15 to 3.9e-13), so its rank had to come from theory, as registered.
+Independent check (08.11.2026; a separate agent's own script on the raw json, numpy only, rules read from the
+registration; scratchpad, not in the repository): every verdict, row and slope agrees with summary81.json; base and
+refined runs are the same data (u range within 2.3e-7, relative change within 1e-6). Its notes: every exact verdict for
+the integrable equations comes from the 1e-14 floor except mkdv's lam3 and w6 and ks's lam2, where the drop decides;
+approximate verdicts have refined / base 0.999-1.000; the code calls a base value below the floor with a refined value
+above it inconclusive where the text would say approximate (no run hit this); J0 checks only that the theory-rank
+eigenvalues are below 1e-11, and kdv s44's next reference eigenvalue is 1.1e-11; w* for burgers is the class's top
+weight 5, not the weight of its next flow (4). Not registered: at nu = 0.03 FINS's missing against the reference is
+0.143, 0.004, 0.995 (refined; the reference's two lowest are degenerate with its third), so the algebra is not
+claimed there (J5 uses FINS's quotient only).
+Meaning: through the exact solver and without the equation, FINS returns the algebra of all eight equations, the
+nonlocal Benjamin-Ono K4 at round-off among it, and the refinement of the simulator alone tells the four integrable
+equations (the next flow exact) from the four others (a plateau that does not move); the plateau measures the breaking
+(nu^2 at fixed weight for KdV-Burgers). A two-stage pipeline needs the right operator family, and a small error in the
+identified equation (seed 43's O^3.155 term, 2.5 % of a coefficient) removes a hierarchy member that FINS keeps; given
+FINS's own operator it matches FINS. Both need alpha: the advantage is no identification step, not access to
+information FINS's class does not have.
+
+**Generalised symmetries of nonlocal equations and an integrability test through the solution operator (exp81) --
+development and pre-registration (08.11.2026; CPU; development on seed 0; predictions J0-J7 for seeds 42-44 written
+before any run on them).**
+Question: through the solution operator alone, does FINS find generalised (Lie-Baecklund) symmetries of nonlocal
+equations (the Benjamin-Ono hierarchy's K4, built with the Hilbert transform), and can it tell an integrable equation
+(the next flow is an exact symmetry) from a near-integrable one (it is approximate) without the equation?
+Method: exp81_nonlocal_jets.py. The class is generated by d_x and G = H Lambda^(alpha - 1) (symbol -i sgn(k)
+|k|^(alpha - 1); G = H at alpha = 1): products of up to nf factors d_x^b G^a u and G of two- or three-factor products,
+graded by the scaling weight (u: alpha, d_x: 1, G: alpha - 1); local equations use a = 0. Equations on [0, 2 pi),
+pseudo-spectral, integrating-factor RK4 and its exact tangent (exp46): kdv, mkdv, burgers, bo (integrable or
+linearisable; theory rank 3, 3, 4, 3) and kdvb (KdV + 0.1 u_xx), ks, fkdv (alpha = 1.5), bob (BO + 0.1 u_xx) (rank 2:
+u_x and K). Data: 12 training trajectories (4600 + s) of 33 snapshots, 6 held-out (5600 + s); exp46's pencil (K 8,
+starts every 4, mu 1). Reference: the commutator of the exact K on 96 generic zero-mean fields (7700 + s) in the same
+reduced class; its rank is the theory's (see 6 below), its eigenvectors are the truth for `missing`. Two-stage rows
+(weak SINDy, exp58): local library; prof-free (local + E_beta, O_beta at the residual's beta); oracle (local + O at
+beta = alpha + 1: the operator FINS's class is built with).
+Integrability statistics: lam3, the third lowest quotient over the whole class (u_x and K are symmetries of every
+autonomous equation, so lam1 and lam2 are exact and lam3 is the best candidate beyond them); for the six equations with
+one scaling weight per term also the lowest quotient at w* = 3 alpha + 1 (local: the class's top weight, kdv 7, mkdv 6,
+burgers 5), the weight of the flow after the equation's own.
+Refinement rule (equation-free: the simulator's own resolution): every run twice, substeps x1 and x4 (data regenerated
+too); a quotient is exact if the refined value is <= 1e-14 or <= 1e-2 times the base value, approximate if >= 0.1
+times, otherwise inconclusive.
+
+Development fixes, in order:
+1. Aliasing broke Cotlar's identity (Hf)^2 - f^2 = 2 H(f Hf) among the monomials and left spurious null directions:
+   products and G of products are evaluated on a 4x padded grid and projected on the solver's 2/3 band; exact linear
+   dependencies are removed by an SVD of the monomials' values (relative tolerance 1e-8).
+2. On the torus a conserved functional times a symmetry is a symmetry (the mean times u_x): zero-mean initial data for
+   the nonlocal equations.
+3. A reference on solution snapshots inherited soliton and travelling-wave relations: generic random fields instead.
+4. Lorentzian humps summed over 7 periodic images decay algebraically and left a jump of about 1e-3 at the period: BO's
+   K4 sat at 4.9e-12 at 16 and at 64 substeps alike. Closed-form periodic Lorentzians (w/2) sinh w / (cosh w - cos x)
+   put it at round-off (-7e-17); KdV's sech^2 humps now use images |m| <= 3. The near-null of fkdv at w5.5 (3.4e-6) was
+   this artefact: with smooth data it is 6.9e-4.
+5. mKdV's soliton initial data gave a false near-null at w5 (1.5e-8, a travelling-wave relation) and broke the
+   two-stage rows (missing 0.79-0.87): Gaussian humps (w5 6.9e-5; two-stage missing 0).
+6. The generic-field reference with an absolute tolerance misreads near-integrable equations: for kdvb it puts a third
+   direction at 2.5e-14 (tolerance rank 3), because the generic fields' high wavenumbers dominate the normaliser; hence
+   the theory rank.
+7. ks at 8 substeps: K at 3.5e-5 (the integrating factor's order reduction on the stiff k^4); 32 substeps: 2.2e-8,
+   refined 1.6e-12.
+8. lam3 over nu was steeper than nu^2 (local slopes 2.35 and 2.83, fit 2.57: the best mixed-weight combination
+   compensates part of the breaking); the fixed-weight candidate at w7 follows nu^2 (2.16), so the dose test uses w7.
+
+Development, seed 0 (base -> refined; missing of the refined run; two-stage missing local / prof-free / oracle):
+
+| eq | lam2 | lam3 | lowest at w* | missing | two-stage |
+|---|---|---|---|---|---|
+| kdv | -1.5e-17 -> 6.5e-17 | 5.8e-16 -> 1.2e-16 | w7 2.0e-16 -> 1.2e-17 | 0.0000 | 0.000 / 0.000 / - |
+| mkdv | 2.3e-15 -> 3.8e-17 | 6.2e-11 -> 4.7e-16 | w6 1.3e-11 -> 3.5e-17 | 0.0000 | 0.000 / 0.000 / - |
+| burgers | -2.3e-17 -> -1.2e-17 | 4.5e-18 -> 4.8e-18 | w5 -2.1e-17 -> 5.4e-18 | 0.0000 | 0.000 / 0.000 / - |
+| bo | 6.4e-17 -> -1.0e-16 | 5.4e-16 -> 6.3e-17 | w4 -7.3e-17 -> 1.9e-17 | 0.0000 | 1.027 / 0.000 / 0.000 |
+| kdvb | 1.6e-17 -> 5.9e-18 | 3.4e-10 -> 3.4e-10 | (w7 1.3e-6 -> 1.3e-6) | 0.0000 | 0.000 / 0.000 / - |
+| ks (32 sub.) | 2.2e-8 -> 1.6e-12 | 2.0e-2 -> 2.0e-2 | - | 0.0000 | 0.000 / 0.000 / - (8 sub.) |
+| fkdv | 5.8e-17 -> 1.5e-16 | 2.4e-8 -> 2.4e-8 | w5.5 6.9e-4 -> 6.9e-4 | 0.0000 | 0.029 / 0.999 / 0.000 |
+| bob | 5.9e-17 -> 7.5e-17 | 1.6e-8 -> 1.6e-8 | w4 2.5e-9 -> 2.5e-9 | 0.0000 | 0.993 / 0.000 / 0.000 |
+
+kdvb over nu = 0.03, 0.1, 0.3 (refined): w7 1.04e-7, 1.34e-6, 1.51e-5 (slope 2.16); lam3 2.0e-11, 3.4e-10, 7.6e-9
+(2.57). Two-stage right-hand sides: bo local 0.21 (no term for H); fkdv local 0.22, prof-free 0.099 (beta chosen 1.47
+with compensating u_x and u_xxx terms against the true 2.5), oracle 5.0e-4; bob local 0.23.
+Reading: through the exact solver FINS returns every equation's algebra (missing 0), BO's nonlocal K4 among it at
+round-off, and tells the four integrable equations (next flow exact, at round-off or converging under refinement:
+mkdv's w6 1.3e-11 -> 3.5e-17) from the four near-integrable ones (plateaus of 1e-9 to 1e-2) without the equation; the
+plateau measures the breaking (nu^2 for kdvb). A two-stage pipeline needs the right operator family: the local library
+cannot express H; residual-chosen beta works for bo and bob and fails for fkdv; given FINS's own operator (oracle) it
+matches FINS. FINS's advantage here is not accuracy over an equation-aware pipeline with the right operator but needing
+no identification step (both need alpha).
+
+Pre-registration (seeds 42-44; all eight equations at base and refined resolution, two-stage rows at base; kdvb also
+at nu 0.03 and 0.3, both resolutions):
+- J0: in every refined run the reference's theory-rank eigenvalues are below 1e-11 (24 runs).
+- J1: FINS's lowest r (theory rank, refined run) match the reference on held-out data, missing < 0.05 (8 equations x 3).
+- J2: lam2 is classified exact by the refinement rule (8 x 3).
+- J3: lam3 is classified as theory says: exact for kdv, mkdv, burgers, bo; approximate for kdvb, ks, fkdv, bob (8 x 3).
+- J4: the lowest quotient at w* is classified as theory says (6 homogeneous equations x 3).
+- J5: kdvb, w7's lowest (refined) over nu = 0.03, 0.1, 0.3: log-log slope in [1.6, 2.6] (3/3).
+- J6: the two-stage row with the local library misses BO's algebra, missing > 0.3 (3/3).
+- J7: the oracle two-stage row matches the reference, missing < 0.05 (bo, fkdv, bob x 3).
+Expected weak points: J5's window (development 2.16); J1 for kdvb if the reference's two lowest mix with its near-null
+third (0.025 on the base run at nu = 0.03, not a J1 run). Reported without prediction: prof-free on fkdv, lam3's dose
+slope, the reference's tolerance ranks.
+Commands (FINS_RESULTS_DIR = results): for s in 42 43 44 and each equation,
+`python exp81_nonlocal_jets.py run --pde <eq> --seed <s> --save jets81/<eq>_s<s>` and
+`... run --pde <eq> --seed <s> --refine 4 --no-two-stage --save jets81/<eq>_s<s>_fine`; kdvb with `--nu 0.03` and
+`--nu 0.3` (stems kdvb_nu0.03_s<s>, ...; --no-two-stage); then
+`python exp81_nonlocal_jets.py summary --runs jets81 --seeds 42,43,44 --save results/jets81/summary81`.
+
+#### A73-A80: partially observed flows and emulator audit (paper A)
+
+**A passive latent model trained on long rollouts (exp80) -- results (09.11.2026; notebook 18, Colab A100; seeds
+42-44, a = 0 and a = 1).**
+Runs: results/tracer/passive_reg/ (per-run json and npz, logs, summary80.json, summary80_verdicts.json; the summary and
+verdicts recomputed here from the json with `exp80_passive_latent.py verdicts` are identical to the notebook's). Six
+models of 10000 steps, 10324-10327 s each on one A100 (one session, no intermediate checkpoints).
+Verdicts: PL0-PL8 all MET (PL4 on 2/3, as registered >= 2/3; the others 3/3).
+
+| a | seed | one-step error | rms z | plane: largest of obs and S | plane: boosts / largest | enc: boosts / largest | S's lift |
+|---|---|---|---|---|---|---|---|
+| 0 | 42 | 0.0032 | 0.024 | 6.1e-5 (d_t) | 0.04, 0.04 | 0.01, 0.01 | -7.5 |
+| 0 | 43 | 0.0050 | 0.023 | 2.8e-4 (d_t) | 0.04, 0.01 | 0.03, 0.01 | -10.6 |
+| 0 | 44 | 0.0029 | 0.015 | 9.3e-5 (d_t) | 0.01, 0.03 | 0.01, 0.01 | -9.6 |
+| 1 | 42 | 0.0145 | 0.32 | 4.2e-3 (S) | 2.00, 2.16 | 0.07, 0.03 | -1.96 |
+| 1 | 43 | 0.0154 | 0.27 | 4.5e-3 (S) | 1.95, 1.89 | 0.13, 0.06 | -2.12 |
+| 1 | 44 | 0.0132 | 0.26 | 5.6e-3 (S) | 1.70, 2.04 | 0.05, 0.05 | -1.98 |
+
+- PL1 (the no-flow control): with no flow plane puts the boosts at 0.01-0.04 of the largest (exp78's model 1.0-8.4).
+- PL2: rms z with no flow 0.059-0.086 of the flow model's.
+- PL3: with the flow the boosts' plane quotients are 0.82-1.23 times the oracle's through the simulator (seed 42: 0.82,
+  1.05; 43: 1.06, 1.23; 44: 1.01, 0.91; exp70's latent model 2.8-3.7).
+- PL4: the flow raises them 765-7398 times over the no-flow model's (42: 3096, 3998; 43: 765, 2945; 44: 7398, 4844);
+  seed 43's boost_x misses 10^3 because its no-flow model has the highest floor (one-step error 0.0050, d_t 2.8e-4).
+- PL5: within the flow model the boosts are 1.70-2.16 times the largest of the observed algebra and S (the largest is
+  S each time; rotation 1.5e-3 to 2.0e-3).
+- PL6: z with the flow holds u . grad c (pointwise R^2 0.72-0.77, 0.78-0.82 where grad c is large) more than c_t
+  (0.35-0.57); psi and q not at all (R^2 <= 0.003; translation-invariant probe of psi -0.085 to -0.017).
+- PL7: enc keeps the boosts at 0.03-0.13 of the largest with the flow (it reads the model as a map from c's history to
+  c's future, where the boosts stay exact).
+- PL8: S's hidden lift -1.96, -2.12, -1.98 (the theory's -2).
+- The superpositions are broken in both models (0.7-17.7 times the largest with no flow, 2.2-13.6 with it), as in
+  development and exp78: the stepper is not linear on their unbounded fields; they are not evidence either way.
+Independent check (09.11.2026; a separate agent's own script on the per-run json, numpy only; scratchpad, not in the
+repository): every quantity agrees with summary80.json to 1e-12, all nine verdicts MET. Its notes, which bear on how
+the claims are worded:
+- PL5 holds with plane's lifted quotients (each generator at its best hidden weight h d_h, as in exp70's readout and the
+  development table). With the unlifted quotients c d_c is the largest (1.1-1.5e-2: it needs z d_z, z scaling with c)
+  and the boosts are 0.61-0.80 of it; PL3 and PL4 do not change.
+- PL1 counts d_t in the largest (the largest with no flow is d_t on every seed); without d_t seed 43 gives 0.25 and PL1
+  still holds on 2/3.
+- PL4 holds on 2/3 seeds (5/6 boost-seed pairs); the development figure 10^4 is 765-7398 on these seeds.
+- Training logs: no NaN, warnings or resumes; all readouts in float64; the six trainings' elapsed times agree within
+  1-3 s at every log point (fixed work per step on one GPU; the final fits differ: 4.4-5.2e-6 with no flow,
+  3.0-3.04e-4 with it).
+Meaning (as registered): a model of the tracer alone, built with no equation and two structural priors (passive hidden
+field, information bottleneck) and trained on long rollouts, finds the boosts exact without a flow and broken at the
+oracle's level with it, on three seeds. exp70's latent separation (LT1, Section 6) can be restated with this model and
+exp78's control instead of being withdrawn. The separation inside the flow model is about two (PL5), bounded by its floor
+on the observed algebra; the evidence is the contrast with the no-flow model (10^3-10^4) and the agreement with the
+oracle (within 25 %). The hidden field the model learns is the flow's action on c (u . grad c), not the stream function:
+the point lift on z is consistent for the observed algebra and the boosts' breaking, as Proposition 2 requires.
+
+**A passive latent model trained on long rollouts (exp80) -- development, part 2, and pre-registration (08.11.2026;
+seed 7, 128^2, notebook 17 on an A100; predictions PL0-PL8 for seeds 42-44 written before any run on them).**
+Recipe (exp70's data and sizes: 1024 trajectories, 10000 steps of 32, 40 modes): passive G, bottleneck lambda 1e-2,
+sigma 0.1; 32-step rollouts ramped from 4 over the first 3000 steps; step k's error over (k inc)^2; gradient
+checkpointing. Training 9158 s (a = 0, resumed once from its step-5000 partial) and 15851 s (a = 1; a disconnect at
+step 6750 lost the partial on Drive, so it trained again from step 0); readouts about 35 s each. Runs: fins_nb17.zip,
+extracted into its own new directory and copied to runsA/tracer80dev_runs; summary80.{json,md}.
+| a | one-step error | rms z (top 20 % of grad c) | z by u . grad c / c_t / (u, v) / psi, q | probe psi | plane: largest of obs and S; boosts (absolute; / largest) | enc: boosts / largest | S's lift |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.0018 | 0.0078 (0.014) | 0.00 / 0.00 / 0.00 / 0.00 | n/a | 5.4e-5 (d_t); 1.1e-6, 7.7e-7 (0.02, 0.01) | 0.01, 0.01 | -10.8 |
+| 1 | 0.0179 | 0.28 (0.55) | 0.75 / 0.32 / 0.14 / 0.00 | -0.36 | 5.7e-3 (S; rotation 1.8e-3); 1.1e-2, 1.5e-2 (1.87, 2.67) | 0.03, 0.08 | -1.84 |
+- With no flow z is empty (rms 0.008, nothing of c_t) and the plane readout finds the boosts exact (0.01-0.02 of the
+  largest of the observed algebra and S). exp78's model at 128^2: 6.3-8.4 on seeds 42, 43. The artefact is gone.
+- With the flow the boosts' plane quotients, 1.1e-2 and 1.5e-2, are those of the oracle through the simulator
+  (results/tracer/summary.json, seeds 42-44: 6.9e-3 to 1.26e-2); exp70's latent model over-breaks them 2.4-3.7e-2. The
+  flow raises them 10^4 times over the no-flow model's (exp78's model: 10-135 times).
+- z with the flow holds the flow's action on c: pointwise R^2 by u . grad c 0.75 (0.82 where grad c is large), by c_t
+  0.32, by (u, v) 0.14, by psi and q 0; a translation-invariant probe of psi from z scores -0.36. A point lift on such a
+  z is consistent for the observed algebra (u . grad c transforms as a point field, with weight 1 under c d_c) and needs
+  a c-dependent lift for the heat boosts, which is Proposition 2's criterion.
+- Within the flow model the separation is weak: the observed algebra's floor is high (S 5.7e-3, rotation 1.8e-3; one-step
+  error 0.018, the rotation commutator 1.4e-2), so the boosts are only 1.9-2.7 times the largest. The superpositions
+  are broken in both models (2-74 times the largest), as in exp78: the stepper is not linear on the superposition's
+  unbounded fields.
+Predictions for seeds 42-44 (notebook 18: a = 0 and a = 1 per seed, this recipe, zdiag, plane and enc in float64):
+- PL0: one-step error at most 0.01 at a = 0 and 0.03 at a = 1, on 3/3 (dev 0.0018, 0.018).
+- PL1 (the no-flow control): at a = 0, plane's boosts at most 0.2 of the largest of the observed algebra and S, on >= 2/3
+  (dev 0.01-0.02; exp78's model 1.0-8.4).
+- PL2: rms z at a = 0 at most 0.1 of the same seed's at a = 1, on >= 2/3 (dev 0.028).
+- PL3: at a = 1, plane's boost quotients within a factor 2 of the oracle's (results/tracer/summary.json, runs.oracle,
+  the same seed), both boosts, on >= 2/3 (exp70's model: 2.8-3.7 times the oracle's).
+- PL4: at a = 1, plane's boost quotients at least 10^3 times the same seed's at a = 0, both boosts, on >= 2/3 (dev 10^4).
+- PL5: at a = 1, plane's boosts at least 1.5 times the largest of the observed algebra and S, on >= 2/3 (dev 1.87, 2.67).
+- PL6: at a = 1, z's pointwise R^2 by u . grad c at least 0.5 and above its R^2 by c_t, and the probe of psi from z at
+  most 0.2, on >= 2/3 (dev 0.75, 0.32, -0.36).
+- PL7: at a = 1, enc's boosts at most 0.3 of the largest, on >= 2/3 (dev 0.03, 0.08).
+- PL8: at a = 1, S's hidden lift within 0.3 of -2, on >= 2/3 (dev -1.84).
+Meaning if PL1, PL3 and PL4 hold: a model of the tracer alone, built with no equation and two structural priors
+(passive hidden field, information bottleneck) and trained on long rollouts, finds the boosts exact without a flow and
+broken at the oracle's level with it; the latent separation of exp70 can be restated with this model and exp78's
+control. If PL5 fails, the separation inside one model is bounded by its floor on the observed algebra, and the evidence
+is the contrast with the no-flow model (PL4), not the ratio within one model. If PL1 fails, the long rollouts did not
+remove the artefact on these seeds and the learned c-only separation claim goes.
+
+**A passive latent model with a parsimonious hidden field (exp80) -- development, part 1 (06.11.2026; seed 7, 64^2,
+CPU; no prediction registered).**
+Why: exp78 showed that exp70's plane readout separates the boosts of a model trained without a flow. A point lift on z is
+meaningful only if z holds the hidden field, not something computable from c. Can z be made to hold the flow without an
+equation? exp80_passive_latent.py keeps exp70's encoder of four snapshots and adds two structural priors: passive
+(z_{k+1} = Gz(z_k), c_{k+1} = Gc(z_k, c_k); c does not act on z) and parsimonious (z = mu + 0.1 eps in training, the
+penalty lambda mean(mu^2) / 2; the readouts use mu). zdiag measures what z holds against the true q, psi, (u, v), c_t
+and u . grad c (diagnosis only; the model never sees them). exp78's dev recipe (512 trajectories, 3000 steps of 16, 20
+modes, 4-step rollouts), two threads, about 2 h per model; one process at a time (two side by side exceeded the 8 GB).
+- lambda 1e-3, a = 0: rms z 0.85 on the held-out windows; not emptied.
+- lambda 1e-2: rms z 0.27 at a = 0, 0.96 at a = 1 (1.9 where |grad c| is in its top 20 %). At a = 1 z is c's tendency:
+  pointwise R^2 by c_t 0.81 (0.86 at the top 20 %), by u . grad c 0.36, by (u, v) 0.06, by q and psi 0.00; a
+  translation-invariant linear probe of psi from z scores -0.25 on held-out trajectories. At a = 0 c_t explains 0.21.
+- a = 1 readouts: one-step error 0.018 (exp78's dev model 0.027). plane: the largest of the observed algebra and S is
+  S's 7.0e-3 (the rotation 5.7e-3; exp78's dev model 6.6e-4), the boosts 3.5 and 4.8 times it; enc: the boosts 0.04 and
+  0.09 of the largest, as exp78's.
+Reading: with 4-step rollouts the cheapest z is c_t, an observed quantity, and an autonomous z can carry it because it
+barely changes over four steps; a point lift on such a z is c-dependent. On the training data a frozen tendency
+c(t0) + k dt c_t(t0) misses 0.07 of c's change at k = 4 and 0.49 at k = 32 (with the flow; 0.06 and 0.40 without), so
+over 32 steps a z that evolves on its own has to carry the flow. Part 2 (notebook 17, seed 7 at 128^2 on an A100):
+32-step rollouts (from 4 over the first 3000 steps), each step's error over its own increment (--loss rel), lambda 1e-2,
+gradient checkpointing; a = 0 and a = 1 with zdiag, plane and enc. Predictions for seeds 42-44 are written after it.
+
+**Consequence test: augmenting by the right algebra (exp79) -- results (06.11.2026; notebook 16, Colab T4; seeds
+42-44, nine emulators, 2630-2751 s to train, 99-103 s per evaluation).**
+Runs: fins_nb16.zip extracted into its own new directory and copied to runsA/tracer79_runs of this container;
+results/tracer/consequence/ (summary79.json, summary79.md, summary79_verdicts.json, the nine json, logs/). Verdicts
+recomputed here by the repository's exp79_consequence.py; they equal the notebook's. One-step errors, none / obs / heat,
+ranges over seeds:
+- in distribution 0.0039-0.0060 / 0.0026-0.0034 / 0.0029-0.0036; with a blob and tilted within 0.0005 of these;
+- c -> c + 1: 0.065-0.082 / 0.0026-0.0034 / 0.0029-0.0036 (none 19-32 times obs); c -> 2c - 1: 0.033-0.050 /
+  0.0028-0.0036 / 0.0030-0.0037 (12-14 times); c -> 3c and c -> 0.3c: none 1.9-2.9 times obs;
+- heat over obs: 1.13-1.16 on seeds 42 and 43 and 1.06-1.07 on seed 44 (in distribution, blob, tilted); 1.16-1.25 under
+  c -> 0.3c; at 8 steps 1.07-1.10 (42), 0.97-0.98 (43), 1.05-1.10 (44);
+- 8 steps in distribution: none 0.015-0.095 (seed 44's 0.095 is nine times obs's) / obs 0.010-0.014 / heat 0.011-0.015;
+- the rotation commutator at 30 degrees: 0.0032-0.0052 / 0.0013-0.0016 / 0.0014-0.0018 (obs 0.30-0.40 of none's, heat
+  0.35-0.44).
+Verdicts: CT0 MET (3/3), CT1 MET (3/3), CT2 NOT MET (1/3: seed 44; heat 13-16 % above obs on seeds 42 and 43), CT3 MET
+(3/3).
+Independent check (06.11.2026; the agent of exp78's results below): every verdict and number agrees exactly; CT2 fails
+the same way read one- or two-sided (heat is worse on every test); configs follow the recipe (the window emulators'
+json do not record the flow amplitude, exp69's 1 by default).
+Meaning: augmenting a window emulator of c by the observed algebra buys what its exact symmetries promise: under
+c -> c + 1 and c -> 2c - 1 the unaugmented emulator's error grows 12-32 times while the augmented one stays at its level
+in distribution, and the rotation commutator falls to a third. The augmentation also lowers the error in distribution
+1.5-2.2 times, so part of the gain is a regulariser's; this design cannot separate it from the symmetry (no arm augments
+by non-symmetries of equal strength). Adding the heat closure's boosts and superpositions, which the flow breaks, costs
+6-16 % one-step error in distribution and on data the flow moves (16-25 % under c -> 0.3c), with the same sign on every
+seed and test set; at 8 steps the sign is mixed. The registered Meaning of CT2 met (no change) does not hold; its
+alternative (the false symmetries cost accuracy where the flow breaks them) does, at the registered 10 % on two seeds of
+three. The spread between two trainings of one arm was not measured: the 6-16 % rests on its consistency over seeds and
+tests, not on a measured noise level. So taking the c-only closure's algebra for c's costs a window emulator about a
+tenth of its accuracy; the algebra's main consequence remains identification (exp70, exp78).
+
+**Consequence test: augmenting by the right algebra (exp79) -- development and pre-registration (05.11.2026;
+development on seed 7 at 64^2; written before any run on seeds 42-44; notebook 16).**
+Why (request 7 of the 12.10 reviews): what does an analyst lose who takes the c-only closure's symmetries (the heat
+equation's) for c's? Window emulators of c alone keep the heat closure's boosts that the hidden flow breaks (TR6, LT2).
+If that breaking were learnable from c's history, an emulator trained to respect the boosts would get worse on data the
+flow moves; if not, the audit's consequence lies elsewhere.
+Method: exp79_consequence.py. exp69's WindowFNO2d and recipe (1024 trajectories of data seed 6000 + s, 10000 steps of 32,
+40 modes, 128^2, windows of 4), each training window augmented by one of (the same windows for every arm, the
+augmentation drawn from its own generator): none; obs (every frame rotated about the centre by a uniform angle, then
+c -> a c + b, log a uniform on [log 0.25, log 4], b uniform on [-1, 1], the loss divided by a^2); heat (obs's after the
+heat closure's finite boost exp(-v.x / (2D) + |v|^2 t / (4D)) c(x - v t, t), |v| in the disk of radius (2/3) D, and the
+superposition of one or two diffusing Gaussian blobs, each with probability 1/2; D = kappa). `check`: the blobs match the
+heat propagator to 5e-12 and the boost commutes with the heat evolution to 7e-12 (relative). Tests on held-out simulator
+data (data seed 8000 + s, 32 trajectories, float64): in distribution; under c -> a c + b for (a, b) = (3, 0), (0.3, 0),
+(1, 1), (2, -1) (exact symmetries); with one more tracer blob, and with the initial tracer tilted by exp(-v.x / (2D)) at
+|v| = (2/3) D, both evolved by the simulator (the flow moves them); one-step error over every window and 8-step error
+from the first, relative to the increment; the rotation commutator (exp69.commute).
+Development (seed 7, 64^2, 512 trajectories, 3000 steps of 16, 20 modes; one CPU thread, 35-39 min per arm and 4-6 min
+per evaluation). One-step errors, none / obs / heat:
+- in distribution 0.0197 / 0.0186 / 0.0183; with a blob 0.0197 / 0.0188 / 0.0188; tilted 0.0191 / 0.0176 / 0.0173;
+- c -> 3c 0.0239 / 0.0190 / 0.0190; c -> 0.3c 0.0229 / 0.0196 / 0.0200; c -> c + 1 0.0884 / 0.0186 / 0.0185;
+  c -> 2c - 1 0.0463 / 0.0190 / 0.0188;
+- 8 steps: in distribution 0.061 / 0.059 / 0.057; tilted 0.060 / 0.057 / 0.055; c -> c + 1 0.168 / 0.059 / 0.057;
+- the rotation commutator at 30 degrees 0.0131 / 0.0071 / 0.0071.
+A Markov variant (window 1, obs and heat) cannot infer the flow from one snapshot: one-step error 0.59-0.62 on every test
+in both arms, heat within 2 % of obs. It separates nothing and is not run on seeds 42-44.
+Predictions (seeds 42-44, 128^2, exp69's recipe; three arms per seed):
+(CT0) none's held-out one-step error at most 0.02, on >= 2/3 (exp69's emulators: 0.0035-0.0092).
+(CT1) Under c -> c + 1 and c -> 2c - 1, none's one-step error at least 1.5 times obs's (both), on >= 2/3.
+(CT2) In distribution, with a blob and tilted, heat's one-step error within 10 % of obs's (all three), on >= 2/3.
+(CT3) The rotation commutator at 30 degrees: obs's and heat's at most 0.7 of none's, on >= 2/3.
+No prediction: c -> 3c and c -> 0.3c (development 1.17-1.26 times), the 8-step errors.
+Meaning: CT1 and CT3 met: augmenting by the observed algebra buys the generalisation its exact symmetries promise. CT2
+met: adding the heat closure's boosts and superpositions changes neither the error in distribution nor on data the flow
+moves; for prediction from c's history their breaking lies below the emulators' error, as the window emulators' keeping
+them (TR6, LT2) says. The audit's consequence is then for identification (which closure c obeys, what the hidden field
+does; exp70, exp78) and not for a window emulator's error. CT2 not met with heat worse: the false symmetries cost
+accuracy where the flow breaks them.
+
+**A negative control for the latent readout: the latent model without a flow (exp78) -- results (06.11.2026; notebook
+15, Colab; five new models, a = 0 on seeds 42-44 and a = 0.5 and 2 on seed 42; a = 1 notebook 13's; 16 readouts).**
+Training on a T4: a = 0 on seeds 42 and 43 in 6411-6415 s; seed 44 resumed after a disconnect from its step-8000
+checkpoint (5595 + 226 s). A later session's GPU was about six times faster: a = 0.5 and 2 in 1106-1111 s, the readouts
+of seed 44, a = 0.5 and a = 2 in 16-19 s (the others 219-244 s). Runs: fins_nb15.zip extracted into its own new directory
+and copied to runsA/tracer78_runs; results/tracer/latent_control/ (summary78.json, summary78.md, summary78_verdicts.json,
+the 16 json and npz, logs/). Verdicts recomputed here by the repository's exp78_latent_control.py; they equal the
+notebook's.
+| a | seed | one-step error | plane: largest of the observed algebra and S; boosts / largest | enc: largest; boosts / largest |
+|---|---|---|---|---|
+| 0 | 42 | 0.0049 | 2.5e-4 (d_t); 7.09, 8.30 | 2.6e-4 (d_t); 0.00, 0.01 |
+| 0 | 43 | 0.0048 | 3.2e-4 (S); 8.35, 6.34 | 2.8e-4 (d_t); 0.01, 0.00 |
+| 0 | 44 | 0.0025 | 2.0e-4 (S); 1.01, 2.23 | 9.6e-5 (d_t); 0.01, 0.01 |
+| 0.5 | 42 | 0.0126 | 6.7e-4 (d_t); 40.5, 46.2 | 6.6e-4 (d_t); 0.04, 0.03 |
+| 1 | 42 | 0.0216 | 1.5e-3 (d_t); 19.7, 21.8 | 1.5e-3 (d_t); 0.05, 0.03 |
+| 1 | 43 | 0.0171 | 1.2e-3 (d_t); 21.0, 19.3 | 1.2e-3 (d_t); 0.05, 0.03 |
+| 1 | 44 | 0.0132 | 2.9e-3 (S); 9.39, 12.9 | 1.1e-3 (d_t); 0.04, 0.05 |
+| 2 | 42 | 0.0389 | 9.1e-3 (d_t); 3.81, 4.05 | 9.4e-3 (d_t); 0.03, 0.02 |
+- a = 0, plane: the boosts, exact symmetries of c's dynamics here, sit at 6.3-8.4 times the largest of the observed
+  algebra and S on seeds 42 and 43 (1.0 and 2.2 on 44); absolute quotients 1.8e-3 to 2.7e-3 (seed 44: 2.0e-4, 4.4e-4).
+  The development model (seed 7, 64^2, a shorter training) had 0.51. enc finds them exact: 5e-7 to 3.4e-6, at most 0.01 of
+  the largest.
+- plane, a = 1 over a = 0 (boosts over the largest): 2.5-3.0 on seeds 42 and 43, 5.8 and 9.3 on seed 44. In absolute
+  quotients the flow raises the boosts 9.6-16 times (seeds 42, 43; seed 44 84-135), and the model's error floor (the
+  largest of the observed algebra and S) 3.8-15 times with them.
+- seed 42 over a = 0, 0.5, 1, 2: plane's boost quotients 1.8e-3 / 2.1e-3, 2.7e-2 / 3.1e-2, 2.9e-2 / 3.2e-2, 3.5e-2 /
+  3.7e-2 (increasing, saturating above 0.5); over the largest 7-8, 40-46, 20-22, 3.8-4.1, as the one-step error grows
+  (0.0049, 0.013, 0.022, 0.039).
+- enc with the flow: boosts at 0.02-0.05 of the largest; at a = 1 absolute 3.7e-5 to 7.5e-5, 17-80 times their a = 0
+  values.
+- fixed: boosts at 0.97-1.14 of plane's on every run.
+- The superpositions, exact at a = 0, stay at 0.42-4.9 of the largest in plane and 0.29-7.3 in enc there: the stepper
+  is not linear (as in development). S's hidden lift in plane: -1.84 to -2.06 at a = 1 (the oracle's -2.00); at a = 0,
+  where z carries no flow, -2.09, -2.60, -3.42.
+Verdicts: NC0 MET (3/3), NC1 NOT MET (0/3), NC2 NOT MET (1/3: seed 44), NC3 MET (3/3), NC4 MET (3/3), NC5 MET, NC6 MET
+(8/8). NC5 holds for the quotients, as worded; over the largest the order breaks (7-8, 40-46, 20-22, 3.8-4.1), so the
+registered Meaning's "the separation grows with the flow" does not hold for the separation itself.
+Independent check (06.11.2026; a separate agent's own script on the raw json, rules read from the registration; scratchpad,
+not in the repository): every verdict and every summary number agrees exactly; a = 1's plane readout equals exp70's
+(results/tracer/exp70_summary.json; relative difference at most 1.6e-13); all 16 configs follow the recipe. fixed uses
+the unlifted quotients except for the rotation, S and c d_c, which take plane's values; with the unlifted S instead
+(1.006-1.49 times plane's at the same weight) fixed over plane stays within 0.67-1.17, so NC6 holds either way.
+Meaning: NC1 and NC2 not met: the plane readout separates the boosts of a model trained without a flow, where they are
+exact, 6-8 times on two seeds of three. exp70's separation through this readout (LT1, 9.4-21.8; repeated here at a = 1)
+is therefore not the flow's alone: on seeds 42 and 43 the flow adds a factor 2.5-3 over the no-flow artefact, on seed
+44 six to nine. The artefact is the readout's lift: plane lifts each candidate to z as if z were a physical field,
+while enc perturbs z as the encoder does when the history is transformed, and finds the no-flow boosts exact (NC3). With
+the flow enc keeps them (NC4): read as a map from c's history to c's future, the latent model keeps the boosts as window
+emulators do (TR6, LT2), their quotients 17-80 times above the no-flow values but at 0.02-0.05 of the error floor. No
+learned model of c alone in this campaign separates the boosts by a readout that passes the no-flow control; the flow's
+breaking shows from c alone through the simulator with a point lift of the hidden field (exp69, exp73's definition).
+A paper must withdraw "the latent model separates the boosts from c alone" (exp70, LT1) or state it with this control
+(6-8 times with no flow on two seeds of three).
+
+**A negative control for the latent readout: the latent model without a flow (exp78) -- development and
+pre-registration (05.11.2026; development on seed 7 at 64^2; written before any run on seeds 42-44; notebook 15).**
+Why (request 3 of the 12.10 reviews): exp70's plane readout separates the boosts of a model of c alone with a learned
+hidden field (LT1: 9.4-21.8 times the largest of the observed algebra and S). Is that the flow, or the readout's lift?
+With no flow, c_t = kappa Lap c and the heat closure's fields are exact symmetries of c's dynamics: a readout that still
+separates the boosts there is an artefact.
+Method: exp78_latent_control.py. exp69's tracer with the hidden vorticity's amplitudes times a (a = 0: no flow); exp70's
+LatentModel and recipe (an encoder of four snapshots of c gives z, a stepper advances (z, c); 1024 trajectories, 10000
+steps of 32, 40 modes, the loss on c over four steps); a = 1 is notebook 13's models. FINS on the data arm through each
+model (exp70.fins: 16 training and 8 held-out trajectories, pairs every 8, K = 8, float64 on the GPU), three readouts:
+plane (exp70's published: each candidate lifted to z as a point field with its best z d_z weight); fixed (z weights only
+on the rotation, S and c d_c, at their plane values; every other field with weight 0); enc (the encoder-consistent
+pencil: the window is perturbed by the field's characteristic at its four snapshots, z by the encoder's tangent along
+it, (z, c) transported by the stepper's tangent: the model read as a map from c's history to c's future, as exp69 reads
+window emulators).
+Development (seed 7, 64^2, 512 trajectories, 3000 steps of 16, 20 modes; one CPU thread, 88 min to train, 13 min per
+readout):
+| a | readout | one-step error | observed algebra and S, largest | boosts / largest | superpositions x, y, xy, x^2 - y^2, r^2 / largest |
+|---|---|---|---|---|---|
+| 0 | plane | 0.0060 | 1.1e-3 (d_t) | 0.51, 0.51 | 0.57, 0.49, 2.44, 0.30, 3.47 |
+| 0 | fixed | 0.0060 | 1.1e-3 (d_t) | 0.53, 0.55 | 0.57, 0.49, 2.44, 0.30, 3.55 |
+| 0 | enc | 0.0060 | 1.1e-3 (d_t) | 0.01, 0.01 | 0.55, 0.48, 2.40, 0.29, 3.58 |
+| 1 | plane | 0.0267 | 4.5e-3 (d_t) | 9.12, 11.97 | 0.23, 0.27, 0.24, 0.33, 1.08 |
+| 1 | fixed | 0.0267 | 4.6e-3 (d_t) | 9.09, 12.53 | 0.23, 0.27, 0.24, 0.33, 1.20 |
+| 1 | enc | 0.0267 | 4.6e-3 (d_t) | 0.03, 0.06 | 0.16, 0.18, 0.14, 0.26, 1.23 |
+- a = 0: plane keeps the boosts (0.51 of the largest); enc finds them exact (9.2e-6 and 7.3e-6) and lowers the rotation
+  and S tenfold (6.1e-5 and 9.0e-5, plane 6.6e-4 and 8.7e-4). The superpositions, exact symmetries here, stay at 0.30-3.6
+  of the largest in every readout: the stepper is not linear.
+- a = 1: plane separates the boosts (9.1 and 12.0; exp70 at 128^2: 9.4-21.8); enc does not (0.03 and 0.06): read as a
+  map from c's history to c's future, the model keeps the boosts as the window emulators do (LT2), though 14 and 38
+  times above its a = 0 values in absolute terms.
+- fixed is within 8 % of plane's boosts everywhere: their own z weight does not make the separation.
+Predictions (seeds 42-44 at a = 0 and a = 1; a = 0.5 and a = 2 on seed 42; 128^2, exp70's recipe):
+(NC0) a = 0: one-step error of c at most 0.02, on 3/3.
+(NC1) a = 0, plane: both boosts at most 2 times the largest of the observed algebra and S, on >= 2/3.
+(NC2) plane: both boosts over the largest at a = 1 at least 5 times the same at a = 0, per seed, on >= 2/3.
+(NC3) a = 0, enc: both boosts at most 0.1 of the largest, on >= 2/3.
+(NC4) a = 1, enc: both boosts at most 0.3 of the largest, on >= 2/3.
+(NC5) Seed 42, plane: both boosts' quotients increase with a over 0, 0.5, 1, 2.
+(NC6) fixed: both boosts within a factor 1.5 of plane's, on every run (8).
+No prediction: the superpositions and the smallest heat-false over the largest (development 0.30 and 0.23 in plane at
+a = 0 and 1); a = 1's plane readout repeats exp70's (the same models and readout).
+Meaning: NC1-NC2 met: the plane readout's separation of the boosts is the flow's, not the lift's: absent with no flow,
+at least five times larger with it. NC3 met: the encoder-consistent pencil finds the no-flow model's exact symmetries.
+NC4 met: read as a map from c's history to c's future, the model keeps the boosts with the flow as window emulators do;
+the flow's breaking is carried only by the point-field lift of the hidden field, the observed algebra's definition
+(exp73). NC5 met: the separation grows with the flow. NC6 met: it does not come from tuning the boosts' own lift.
+
+**The certified budget frontier of the best hidden lift (exp77) -- results (05-06.11.2026; seeds 42-44, three norms,
+four pairs each, k = 150; one job per (seed, norm, pair) on one thread, 495-528 s each).**
+Runs: runsA/fr_runs of this container; results/tracer/frontier/ (summary.json, summary.md with the verdicts, FR3 in
+psi with exp75's results/tracer/lcurve/summary.json; the per-pair files, logs/). Lower / upper bound over the scalar
+lift's leftover; ranges over seeds. The scalar lift's leftover equals exp75's to 8e-13 relative.
+- FR1, the boosts at budget 3: lower bounds 0.30-0.56 (psi), 0.40-0.68 (energy), 0.43-0.69 (enstrophy). The tightest is
+  seed 44's boost_y in psi, 0.301 (upper 0.32). At budget 0.3 they keep 0.79-0.90, 0.87-0.95, 0.83-0.94.
+- FR2, the superpositions at budget 0.3: in energy and enstrophy, the smallest lower bound per seed is 0.21, 0.30, 0.26
+  and 0.24, 0.30, 0.28. In psi, 0.12 on seed 42 (sup_xy), 0.052 on seed 44 (sup_xy; upper 0.33) and 0 on seed 43
+  (sup_xy; upper 0.32; seed 43's other four 0.24-0.84). Why: at k = 150 the Tikhonov points this budget needs are not
+  converged in the Krylov space. On seed 43 at lam = 1e-3 the gap ||G||^2 / lam (0.24 of the scalar lift's residual)
+  plus the budget term (0.31) exceeds the objective (0.37); at larger lam the budget term alone does, and at smaller lam
+  the points' size stays at 0.15 psi0 while the gap grows, so the bound is negative at every lam.
+- FR3, the rotation and S at budget 0.3, best feasible: 6.2e-5 to 1.4e-4 (energy), 3.5e-5 to 1.0e-4 (enstrophy); in psi
+  1.8e-3 to 2.8e-3 from exp77's points (150 steps in this norm do not converge for these two, as on seed 7) and 3.4e-5
+  to 9.4e-5 along exp75's path.
+- FR4, tightness at budget 0.1: lower over upper at least 0.89 (psi), 0.91 (energy), 0.92 (enstrophy).
+Verdicts: FR1 MET (3/3), FR2 NOT MET (2/3: seed 43 in psi), FR3 MET (3/3), FR4 MET (3/3).
+- Against exp75's path (psi, budget 0.3): the path keeps the superpositions at 0.42-1.0 of the scalar lift and the boosts
+  at 1.0; the frontier's feasible points leave 0.19-0.37 (sup_r2 0.84-0.92) and 0.82-0.93. At a fixed budget the path
+  overstates the superpositions' robustness up to five times (seed 42's sup_x2-y2: 1.0 against 0.20).
+Post hoc, not registered (05.11.2026; k = 300 in psi only, seeds 42-44, 913-976 s per job;
+results/tracer/frontier/k300_posthoc/): the superpositions' smallest lower bound at budget 0.3 is 0.18 (seed 42,
+sup_xy), 0.21 (seed 43, sup_xy) and 0.21 (seed 44, sup_x2-y2), so FR2's psi condition holds on 3/3; the rotation and S
+reach 3.8e-4 to 6.5e-4 from exp77's points alone, so FR3 in psi holds without exp75's path; FR1 (0.301, the same
+point) and FR4 (at least 0.89) do not change. The registered verdict stays FR2 NOT MET.
+Independent check (06.11.2026; a separate agent's own aggregation from the per-pair files, numpy only, verdict rules
+read from the registration; scratchpad script, not in the repository): every per-seed verdict and number agrees (1e-15
+relative); the lower bound's constant re-derived (grad f = 2G, f 2 lam-strongly convex, so f* >= f - ||G||^2 / lam) and
+tested on a toy problem with inexact points; no certified lower bound lies above any feasible point, exp77's or exp75's
+path's at its size; no k = 150 bound crosses a k = 300 one (seed 43's sup_xy at k = 300: 0.21 / 0.27).
+Meaning: in the energy and enstrophy norms the registered claim holds in full: an adjustment of the hidden vorticity
+within a third of the background's size leaves at least a fifth of each superposition's defect and 0.83 of each
+boost's, while the rotation's and S's fall to 1.4e-4 or less; the boosts keep 0.40 or more up to budget 3 (0.30 in
+psi), certified. In psi the claim is certified on two seeds of three at the registered k = 150; the failure on seed 43
+is one of the certificate's Krylov dimension (k = 300 certifies 0.21), not of the frontier, but it is reported as a
+failure. exp75's path, which keeps the superpositions whole up to budget 0.3, overstates how robust their breaking is:
+the best adjustment of that size removes 63-81% of the defect of four of them (sup_r2: 8-16%). A paper should state
+the budget claim from exp77's bounds and use exp75's path only for the boosts' plateau and the superpositions' slow
+fall at sizes far above the flow's.
+
+**The certified budget frontier of the best hidden lift (exp77) -- development and pre-registration (05.11.2026;
+development on seed 7, pair 0; written before any run on seeds 42-44, with exp75's seed 42 already finished and seed 43
+running).**
+Why: exp75 follows CGLS on dq0, which regularises implicitly in the q-norm, while its budget is in psi. Its leftover at a
+budget is therefore only an upper bound on the best leftover of that size: its first iterate can already be large in
+psi (the boosts: 8 psi0), and a smaller adjustment along another direction is never tried. exp75's registered Meaning
+("no hidden adjustment smaller than a third of the stream function removes any of the seven") does not follow from its
+path. A smoke run (seed 42, pair 0, 10 steps, psi norm) found sup_xy's leftover halved by an adjustment of 0.025 psi0,
+where exp75's path keeps all of it up to budget 0.1.
+Method: exp77_lift_frontier.py. For a norm of the adjustment d = dq0 - Qq0 (psi: ||Lap^-1 d||; energy: ||grad Lap^-1 d||;
+enstrophy: ||d||), y = the adjustment in that norm, d = T y (a Fourier multiplier), and min ||M y - r0||^2 over y with
+M = the c-response of exp75 composed with T and r0 the scalar lift's residual (exp75's R[0], reproduced to 1e-12). k = 150
+Golub-Kahan steps (right vectors reorthogonalised twice), Tikhonov solutions y(lam) inside the Krylov space on a fixed lam
+grid (lam_ref 10^[-8, 1], four per decade; lam_ref 10, 0.17, 0.15 for the three norms, about the largest eigenvalue of
+M^T M), each checked with the full tangent: the exact residual, ||y||^2 and G = M^T (M y - r0) + lam y. The Tikhonov
+objective f is 2 lam-strongly convex, so f* >= f(y) - ||G||^2 / lam, and by weak duality every adjustment with
+||y||^2 <= B^2 leaves at least f*(lam) - lam B^2; with one lam for all four pairs and B^2 = b^2 times the background's
+squared size (summed over pairs), this is a certified lower bound on the seed's best leftover at budget b (exp69's
+quotient, the same denominator as exp75). The checked points give the feasible upper bound. Both concern the linearised
+lift, as exp69's TR8 and exp75 do.
+Development (seed 7, pair 0; 500-510 s per norm on one thread beside another job; projected and exact residuals agree to
+5e-14, so the Krylov vectors stay orthogonal). Lower / upper bound over the scalar lift's leftover at budget 0.3:
+- psi: boosts 0.92/0.94 and 0.77/0.78; sup_x 0.45/0.47, sup_y 0.27/0.30, sup_xy 0.10/0.19, sup_x2-y2 0.23/0.26, sup_r2
+  0.90/0.92. The rotation and S stop at 2.6e-3 and 2.8e-3 (upper bound; 150 steps in this norm do not reach exp75's 1e-5).
+- energy: boosts 0.95/0.96 and 0.85/0.90; sups 0.49/0.49, 0.30/0.32, 0.20/0.22, 0.26/0.28, 0.94/0.97; the rotation and S
+  at 4.9e-5 and 6.9e-5 from budget 0.03 on.
+- enstrophy: boosts 0.95/0.96 and 0.82/0.86; sups 0.48/0.49, 0.27/0.30, 0.18/0.21, 0.25/0.27, 0.89/0.92; the rotation
+  and S at 8e-6 and 1.9e-5 from budget 0.03 on.
+- At budget 10 the boosts sit at 0.77 and 0.48 in every norm, certified (exp75's CGLS plateau on the same pair: 0.77 and
+  0.48). The certificate weakens as lam falls: at budgets 1-10 the lower bounds of the superpositions reach 0 in psi.
+Predictions (seeds 42-44, four pairs each, k = 150, the three norms; lower bounds are the certified ones):
+(FR1) The boosts: at budget 3, the lower bound is at least 0.3 of the scalar lift's leftover for both, in every norm, on
+3/3.
+(FR2) The superpositions: at budget 0.3, the lower bound is at least 0.05 of the scalar lift's leftover for each of the
+five, in every norm, on 3/3.
+(FR3) The observed algebra: at budget 0.3, the best feasible leftover of the rotation and of S is at most 1e-3 of the
+scalar lift's, in the energy and enstrophy norms from exp77's points, in the psi norm from exp77's points or exp75's
+path, on 3/3.
+(FR4) Tightness: at budget 0.1, the lower bound is at least 0.7 of the upper bound for each of H's seven, in every norm,
+on 3/3.
+No prediction: budgets 1 and above (the certificate weakens), where the superpositions plateau.
+Meaning: FR1-FR4 met: in every norm, an adjustment of the hidden vorticity within a third of the background's size
+leaves at least a twentieth of each superposition's defect and nearly all of each boost's, while the same budget removes
+the rotation's and S's defect to a thousandth or less; the boosts' plateau is certified. The separation of H's seven
+from the observed algebra is then a property of the lift class, not of the optimiser, and exp75's path, which keeps
+the superpositions whole up to budget 0.3, overstates how robust their breaking is.
+
+**The L-curve of the best hidden lift (exp75) -- results (05-06.11.2026; seeds 42-44, four pairs each, 2000
+iterations; one job per (seed, pair) on one thread, 3160-3430 s on seed 42 and 5750-6000 s on seeds 43-44; from seed 44,
+pair 1 on, one job at a time, after two side by side ran out of memory).**
+Runs: runsA/lc_runs of this container; results/tracer/lcurve/ (summary.json, summary.md with the verdicts, the
+per-pair files, logs/). Ratios are over the scalar lift's leftover; ranges over seeds.
+- LC1: within budget 0.3 the rotation reaches 1.6e-12, 4.1e-12, 5.6e-12 and S 7.2e-13, 2.5e-12, 2.3e-12 (3.4e-5 to
+  9.4e-5 of the scalar lift's). Where the drop happens differs: at budget 0.1 seed 43 is already at 4.4e-12 and 2.8e-12,
+  seed 42 at 2.3e-9 and 3.7e-9, seed 44 has not moved (1.6e-7, 6.8e-8). Their adjustments end at 0.25-1.06 psi0.
+- LC2a: within budget 0.3, H's seven keep 0.42 to 1.0. sup_xy is the lowest on every seed (0.49, 0.42, 0.59); on seeds
+  42 and 44 the other six keep 1.0 (their path has not yet moved), on seed 43 sup_x, sup_y and sup_x2-y2 keep 0.68-0.78.
+- LC2b: the smallest of H's seven within budget 0.3 is 5.9e7 to 6.8e7 times the larger of the rotation and S.
+- LC3: the boosts' leftover at 2000 iterations is 0.97-1.0 of that at 200. They plateau at 0.45 and 0.42 (seed 42),
+  0.52 and 0.48 (43), 0.35 and 0.27 (44) of the scalar lift; their first iterate already moves 5.9-13.8 psi0.
+- No prediction, the superpositions: at 2000 iterations 0.12-0.26 of the scalar lift, with adjustments of 18-145 psi0
+  (sup_r2 0.20-0.26 at 2500-3150 psi0); 1000 to 2000 iterations lower them by 1-7% more, so they slow down but have not
+  stopped. At budget 1 they keep 0.28-0.66, at budget 10 0.14-0.31 (sup_r2 1.0 at budget 1, 0.63-1.0 at budget 10).
+Verdicts: LC1 MET (3/3), LC2a MET (3/3), LC2b MET (3/3), LC3 MET (3/3).
+Independent check (06.11.2026; the agent of exp77's results above): the same verdicts and numbers (exact agreement);
+the tightest margin is LC1 on seed 44 (5.6e-12 at 0.28 psi0; the next point, at 0.35 psi0, gives 5.4e-12).
+Meaning: along exp69's CGLS path the observed algebra is absorbed within a third of psi0, to 1e-4 of its scalar-lift
+leftover or less, while H's seven keep at least 0.42 at that size; the boosts plateau at 0.27-0.52 of the scalar lift
+at every size the path reaches (up to 100 psi0), and the superpositions fall only with adjustments 20-150 times the
+flow. The path gives an upper bound on the best leftover at a budget, not the best leftover itself (exp77's
+pre-registration), so the registered Meaning's claim about every adjustment below a third of psi0 does not follow from
+it. exp77's results above settle it: adjustments within budget 0.3 leave the superpositions 0.19-0.37 of the scalar
+lift in psi (this path: 0.42-1.0), with a certified lower bound under them.
+
+**The L-curve of the best hidden lift (exp75) -- development and pre-registration (05.11.2026; development on seed 7
+only; written before any run on seeds 42-44).**
+Request 4 of the 12.10 mock reviews (do the superpositions stay broken as the hidden adjustment grows?). exp75_lcurve.py:
+exp69's best hidden lift (CGLS on the full system's tangent over a perturbation dq0 of the hidden vorticity at the
+start, from the scalar lift), followed for 2000 iterations and recorded at 0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000
+and 2000: the leftover (sum over pairs over the scalar lift's pencil denominator, exp69's quotient) against the
+adjustment's size, ||Lap^-1 (dq0 - Qq0)|| over ||psi0|| (whole box, root of the sums over pairs). budget(b): the lowest
+leftover recorded with the adjustment at most b psi0. Candidates: d_x, the rotation, S (with its weight -2) and H's
+seven. One job per (seed, pair); exp69's TR8 pairs (trajectories 0-3, starts 10 and 26).
+Development (seed 7, pair 0, 300 iterations, 483 s on two threads, 1.6 s per iteration):
+- The rotation and S fall from 4.4e-8 and 1.8e-8 to 4.6e-13 and 4.7e-13; at budget 0.1 to 8.0e-11 and 1.7e-12; their
+  adjustment ends at 0.18 and 0.12 psi0.
+- The boosts plateau at 0.77 (boost_x) and 0.48 (boost_y) of the scalar lift from iteration 10 on; their first iterate
+  already needs 7.7-8.6 psi0, so within any budget up to 3 psi0 they keep their scalar-lift values.
+- The superpositions keep falling to 200 iterations: 0.11-0.37 of the scalar lift at the end, with adjustments of 10-35
+  psi0 (sup_r2 0.31 at 1100 psi0). Within budget 0.3 they keep 0.45 (sup_xy) to 1.0 of their scalar-lift values.
+Predictions (seeds 42-44, four pairs each, 2000 iterations):
+(LC1) Within budget 0.3, the rotation and S reach at most 1e-11, on 3/3.
+(LC2a) Within budget 0.3, each of H's seven keeps at least 0.3 of its scalar-lift leftover, on 3/3.
+(LC2b) Within budget 0.3, the smallest of H's seven is at least 1e4 times the larger of the rotation and S, on 3/3.
+(LC3) The boosts plateau: the leftover at 2000 iterations is at least 0.7 times that at 200, for both, on 3/3.
+No prediction: whether the superpositions plateau, and where; the leftovers at budgets 1, 3 and 10.
+Meaning: LC1-LC3 met: no hidden adjustment smaller than a third of the stream function removes any of the seven,
+while the observed algebra needs less than that; the boosts' breaking cannot be absorbed at any size (they plateau);
+the superpositions fall only with adjustments larger than the flow itself, so in a physical sense they stay broken,
+and TR8's open question becomes a statement about the size of the hidden adjustment.
+
+**The tracer on the beta-plane, simulator arm (exp76) -- results (05.11.2026; seeds 42-51 on two CPU workers, one
+thread each; a container restart stopped the runners after seed 45, and the remaining six were resumed with the same
+command).**
+Runs: runsA/beta_runs of this container; results/tracer/beta/ (summary.json, summary.md with the verdicts, the per-seed
+files). Pencil 443-511 s per seed on one thread.
+- B5 (d_x, d_y, d_t, d_c, c d_c): largest quotient 2.7e-14 to 2.1e-13; the five lowest eigenvectors miss 3.3e-12 to
+  3.5e-11 of B5.
+- Broken by beta: the rotation 6.9e-6 to 1.4e-5 (6.1e7 to 4.7e8 times B5's largest), S 3.1e-5 to 8.3e-5 (1.7e8 to
+  2.4e9); H's seven at least 2.1e-4 (1.4e9 and above).
+- Eigenvalues: 5th at most 2.6e-13, 6th 4.1e-6 to 9.7e-6 (the rotation), 7th 2.6e-5 to 6.7e-5 (S), 8th 2.1e-4 to 4.7e-4.
+  The own count is 7 on 7/10, 6 on 1/10 and 5 on 2/10: with the floor of 1e-6 the five exact fields sit together, and
+  the largest ratio falls at the 7th, where the weakly broken rotation and S end, unless the 5th-to-6th ratio wins. The
+  quotients separate B5 from them by eight decades; the count, tuned on the f-plane, does not.
+Verdicts: BT1 MET (10/10), BT2 MET (10/10), BT3 MET (10/10), BT4 MET (10/10); own count 5 on 2/10 (no prediction).
+- Post hoc, against the f-plane (exp69's oracle quotients on the same seeds, results/tracer/summary.json; the 11.10 runs,
+  whose data this container reproduces, see exp74): the rotation's quotient rises 118-376 times with beta (from 2.9e-8
+  to 8.7e-8, the box's and grid's floor), S's 570-1990 times (from 1.6e-8 to 5.5e-8). beta's breaking is resolved two to
+  three decades above the f-plane floor of the same two fields, not only eight decades above B5.
+Independent check (05.11.2026; a separate agent with its own pseudo-spectral solver, 2/3 dealiasing and a tangent-linear
+RK4, no code shared; relative L2 transport defects of c over T = 0.4 at L = 16, 128^2; scripts and outputs in
+results/tracer/verify_A2/, the cached states in followup/):
+- From two of exp69's cached states (seed 4042, trajectory 0 at snapshot 10, trajectory 1 at 26): B5 at round-off (d_t
+  at the RK4 floor, 16 times lower at dt / 2); the rotation 5.9e-5 to 8.6e-5 at beta = 0 and 9.3e-4 to 9.6e-4 at beta =
+  0.5 (11 to 16 times), S 3.1e-5 to 7.0e-5 and 2.3e-3 to 3.4e-3 (48 to 74 times); the heat boost 2.6e-2 to 4.4e-2 with
+  and without beta. The pipeline's ratios in amplitude (square roots of the quotient ratios: 11-19 and 24-45) agree in
+  order. The pointwise lift of psi and the scalar lift of q (S's weight -2) coincide for these fields.
+- From its own first initial data (Gaussian vortices with a compensating one, so a dipole far field, psi ~ 1/r): the
+  beta = 0 floor of the rotation and S was 4e-3 to 1.2e-2, scaling as L^-4 and L^-2 and not with resolution or dt, and
+  beta lifted them only 1.3 to 6 times; with exp69's shielded vortices (psi decays exponentially) the floor is 100 times
+  lower.
+- Also confirmed: exp73's beta-plane algebra (10, decaying part B5) with its own prolongation code.
+Meaning: the observed algebra changes with the hidden dynamics as exp73 says, and FINS through the simulator reads the
+change from c: beta's breaking of the rotation and S over K = 8 steps is small (1e-5) but resolved far above the exact
+fields and two to three decades above the same fields' f-plane floor. In a periodic box that floor is set by how fast
+psi decays, so the definition's state-space condition (a decaying psi) is also a numerical one: with a slowly decaying
+psi the box itself breaks the rotation and S at the level beta does. The gap-based count is not a reliable readout when a
+field is broken this weakly; a paper must report the spectrum, not only the count.
+
+**The tracer on the beta-plane, simulator arm (exp76) -- development and pre-registration (05.11.2026; development on
+seed 7 only; written before any run on seeds 42-51).**
+exp76_beta_tracer.py: exp69's system with beta = 0.5 in the flow (pyqg's convention, q_t = -div(u q) - beta v; exp61's
+beta regime), the same initial conditions, grid and oracle arm (16 trajectories of data seed 4000 + s, 80 pairs, K = 8,
+the scalar lift of q with S's weight -2), its own cache. Ground truth (exp73, case beta, independently re-derived): the
+observed algebra is B5 = {d_x, d_y, d_t, d_c, c d_c}; beta breaks the rotation and S. Summary readouts from the saved
+pencils: the quotients, the pencil on B5, and the D-metric principal angles between B5 and the five lowest eigenvectors
+(missing = 5 minus the sum of the squared cosines).
+Smoke (64^2, 4 trajectories, 12 pairs): B5 at most 1.2e-11; rotation 1.6e-5, S 5.7e-5; own count 6.
+Development (128^2, seed 7; pencil 247 s on two threads): eigenvalues 5th 3.8e-14, 6th 8.7e-6, 7th 3.9e-5; own count 5
+(the ratio 8.7 at the 5th against 8.5 at the 7th: fragile). B5's quotients at most 3.2e-14 (d_t), the translations at
+1e-20 (on the grid they are exact, unlike the rotation of exp69, whose aliasing sat at 3e-8); rotation 1.2e-5 (3.7e8
+times B5's largest), S 5.2e-5 (1.6e9), H's seven 2.2e-4 to 2.3e-2 (6.8e9 and above); missing 8.4e-12.
+Predictions (seeds 42-51):
+(BT1) B5's largest quotient at most 1e-10, on >= 9/10.
+(BT2) The rotation's and S's quotients each at least 1e3 times B5's largest, on >= 9/10.
+(BT3) Each of H's seven at least 1e3 times B5's largest, on >= 9/10.
+(BT4) The five lowest eigenvectors miss at most 0.01 of B5, on >= 9/10.
+No prediction: the own count (fragile, see development) and the rotation's and S's values.
+Meaning: BT1-BT4 met: the observed algebra changes with the hidden dynamics as exp73 says, and FINS through the
+simulator reads it from c, including the loss of the rotation and S that beta causes over K = 8 steps.
+
+**Equal-access two-stage rows for the tracer in a hidden flow (exp74) -- results (05.11.2026; seeds 42-51, 20 runs on
+two CPU workers, about 12 minutes).**
+Runs: runsA/qc_runs of this container (exp74 regress and exp69 regress per seed); results/tracer/qc/ (summary.json,
+summary.md with the verdicts, the per-seed files). exp69's reference closure reproduces the 11.10 log seed by seed
+(s45 with the drift and the spurious (c^2)_y, (c^3)_y; s48 and s49 with -0.011 c^2), so this container's environment
+gives the same data.
+- qc, c-equation, 10/10: c_t = -d_x(u c) - d_y(v c) + 0.05 c_xx + 0.05 c_yy and nothing else; the advection coefficients
+  within 3.1e-7 of -1, the diffusivities within 2.9e-8 of 0.05; weak residual 1.2e-6 to 1.5e-6.
+- qc, q-equation, 10/10: q_t = -d_x(u q) - d_y(v q), coefficients within 6.8e-6 of -1; residual 1.6e-5 to 9.7e-5.
+- Rounded to three digits: the true system on 10/10, algebra 15, projection equal to exp73's (rank 12), the projection of
+  the decaying part the observed algebra (rank 7).
+- Fitted (unrounded) system, 10/10: 12 singular values below 1e-8 (8 at round-off, the boosts and accelerations at
+  9.2e-12 to 3.7e-10), then 1.0e-4 to 2.1e-4. The fitted coefficients of d_x(u f) and d_y(v f) differ by 1.1e-8 to 9.4e-6
+  (q) and 2.7e-9 to 1.1e-7 (c), so the rotation, d_c and the frame are not in the fitted equation's algebra. Their
+  breaking is the same on every seed (rotation 0.1015, d_c 0.0718; the frame 2.3e-4 to 4.6e-4) because the determining
+  rows that carry only the anisotropy are normalised to unit length: the readout says that they are broken, not by how
+  much. Of the observed algebra the fitted equation keeps d_x, d_y, d_t, S and c d_c (5/7) on every seed.
+- Post hoc (exp74 exact, not registered; results/tracer/qc/exact.json, exact.md): the exact algebra of the unrounded fit
+  (exact rationals of the fitted floats) has dimension 8 on 10/10: d_x, d_y, d_t, S, c d_c and the three vertical
+  fields, projection rank 5, all compatible with a decaying psi. The 12 singular values below 1e-8 are a count at the
+  tolerance, not a dimension: the boosts and accelerations are exactly broken, with determining coefficients of 5e-7 to
+  1.3e-5 (the rotation's 1.2e-6 to 6.0e-6; independent check below), and sit at 1e-10 only because their rows are
+  normalised together with large ones. Mechanisms (independent check): the named boosts and accelerations need each
+  advection coefficient to be exactly -1, and no rescaled lift survives because the coefficients of q and c differ; the
+  rotation is broken by the unequal coefficients of d_x(u f) and d_y(v f) and by the unequal diffusivities of c_xx and
+  c_yy (the larger effect in the c-equation on s47); d_c only by (b_c - a_c) psi_xy c; the frame by both.
+- crot, 10/10: c_t = k Lap c, k = 0.041-0.049, residual 0.63-0.73; algebra 14 with the observed algebra (rotation kept),
+  S and H's seven.
+- Gate: exp69's reference closure (residual 0.63-0.68) and crot are rejected on 10/10, qc passes on 10/10.
+- Times: weak SINDy on (q, c) 48-56 s per seed; the fitted system's determining rows 12-20 s, the rounded system's exact
+  algebra 5-6 s.
+Verdicts: QC1 MET (10/10), QC2 MET (10/10), QC3 MET (10/10), QC4 MET (10/10), CR1 MET (10/10), G1 MET (10/10).
+Meaning:
+- With q observed, the two-stage route identifies the full system to 1e-6 and, after rounding, returns its algebra and
+  the observed algebra. FINS's simulator arm has no advantage over an equal-access two-stage route on this system; the
+  hidden-variable claims must rest on what is computed from c alone (the learned arms, the lift analysis) and on the
+  definition and the necessity statement (exp73).
+- The exact algebra of a fitted equation is fragile: an anisotropy of 1e-8 to 1e-5 in the fitted transport loses the
+  rotation and d_c (TR5's mechanism), and advection coefficients 1e-6 away from -1, unequal between q and c, lose the
+  boosts, accelerations and the frame; the exact algebra falls from 15 to 8 (post hoc). Rounding, or one isotropic
+  transport column J(psi, f), is a modelling choice that restores them.
+Independent check (05.11.2026; a separate agent with its own sympy prolongation over QQ, no code shared; seeds 42, 47,
+51; scripts and outputs in results/tracer/verify_A2/): the exact system gives 15 / 12 / 7 and the beta-plane 10
+with decaying part B5 (exp73's numbers again); the rounded fits 15 / 12 / 7 (the agent had seen the pipeline's rounded
+numbers in the per-seed files before computing); the unrounded fits 8 / 5 / 5 with the same eight fields as the post-hoc
+readout; the coefficient gaps inside the ranges quoted above. Not checked: crot.
+- On c alone the closure is wrong whatever the library: the rotation-invariant library keeps the rotation (TR5's loss is
+  the reference library's) and still returns H's seven. The residual gate makes the c-only route abstain on every seed
+  instead of reporting H.
+
+**Equal-access two-stage rows for the tracer in a hidden flow (exp74) -- development and pre-registration (05.11.2026;
+development on seed 7 only; written before any run on seeds 42-51).**
+Request 1 of the 12.10 mock reviews (the advocate's scratch run: with q observed and the Biot-Savart transport columns
+the c-equation is exact on 10/10). exp74_two_stage_qc.py on exp69's data (16 trajectories of data seed 4000 + s at
+128^2, float64, q and c). Arms:
+- qc: weak SINDy on q with exp61_wsindy's completion at kd2 = 0, on c with the reference library plus d_x(u c), d_y(v c)
+  (the same velocity); the identified system in local form, Lap psi_t = F_q, c_t = F_c, and its point symmetries in the
+  degree-two class in (x, y, t, psi, c) by exp73: (i) the singular values of the fitted system's determining rows in
+  scaled variables (x / 8, t / 2.5, psi and c over their standard deviations), exact rationals of the fitted floats, rows
+  normalised as in exp69.determining2d, tolerance 1e-8; (ii) the exact algebra of the system rounded to three
+  significant digits, its projection onto (x, y, t, c) and the projection of its part that keeps a decaying psi.
+- crot: weak SINDy on c alone with the rotation-invariant library Lap^n (c^j), n <= 2, j = 1..3, and a constant; the
+  identified equation's algebra in exp69's class (exp69.determining2d, 1e-8).
+- gate: a closure whose relative weak residual exceeds 0.1 reports no algebra; applied to qc, crot and exp69's reference
+  closure (exp69 regress rerun per seed by the same runner).
+Environment of this container: torch 2.15.0 (CPU), numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, neuraloperator 2.0.0; pyqg
+0.7.2 built from its sdist with Cython 3.0.12 and `# cython: language_level=2` prepended to pyqg/kernel.pyx (the kernel
+does not compile under Cython 3's defaults; exp61 imports pyqg, the tracer data do not use it).
+Development (seed 7):
+- qc (50 s): q_t = -0.99999 d_x(u q) - 0.999991 d_y(v q) (residual 1.0e-4); c_t = -1.0000 d_x(u c) - 1.0000 d_y(v c)
+  + 0.0500 c_xx + 0.0500 c_yy (residual 1.3e-6).
+- Fitted system: 12 singular values below 1e-8 (8 at round-off; the boosts and accelerations at 2.4e-10 to 5.1e-10,
+  broken by the 1e-5 mismatch between the advection coefficients of q and c), then 1.2e-4 and a gap to 3.6e-2. The
+  rotation (1.0e-1), d_c (7.2e-2) and the rotating frame (2.6e-4) are broken: the fitted coefficients of d_x(u f) and
+  d_y(v f) differ (by 5e-7 for q, 1.6e-8 for c), so their sum is not J(psi, f) exactly, and the determining rows that
+  carry only this difference are normalised to unit length. The observed algebra keeps 5 of 7 (the rotation and d_c
+  lost).
+- Rounded to three digits the system is the true one: algebra 15 = 12 + 3 vertical, its projection equal to exp73's,
+  the projection of its decaying part the observed algebra.
+- crot: c_t = 0.0416 Lap c (residual 0.725); algebra 14, the observed algebra with the rotation, S and H's seven.
+- exp69's reference closure: c_t = 0.0402 c_xx + 0.0429 c_yy (residual 0.725); 14, rotation lost, H's seven in it.
+Predictions (seeds 42-51):
+(QC1) qc's c-equation is d_x(u c), d_y(v c), c_xx, c_yy and nothing else, the advection coefficients within 1e-3 of -1
+      and the diffusivities within 1e-3 of 0.05, on >= 9/10.
+(QC2) qc's q-equation is d_x(u q), d_y(v q) and nothing else, both coefficients within 0.02 of -1, on >= 9/10.
+(QC3) The rounded system's algebra has dimension 15, its projection equals exp73's (rank 12) and the projection of its
+      decaying part is the observed algebra (rank 7), on >= 9/10.
+(QC4) The rotation is not in the fitted (unrounded) system's algebra at 1e-8, on >= 9/10.
+(CR1) crot identifies c_t = k Lap c alone with k in [0.035, 0.06] on >= 8/10; on each such seed its algebra has 14
+      dimensions, H's seven in it (in_H 7) and the rotation kept.
+(G1) The gate rejects exp69's reference closure and crot (weak residual > 0.1) on 10/10 and passes qc (both residuals
+     <= 0.1) on 10/10.
+No prediction: the fitted system's count and which of the observed algebra it keeps beyond QC4; the run times.
+What the outcomes mean:
+- QC1-QC3 met: with q observed, the two-stage route identifies the full system and, after rounding, recovers its
+  algebra and the observed algebra. FINS's simulator arm then has no advantage over an equal-access two-stage route, and
+  the hidden-variable claims rest on the c-only arms and the lift analysis. QC4 met: the exact algebra of a fitted
+  equation is fragile (TR5's mechanism at a 1e-7 anisotropy); rounding or an isotropic transport column is the modelling
+  choice that restores it.
+- CR1 met: a rotation-invariant library on c alone keeps the rotation (TR5's loss is the library's) and still returns
+  H's seven. G1 met: a residual gate makes the c-only route abstain instead of reporting H.
+- QC1 or QC2 not met: weak SINDy needs more than the transport columns (pyqg's filter acts on both fields); report the
+  terms.
+
+**The point symmetries of the local (psi, c) system and the observed algebra (exp73) -- results (05.11.2026; symbolic,
+no seeds; request 2 of the 12.10 mock reviews).**
+exp73_projected_algebra.py; outputs in results/tracer/exp73/. The system Lap psi_t = -J(psi, Lap psi) + nu Lap^2 psi -
+beta psi_x, c_t = -J(psi, c) + kappa Lap c; the class: fields of degree <= 2 in (x, y, t, psi, c), 105 coefficients;
+determining equations with the principal derivatives psi_{x^a y^b t^k} (a >= 2, k >= 1) and c_{x^a y^b t^k} (k >= 1)
+eliminated, the remaining jets free; exact null space over QQ (each case 1-9 s).
+- The flow alone (nu 0): 14 fields: d_t, t d_t - psi d_psi, x d_x + y d_y + 2 psi d_psi, the rotation, f(t) d_x -
+  f'(t) y d_psi and g(t) d_y + g'(t) x d_psi with f, g in {1, t, t^2}, h(t) d_psi with h in {1, t, t^2}, and the
+  rotating frame t (x d_y - y d_x) + (x^2 + y^2)/2 d_psi: Bihlo and Popovych's algebra of the barotropic vorticity
+  equation within the class (a time-dependent angular velocity is outside the class, and its Euler force is not a
+  gradient).
+- f-plane with the tracer (kappa 1/20; nu 0 and nu 1/1000 alike): 15 fields, 12 projectable with a nonzero projection
+  and 3 vertical (d_psi, t d_psi, t^2 d_psi); the two scalings survive only as S = x d_x + y d_y + 2t d_t. The projection
+  onto (x, y, t, c) has rank 12 (the observed algebra, the four time-dependent translations and the frame). The fields
+  that add no psi-free part to psi (phi = 0 at psi = 0), the only ones that keep a decaying stream function decaying,
+  number 7 and project onto the observed algebra exactly. The 12.10 mathematician's count (16 = 12 + 4) is one too high:
+  the class holds three vertical fields.
+- kappa 0: 17 (both scalings, c^2 d_c); decaying 9.
+- beta-plane (beta 1/2, kappa 1/20): 10: d_x, d_y, d_t, t d_x - y d_psi, t^2 d_x - 2 t y d_psi, the three vertical, d_c,
+  c d_c; decaying 5 (d_x, d_y, d_t, d_c, c d_c). beta breaks the rotation, S, the frame and the
+  time-dependent meridional translations (d_y itself survives).
+- Independent check (05.11; a separate agent with its own code, not shown exp73): the same subspaces in all five cases
+  (15, 15, 17, 10, 14; projections 12, 12, 14, 7; compatible 7, 7, 9, 5), computed twice (eliminating psi_xxt and,
+  separately, psi_yyt) and every basis field re-checked with the classical prolongation formula. The frame's sign settled
+  analytically: t R + s (x^2 + y^2)/2 d_psi with R = y d_x - x d_y leaves (1 - s) R q and (1 - s) R c. The broken scalings
+  leave -kappa Lap c (t d_t - psi d_psi) and 2 kappa Lap c (x d_x + y d_y + 2 psi d_psi) in the tracer equation; c^2 d_c
+  leaves -2 kappa |grad c|^2.
+- Definition of the observed algebra, the table and a necessity statement for point lifts (with a proof sketch for a
+  mathematician to check): the project doc claude/FINS_A_observed_algebra.md.
+
+### Line D: conservation laws from the solution operator (IDs D73-D93)
+
+Branch conservation to D86, branch integration from D87; newest first. Project doc:
+claude/FINS_D_conservation_summary.md.
+
+**D93-original: architecture transfer to the repository's unmodified CNO (exp93_original_cno.py) --
+development, replacement and pre-registration (19.11.2026; fresh seeds 152-154, notebook 24-original, written before
+any run on them).** The first proposed D93 used a new full-resolution residual network with Fourier resampling. That
+was not the repository CNO and was also too expensive; it is withdrawn before any completed registered result. Its
+checkpoints or logs, if produced, are development for a different architecture and are not evidence for or against CNO.
+The present experiment uses pde/cno1d.py unchanged: ordinary Conv1d, residual U-Net blocks and bicubic antialiased
+interpolation; no FFT occurs in the model. Batch normalisation is off.
+Question: does D92's tangent-supervised ladder transfer to the existing convolutional neural operator, and what is the
+paired effect of tangent supervision on identical data? The original CNO is not exactly shift-equivariant, so this is
+reported explicitly rather than assumed away. The primary ladder floor remains F_C from exp90_ladder.cons_readout:
+F_C = sum_x,k ||d_x(S_theta^k u - S^k u)||^2 / sum_x,k ||d_x(S^k u - u)||^2 on the conservation readout windows.
+It is a directly measured rollout error and does not require an exact architectural u_x symmetry. F_S and the CNO
+translation defect are diagnostics, not the primary floor. If the CNO's own architectural bias saturates the symmetry
+readout, the transfer is inconclusive rather than evidence against tangent supervision.
+Development checks: 105545 parameters, the original CNO's count; translation defects on random float64 inputs are
+nonzero (0.012-0.016 in the check), as expected and not used as a gate. JVP against central FD has relative error
+5.87e-10 at h=1e-7 and 5.62e-12 at D92's training h=1e-5. Both arms passed two-step training and reduced
+readout/summary smoke tests. No scientific result is claimed from those smoke runs.
+Method: BO and fKdV; levels 2 and 3, (4096,16000) and (16384,64000) trajectories/steps; fresh seeds 152-154; paired
+value-only and value+tangent arms, 24 models. Same data, initial weights and value-based checkpoint selection; the
+value-only arm does not generate training central pairs, while both record held-out tangent error on the same pairs.
+Readouts, normalisers, pooled Theil-Sen rule and C1-C6 thresholds follow D92; 90% bootstrap intervals use the three
+seeds. BOB remains omitted because its below-floor breaking tests a resolution limit rather than architecture transfer.
+Pre-registration:
+- C1: tangent-CNO's median FC fall from level 2 to 3 >= 1.5 for BO and fKdV; a stalled floor makes transfer
+  inconclusive.
+- C2: with that gate, BO follows (slope >= 0.35) and fKdV plateaus (<= 0.2).
+- C3: tangent-CNO BO at level 3 identifies K4, missing < 0.05 on all three seeds.
+- C4: tangent-CNO fKdV at level 3 has learned/exact breaking in [0.8,1.5] and sqrt(lam_weyl)-eta > 0 on all three.
+- C5: Weyl's bound holds at every symmetry level of every run in both arms.
+- C6: median paired tangent/value held-out tangent error < 1 for both equations at both levels. The value-only arm is
+  not required to fail C2: if it also succeeds, tangent supervision is not necessary for this architecture.
+Commands: `FINS_nb24_original_cno_colab.ipynb`; per (arm, pde, seed, level)
+`python exp93_original_cno.py train --arm <arm> --pde <pde> --seed <s> --level <l> --ckpt <dir>`, then `read` with
+`--out <runs>/<arm>/<pde>_s<s>_l<l>.json`; verdicts
+`python exp93_original_cno.py summary --runs <runs> --seeds 152,153,154 --out <stem>`.
+
+Implementation correction to D93-original (19.11.2026): two tangent-fkdv runs were interrupted and then failed to
+resume because read_partial(..., map_location=dev) also mapped the saved CPU RNG state to the GPU, while
+torch.set_rng_state requires a CPU ByteTensor. RNG states are now explicitly restored with .cpu() in exp90, exp92 and
+exp93-original. The two affected runs (s152 level 2 and s154 level 3) can resume from their partial checkpoints; no
+completed run or recorded scientific value is changed. The existing summary's missing list and incomplete verdicts
+must not be interpreted as the final D93 result until these two readouts finish.
+
+**D93-original -- results (19.11.2026; original repository CNO, paired value/tangent arms, seeds 152-154, 24 models).**
+Runs: `results/conservation/d93_original_runs/` (24 raw JSON and training/readout logs), summary
+`results/conservation/d93_original_summary.json`. All 24 completed; missing = none. C1-C4 NOT MET; C5 and C6 MET.
+For tangent-CNO the median FC fall from level 2 to 3 is 1.162 (bo) and 0.955 (fkdv), below the 1.5 gate, so both
+symmetry ladder readings are inconclusive. BO K4 missing is 0.943-0.956 on 3/3; fKdV learned/exact breaking is
+20.9-46.2 and the certificates are negative on 3/3. Weyl holds on 204/204 levels. In contrast, C6's paired
+tangent/value median held-out tangent-error ratios are 0.327 and 0.180 for bo levels 2 and 3, and 0.537 and 0.387 for
+fkdv. The tangent arm's held-out value error is higher than the paired value-only arm's on both equations. Thus tangent
+supervision improves its direct target but does not rescue refinement when the architecture's value floor stalls.
+Independent recalculation from the raw JSON reproduced every floor fall, pooled slope, classification, C3-C6 input and
+verdict exactly. This is an architecture limitation/control, not evidence against D92's FNO result and not evidence
+against all CNO variants.
+
+**exp92 tangent-supervised ladder -- results (19.11.2026; notebook 22, Colab A100, six streams; seeds 142-146,
+60 steppers).** Runs: `results/conservation/d92_runs/` (60 raw JSON, training/readout and stream logs) and
+`results/conservation/d92_summary.json`. All 60 completed, no error markers. Verdicts E0-E6 and E8 all MET.
+Pooled median FC falls from level 2 to 3 are 4.96 (bo), 4.02 (fkdv), 4.78 (bob); symmetry slopes are 0.579
+[0.260,1.068], 0.0022 [-0.0009,0.0041] and 0.393 [0.104,0.945], giving follows/plateau/follows and the registered
+joint classes hierarchy/Hamiltonian/linearisable (bob's below-floor breaking remains the registered misreading).
+E5 is 15/15, with bo's largest K4 missing 1.43e-3; E6 is 5/5, fkdv's learned/exact 0.9948-0.9993 and certified lower
+bound 0.0206-0.0287. Weyl's bound holds on 460/460 symmetry levels. Reported secondary checks: per-seed classifications
+12/15 (bo s144 and bob s144 inconclusive, bob s145 plateau/dissipative); readout/held-out gap <= 1.5 on 13/15
+(fkdv s142 and bob s142 fail). Independent recalculation from the raw JSON reproduced the primary slopes, floor falls,
+counts, joint classes, verdicts and bootstrap intervals exactly.
+
+**exp91's ladder with tangent-supervised steppers (exp92) -- development and pre-registration (13.11.2026; development
+on the CPU, stepper seed 1, level 0; predictions E0-E6 and E8 for seeds 142-146, notebook 22, written before any run on
+them).**
+Question: in exp91 the float64 steppers' floors fell up the ladder and the conservation witness followed it, but their
+tangent along exact high-weight symmetries stopped improving from level 2 to 3 (bo's K4 fell 0.87-1.16 times, bob's w3
+and w4 0.70-1.34 and 0.79-1.18 times), so the symmetry statistic plateaued for exact and broken symmetries alike. If the
+steppers' tangents are trained as well, from simulator data only, does the symmetry witness recover its ladder: the
+exact symmetries' statistic following the floor (bo, bob), the broken one's plateauing (fkdv)?
+Diagnosis behind the design (post hoc on exp91's setting, not registered; scratch scripts, no steppers needed):
+- Not the 64-mode cutoff: an oracle stepper, exact on rfft modes below 64 and zero or the identity above them, reads
+  every weight level of the readout as the exact flow does (bo s138, s140, fkdv s138, bob s138; differences at
+  round-off, 1e-16 or below), since the readout's class fields carry at most 1e-19 of their energy above mode 64.
+- What the value loss leaves free: the training data carry 1.4e-4 of their energy above mode 8 and 3e-8 above mode 16,
+  the readout's w4 class fields 4e-2 and 1e-4 (bo s140). The trajectory error, dominated by the lowest modes, hardly
+  constrains the stepper's Jacobian where the high-weight directions live.
+Method (exp92_tangent.py): exp91's float64 ladder with exp90's data, recipe, held-out selection by the trajectory error,
+readouts, floors, rule and summary imported, and tangent supervision:
+- per training trajectory a generic direction v0 (A81's random-field family with the data's wavenumber scale, k0 from
+  the first 256 trajectories, so the directions are nested across levels; unit rms; seed 6600 + s, held-out 16600 + s)
+  and a central pair of simulator runs from u0 +- 1e-4 v0; the pair's tangent T = (u+ - u-) / 2e-4 agrees with the
+  solver's exact tangent transport to 2.2e-9 (bo), 4.7e-10 (fkdv), 1.5e-9 (bob). Equation-free: two more trajectories
+  per trajectory, never the equation or the readout's class (v0 carries 7e-3 of its energy above mode 8 and 3e-5 above
+  mode 16 at seed 1's scale, the w4 class fields 4e-2 and 1e-4).
+- loss = value loss + 1.0 x tangent loss; the tangent loss is the stepper's tangent rollout from T at the window's start
+  over the 4 steps against T, each step's squared error over the tangent's squared increment, as the value loss.
+- the stepper's tangent in training: a central difference of rms step 1e-5 on a batch of three (u, u +- s d), equal to
+  torch.func.jvp to 7e-12 over 4 steps (gradients 6e-12) and launching nearly the same GPU kernels as value training
+  (exp90's and exp91's steps were not arithmetic-bound: float64 ran no slower than float32); on the CPU 2.5 s per step
+  against 1.0 s for values, jvp 2.6 s. The held-out tangent error (jvp, every 4th window) is logged; the checkpoint is
+  still the one with the best held-out trajectory error.
+- the rule's floor-fall condition is 1.5 (exp90 and exp91: 2), in the pooled rule and in E0's top step. exp91's median
+  falls were 1.85, 1.98, 1.79 with consistent seeds; under 1.5 its pooled readings would have been E2 and E3 met, E1 and
+  E4 not (the symmetry statistic plateaued for all three). A stalled floor still fails it (exp90: bo 0.92, fkdv 1.27).
+Development (seed 1, level 0, CPU, two threads): training took 3527 s (bo) and 3759 s (fkdv) for 1000 steps; exp91's
+development steppers (values only; the same data, initial weights and batches) read on the same held-out directions for
+comparison. bo: held-out trajectory error 6.09e-3 at step 750 (exp91 6.59e-3), held-out tangent error 4.2e-3 over the
+four steps (exp91's stepper: 1.5e-2, and 2.7e-2 at the first step); F_S 7.92e-6 (9.62e-6), F_C 4.90e-5 (5.29e-5). The
+exact symmetries drop to the tangent floor: the flow K at w3 9.26e-6 (2.65e-5), K4 at w4 1.35e-5 (1.58e-4), so K4 is 1.7
+times F_S (16.4) and 0.27 times F_C (2.98); K4 identified (missing 2.5e-4). fkdv: held-out 3.62e-3 (3.94e-3), tangent
+3.2e-3 (exp91's stepper 8.9e-3); F_S 2.30e-6 (3.03e-6), F_C 1.46e-5 (1.83e-5); the broken w5.5 reads 7.60e-4 against its
+exact 5.68e-4 (exp91 2.15e-3), learned / exact 1.34 (3.79): its error part fell 8.5 times, the breaking stays; fKdV's
+exact w4 symmetry 8.71e-6 (6.22e-5). The conservation levels are unchanged in both (laws 3.5e-6 to 1.1e-5; the non-law
+levels at their exact values, bo's ranks 5 and 6 at 6.6e-5 and 1.1e-4 against 3.9e-5 and 1.2e-5).
+Prediction rationale: under tangent supervision the exact symmetries' quotients sit at the stepper's tangent floor (bo's
+w2, w3, w4 within 1.7 times of each other at level 0, against 16 in exp91), which training now drives with data and
+budget as it drives the trajectory error; so they should follow the floor at the top of the ladder, while fKdV's w5.5 is
+held at its breaking by the flow (its error part shrinks, the breaking stays). BOB's breaking (1e-9) stays below every
+floor: bob's statistic follows, the registered misreading of exp90 and exp91.
+Pre-registration (seeds 142-146; 60 steppers, notebook 22 on a Colab A100): E0-E6 as registered for exp90 and exp91
+(same rule, thresholds and wording, with the floor-fall condition at 1.5; E1: pooled over levels 2-3, the symmetry
+statistic at w* follows the floor for bo and bob, slope >= 0.35, and plateaus for fkdv, <= 0.2; E2: every law level
+follows; E3: every rank level without a law plateaus; E4: bo hierarchy, fkdv Hamiltonian, bob linearisable; E5: law
+levels and bo's K4 identified at level 3; E6: fkdv's w5.5 at level 3 within 0.8-1.5 of its exact breaking, certified),
+and E8: E1's slope criterion whatever the floor fall. Reported: per seed classes, Weyl's bound, exp91's E7 (the
+readout's one-step error at most 1.5 times the held-out error at level 3), the held-out tangent error per level.
+Expected weak points: (i) the tangent floor may fall less than the value floor at the top (exp91: F_S fell a median 1.39
+from level 2 to 3 for bo, F_C 1.85), which lowers the slope on F_C; (ii) E5 for bo: at w4 the readout data carry a
+second exact near-symmetry at 5e-8 to 1e-7 (exp91's readouts), which a learned floor near it can mix with K4 (exp90's
+s132); (iii) E0 and the floor-fall condition, if the tangent loss takes capacity from the values at level 3 (at level 0
+it did not); (iv) E3 for bo's rank 6, as before; (v) a 7-10 h run (a disconnect restarts the steppers in training).
+Commands: notebook 22 (experiments/colab/FINS_nb22_tangent_colab.ipynb): per (equation, seed, level) `python
+exp92_tangent.py train --pde <eq> --seed <s> --level <l> --ckpt <dir>`, then `python exp92_tangent.py read ... --out
+<runs>/<eq>_s<s>_l<l>.json`; verdicts `python exp92_tangent.py summary --runs <runs> --seeds 142,143,144,145,146 --out
+<stem>`.
+
+**exp90's accuracy ladder with float64 steppers (exp91) -- results (13.11.2026; notebook 21 on a Colab A100, six
+streams; seeds 137-141, 60 steppers; json and logs in fins_runs/nb21_in (fins_nb21.zip, the steppers not uploaded);
+summary results/conservation/d91_summary.json by the script's summary command).**
+Verdicts: E0 NOT MET (bo 0/5, fkdv 0/5, bob 1/5), E1-E4 NOT MET (all three inconclusive by the floor-fall condition), E5
+MET (15/15), E6 MET (5/5), E7 NOT MET (bo 4/5, fkdv 3/5, bob 3/5); reported: Weyl's bound at every level of every
+stepper (15/15).
+Independent check (13.11; an agent with its own numpy code on the raw json, the exact parts regenerated): every verdict,
+slope and floor reproduced (relative difference 0); exact per-level quotients from regenerated data (seeds 1137, 1140)
+to 2.5e-11; the accepted zip written 1.6 s after the pre-registration commit f0d912c, byte-identical to it; no truth in
+a count, no bug. E7 is scored only in the summary's printout, not in its json (d91_summary.json lacks it; the verdict
+above is the printout's and the check's). Its corrections and additions are folded into the items below: bob's floor
+fell less than in exp90 (median 1.79 against 2.66); E7 also fails on bob s138 (1.57); fkdv's w5.5 reads 1.07-1.38 of its
+breaking (exp90: 1.04-1.10); the stall of the symmetry statistic is not universal (fkdv's exact w4 symmetry still
+follows on 4/5 seeds); seed 138's F_S is about ten times the others' at levels 1-3 and rose from level 2 to 3 for fkdv
+and bob (an effect of the symmetry readout data, 4600 + s); held-out spikes of 27-216 times the best value occur after
+step 16000 at level 3 (the best checkpoint, the last step on 15/15, is kept).
+- The precision gap is gone and the ladder rises in the readouts, but not by the registered factor: from level 2 to 3
+  the held-out error fell 1.38-2.00 (bo), 1.53-1.98 (fkdv), 1.29-1.69 (bob) and F_C 1.40-2.86, 1.64-2.36, 1.21-3.41
+  (medians 1.85, 1.98, 1.79 against the 2 the rule needs; exp90: 0.92, 1.27, 2.66, so better for bo and fkdv, worse for
+  bob). The pooled rule is inconclusive for all three by its own condition. E7's failures are seed 137 in all three
+  equations (readout over held-out 2.07, 2.56, 2.58) fkdv s141 (1.86) and bob s138 (1.57): properties of those readout
+  sets, not of precision (the gap's seed ranking is the same across equations and already present at level 0,
+  correlation 0.92-0.99); the rest are 0.94-1.44, exp90's level-3 gaps 1.40-5.01.
+- The symmetry witness saturates where the floor does not. From level 2 to 3 F_C fell 1.40-2.86 and u_x's quotient F_S
+  1.27-1.89 (bo; F_S's median fall only 1.39), but the exact directions stopped: the flow K at w3 0.88-1.18 and K4 at w4
+  0.87-1.16 (bo), bob's w3 and w4 0.70-1.34 and 0.79-1.18; K4 sits at 4.5e-6 to 2.4e-5 at level 3. Read per seed, the
+  statistic of the exact symmetries plateaus (local slopes -0.23 to 0.17 for bo, -0.39 to 0.45 for bob) as fkdv's broken
+  one does (-0.03 to 0.21); one level lower bo's K4 still fell (slopes 0.19-0.56). Not universal: fkdv's exact w4
+  symmetry keeps following on 4/5 seeds. The stepper's tangent along high-weight directions stopped improving while its
+  trajectory error still fell: through these emulators the symmetry ladder cannot tell exact from broken at the top.
+- The conservation witness follows the ladder. Per seed, every law level follows (slopes 0.71-9.1, bo s141's u^2 0.25
+  the exception) and every non-law level of fkdv and bob plateaus (local slopes -0.02 to 0.07); bo's rank 5 plateaus on
+  5/5, its rank 6 on 3/5 (0.36 and 0.66 on s141, s137). The reported curve (levels within 3x the floor) is 4, 3, 1 at
+  levels 1-3 on every seed (6 for bo at level 0).
+- E5: all law levels and K4 identified at level 3 on 15/15 (exp90's near-tie at w4 did not recur). E6: fkdv's w5.5 at
+  level 3 within 1.07-1.38 of its exact breaking, certified on 5/5.
+Timing: training 903-1087 s at level 2 and 4109-4431 s at level 3 per stepper (float64 faster than exp90's float32 runs,
+1066-1322 and 4973-5376 s); about 5 h in all.
+Meaning: trained in float64 the steppers' readouts improve with the ladder, and the conservation pencil through their
+rollouts sorts laws from non-laws as the true flow does, laws falling with the floor and breakings read at their exact
+values. The symmetry pencil through their tangents does not: the tangent error along exact high-weight symmetries
+saturates at the top of the ladder at a level set by the architecture and training rather than by the data, so a plateau
+of the symmetry statistic no longer separates broken from exact. With the registered condition the rule is inconclusive
+for all three equations. Through a learned emulator, laws (values) are audited by accuracy refinement; symmetries
+(tangents) need tangent supervision or a different knob.
+
+**exp90's accuracy ladder with float64 steppers (exp91) -- development and pre-registration (13.11.2026; development on
+the CPU, stepper seed 1, level 0; predictions E0-E7 for seeds 137-141, notebook 21, written before any run on them).**
+Question: exp90's ladder rose for the float32 function the steppers were trained as (GPU float32 one-step error 1.5-2.4
+times lower from level 2 to 3 on every seed) but not for the float64 function the readouts evaluate, which stalled near
+1e-3 of the increment (exp90's addendum): the readout floor did not fall and the rule was inconclusive for bo and fkdv.
+With the steppers trained in float64, so that the function trained is the function read, does the ladder rise in the
+readouts, and do the registered readings follow?
+Method (exp91_ladder64.py): exp90's ladder, recipe, data seeds by offset, readouts, floors, ladder rule, thresholds and
+summary unchanged (exp90_ladder imported); training, held-out selection and checkpoints in float64 (complex128 spectral
+weights; the initial weights are exp90's float32 draws converted); checkpoints loaded into a float64 model (no complex64
+round trip). New check E7: at level 3, the readout's one-step error at most 1.5 times the held-out error, per seed.
+Development (seed 1, level 0, CPU, one thread each): the float64 steppers reproduce exp90's float32 development to three
+digits at level 0 (bo held-out 6.59e-3 at step 750, F_S 9.62e-6, F_C 5.29e-5, K4 at w4 1.58e-4; fkdv 3.94e-3, F_S
+3.03e-6, F_C 1.83e-5, w5.5 2.15e-3 against 5.68e-4): precision does not matter at this accuracy. Training took 1678 and
+1671 s (float32: about 1700 s on the shared CPU). The readout's one-step error over the held-out error: 1.11 (bo), 1.15
+(fkdv), as exp90's level-0 steppers; exp90's level-3 steppers in GPU float32 0.68-1.27 (read / validation), the basis of
+E7's 1.5.
+Prediction rationale: exp90's GPU float32 errors fell 1.5-2.4 times from level 2 to 3, so a float64-trained ladder
+should cut the squared floor by about 2.3-5.8 there (median fall >= 2 needed); everything else as exp90's development.
+Pre-registration (seeds 137-141; 60 steppers, notebook 21 on a Colab A100): E0-E6 as registered for exp90 (same rule,
+thresholds and wording; E3: every rank level without a law plateaus; E4: bo hierarchy, fkdv Hamiltonian, bob
+linearisable), and E7 (15/15).
+Expected weak points: the float64 ladder may stall from capacity rather than precision (exp90's float32 training loss
+reached 1e-7, held-out 2-4e-4 at level 3); E1 for fkdv and E3 for bo's rank 6 as in exp90; E5's near-ties at w4 (bo s132
+in exp90).
+Commands: notebook 21 (experiments/colab/FINS_nb21_ladder64_colab.ipynb): per (equation, seed, level) `python
+exp91_ladder64.py train --pde <eq> --seed <s> --level <l> --ckpt <dir>`, then `python exp91_ladder64.py read ... --out
+<runs>/<eq>_s<s>_l<l>.json`; verdicts `python exp91_ladder64.py summary --runs <runs> --seeds 137,138,139,140,141 --out
+<stem>`.
+
+**The joint fingerprint through learned emulators along an accuracy ladder (exp90) -- results (13.11.2026; notebook 20
+on a Colab A100, six streams; seeds 132-136, 60 steppers; json and logs in fins_runs/nb20_in (fins_nb20.zip, the
+steppers not uploaded); summary results/conservation/d90_summary.json by the script's summary command).**
+Verdicts: E0 NOT MET (bo 1/5, fkdv 0/5, bob 3/5), E1-E4 NOT MET (bob met; bo and fkdv inconclusive), E5 NOT MET (bo 4/5,
+fkdv 5/5, bob 5/5), E6 MET (5/5); reported: Weyl's bound at every level of every stepper (15/15).
+Provenance: the registered code exists only from commit e9d85b1 (18:15:02 on 12.11), and the notebook reads the zip
+built from it; all 60 runs finished, no failure.
+Independent check (13.11; an agent with its own code on the raw json, the exact parts regenerated with exp81's solver):
+every verdict and slope reproduced to relative difference 0; the exact per-level quotients from regenerated data (seeds
+132, 133, 135, all three equations) agree with the stored ones to 4.5e-11; the only zip the notebook accepts was written
+17 s after the pre-registration commit and its code is byte-identical to e9d85b1; no truth enters a count, no bug found.
+It notes that the registered "the same rule per seed" leaves open whether the floor-fall condition applies per seed (the
+code applies none), that held-out spikes up to 69 times the best value occur during training (the best checkpoint is
+kept), and that development's 9.7-17x fall of F_C per level held only from level 0 to 1 (fkdv's rose from level 1 to 2
+on some seeds).
+The ladder stalled at the top for bo and fkdv, the registered weak point E0. The training-time held-out error fell at
+every level (bo 5.1e-3-7.2e-3, 1.3e-3-2.4e-3, 4.6e-4-6.5e-4, 2.7e-4-3.7e-4; fkdv and bob alike; the best checkpoint
+within the last 8 % of its run at levels 1-3, the last at level 3 on 15/15), but on the readout data the floor did not:
+F_C from level 2 to 3 fell by 0.59, 1.11, 0.92, 0.76, 2.61 (bo) and 1.05, 1.27, 2.91, 0.78, 1.30 (fkdv) against 3.53,
+3.21, 0.96, 2.66, 1.12 (bob); the one-step error on the readout data stayed at 4.8e-4 to 1.2e-3 at level 3. With the
+median fall under 2 the pooled rule is inconclusive for bo (0.9) and fkdv (1.3) by its own condition, so E1-E4 are not
+met for them: the refinement analogue is untested there, not refuted.
+- bob (median fall 2.7): everything as predicted. Symmetry statistic follows (pooled slope 0.58, interval 0.19-0.83),
+  the mass level follows (2.38), the five non-law levels plateau (-0.11 to 0.03), count 1, joint class linearisable: the
+  registered misreading, BOB's symmetry breaking (1.2e-9 to 3.7e-9 on these data) far below every floor while the
+  dissipation of int u^2 is read at its exact value.
+- E5: bo s132's lowest learned direction at w4 is not K4 at level 3 (missing 0.97): its two lowest learned quotients tie
+  (1.489e-5, 1.511e-5) over a second exact near-symmetry at 1.6e-7, so the lowest is a mixture (level 2: 0.021). All law
+  levels with more than one density are identified on 15/15 (missing at most 6.6e-6).
+- E6: fkdv's w5.5 at level 3 reads 1.04-1.10 of its exact breaking and is certified (sqrt(lam) - eta 0.020-0.021) on
+  5/5.
+Post hoc (not registered; from the json):
+- One stepper at a time, the conservation spectrum separates laws from non-laws at every top-level stepper: the largest
+  law quotient lies 106-388 (bo), 260-5581 (fkdv) and at least 1.7e6 (bob) times below the smallest non-law one, and the
+  non-law levels read their exact breakings (learned / exact 0.92-1.09, bo's rank-6 near-miss of the fifth law
+  included). The reported curve (rank levels within 3x the floor) is 4, 3, 1 at levels 1-3 on every seed and 6 for bo at
+  level 0 (its ranks 5 and 6 then still at the floor).
+- Over all four levels the symmetry statistic separates as in development (slopes on F_C: bo 0.55-0.70, bob 0.51-0.61,
+  fkdv 0.12-0.29) and the law levels follow (0.71-2.66 except fkdv s132's mass, -0.95, whose quotient rose at level 3),
+  but bo's rank 6 follows on 2/5 (0.30-0.61): the contamination the development predicted for a rule over all levels.
+- Why the floor stalled is open. At level 3 every readout runs 1.4-5 times above the training-time held-out error, on
+  both readout data sets (conservation data 1000 + s; the symmetry readout's zero-mean data 5600 + s), on 15/15 runs; at
+  level 0 they agree. Heavy tails (on the development steppers the worst 3-5 of 64 trajectories carry 33-66 % of the
+  squared error) cannot turn all 15 the same way. Float32 and float64 evaluation agree to four digits on the CPU
+  (development steppers); a precision mismatch between the float32 GPU training and evaluation and the float64 readout
+  (rounding the weights to TF32 precision moves bo's output by 1.4e-3 of its increment) remains the open hypothesis and
+  needs the trained steppers (not uploaded).
+Timing: training 84-135 s, 262-370 s, 1066-1322 s and 4973-5376 s per stepper at levels 0-3 (six streams on one A100);
+readouts 38-122 s (symmetries) and 4-8 s (conservation); about 6 h in all.
+Meaning: with an emulator whose floor still falls (bob) the ladder reads the joint fingerprint as registered, including
+the resolution limit; for bo and fkdv the scaled ladder raised the held-out accuracy but not the readout floor, so the
+refinement analogue could not be applied. Single emulators at the top already separate the conservation spectrum by two
+or more decades and measure fKdV's symmetry breaking to 10 %. Before any redesign, the gap between the held-out error
+and every readout must be explained on the registered steppers.
+
+Addendum 13.11 (post hoc, not registered; notebook 20's diagnostic cell on the registered steppers of levels 2 and 3,
+results/conservation/d90_precision_diag.txt): the open gap is precision. On the same data the one-step error of each
+stepper evaluated in float32 on the GPU (TF32 off, as in training) equals the held-out error and agrees between the
+validation and readout sets (read / validation 0.68-1.27); in float64 on the GPU, in float64 by the readout's own loader
+and in float32 on the CPU it is 1.4-4.4 times larger at level 3 (0.95-3.1 at level 2), these three agreeing to 3e-4.
+With TF32 on it is 3.5e-3 to 4.6e-3 (bo, bob) and 1.6e-3 to 2.1e-3 (fkdv). So the float32-trained steppers fit the GPU's
+own float32 arithmetic below about 1e-3 of the increment: the network the readouts evaluate (float64, needed for FINS's
+exact tangents) is the steppers' true function, and its accuracy stalls there. From level 2 to 3 the GPU float32 error
+fell 1.5-2.4 times for all three equations, the float64 error 0.95-1.63 (bo), 1.16-1.80 (fkdv) and 0.91-2.05 (bob), the
+readout floors' pattern. Not a data or scoring effect: the ladder was a ladder of float32 emulators, and float32
+training caps the float64 accuracy at about 1e-3 of the increment. A rerun would train in float64 (or read out the
+float32 function as deployed, with its tangent precision as a separate limit); either needs registration on new runs.
+
+**The joint fingerprint through learned emulators along an accuracy ladder (exp90) -- development and pre-registration
+(12.11.2026; development on the CPU, stepper seed 1, levels 0-1; predictions E0-E6 for seeds 132-136, notebook 20,
+written before any run on them).**
+Question: D87 placed A81's equations in their type through the exact solver, refinement being the count rule of both
+witnesses. A82 showed that a learned stepper measures a symmetry breaking above its own floor and misses one below it,
+but its budgets were not an accuracy ladder (the 32000-step steppers overfit 1024 trajectories; L1, L5 not met). With a
+ladder whose accuracy rises, is the emulator's accuracy the refinement knob, with neither the equation nor the
+simulator: what the true flow keeps exactly follows the emulator's floor, what it breaks plateaus at the breaking?
+Which conservation laws (D87's class, through the stepper's own rollouts) and symmetries survive, and how does the
+joint fingerprint read through emulators?
+Method (exp90_ladder.py):
+- Steppers: A82's (u + F(u), F a float64-clean 1-D FNO, four Fourier layers of 64 modes, width 64, no coordinate
+  channel) and A82's recipe (batch 64, 4-step rollouts, each step's error over its increment, Adam with a one-cycle
+  schedule to 1e-3, float32, TF32 off), data and budget scaled together at a fixed 8.6 epochs: levels 0-3 =
+  (trajectories, steps) (256, 1000), (1024, 4000), (4096, 16000), (16384, 64000); the checkpoint with the lowest
+  held-out error kept (64 held-out trajectories, 40 evaluations per run). Data: A81's solver and initial data (8600 + s,
+  held-out 9600 + s), half of the trajectories on a uniform background in [-0.5, 0.5] (D87: int u needs a spread),
+  drawn per trajectory so that a level's data are the first trajectories of the next level's.
+- Symmetry witness: A82's readout unchanged (FINS through the rollout's tangent in A81's class on A81's zero-mean data
+  4600 + s, 12 trajectories, K = 8 every 4; the exact transport gives eta and Weyl's bound for the audit). Statistic:
+  the lowest learned quotient at w* (bo, bob w4; fkdv w5.5). A82's floor F_S (u_x's level) is reported.
+- Conservation witness: D87's class (bo, bob 26 densities at ranks 1-6; fkdv 17 at ranks 1.5-7.5) on 64 trajectories
+  of 33 snapshots (data seed 1000 + s, the training distribution); the stepper's 8-step rollouts from the snapshots 0,
+  4, .., 24 (448 windows) give the learned pencil (conslaw.pencil_rollouts), the data's own snapshots on the same
+  windows the exact one. Per rank level the lowest learned quotient. Laws are homogeneous, so a level holds at most
+  the laws of its rank, and mixed near-invariants (fKdV's quasi-invariant, 5.1e-8 on these windows) enter no level.
+- The emulator's floor F_C: u_x's squared error over its squared increment on the conservation rollouts (u_x is a
+  symmetry of the stepper by construction: its error is the stepper's trajectory error, read from data alone); one
+  floor per stepper for both witnesses.
+- Ladder rule (equation-free; the refinement analogue): over the ten steppers of the top two levels (five seeds), the
+  Theil-Sen slope of log quotient on log F_C over the pairs of steppers from different levels: follows if >= 0.35 (or,
+  for a conservation level, a quotient at most 1e-10 at the top), plateau if <= 0.2, otherwise inconclusive; also
+  inconclusive if the median floor fall from level 2 to 3 is under 2. Levels 0 and 1 serve E0 and the reported curve.
+  Count = the rank levels that follow; joint class by D87's rule with follows for exact and plateau for approximate.
+  Reported: the same rule per seed on its own two steppers, bootstrap intervals over seeds, slopes on F_S and over all
+  four levels.
+Development (seed 1; data seeds 1001, 4601, 5601, 8601, 9601; CPU, one thread; runs in fins_runs/d90dev):
+
+| eq | level | held-out | one-step | F_S | F_C | statistic at w* (exact) |
+|---|---|---|---|---|---|---|
+| bo | 0 | 6.6e-3 | 7.3e-3 | 9.6e-6 | 5.3e-5 | 1.58e-4 (0) |
+| bo | 1 | 1.2e-3 | 1.7e-3 | 5.2e-7 | 4.7e-6 | 4.59e-5 (0) |
+| fkdv | 0 | 3.9e-3 | 4.5e-3 | 3.0e-6 | 1.8e-5 | 2.15e-3 (5.68e-4) |
+| fkdv | 1 | 1.0e-3 | 1.2e-3 | 3.4e-7 | 1.9e-6 | 1.07e-3 (5.68e-4) |
+| bob | 0 | 6.8e-3 | 7.8e-3 | 7.2e-6 | 4.9e-5 | 1.30e-4 (1.8e-9) |
+| bob | 1 | 1.2e-3 | 1.6e-3 | 4.3e-7 | 2.9e-6 | 3.39e-5 (1.8e-9) |
+
+- The ladder rises: a level up cuts the one-step error 3.7-5.0x and F_C 9.7-17x; the best checkpoint is the last or
+  near it.
+- Symmetries: bo's K4 falls with the floor, slope 0.51 on F_C (0.42 on F_S; the flow K at w3 0.65 on F_S), K4 identified
+  (missing 2.2e-4, 6.3e-4). fkdv's w5.5 statistic carries an error part of 2.8 and 0.88 times its breaking at levels 0
+  and 1 (the part falls as F_C^0.51), so at the bottom of the ladder the broken symmetry still falls (slope 0.31);
+  certified at both levels (sqrt(lam) - eta = +4.5e-3, +9.0e-3). bob's w4 statistic (its breaking, 1.8e-9 on these
+  data, far below the floor) falls like K4 (slope 0.47).
+- Conservation: the data's own per-level quotients put the laws at round-off and the smallest non-law level at 3.9e-5
+  and 1.2e-5 for bo (ranks 5 and 6: near-misses of BO's fifth law, which needs two H factors), 4.3e-4 for fkdv (rank
+  6.5; the others 1.2e-2 to 0.25) and 4.6e-3 for bob (int u^2 7.4e-3). Through the steppers the law levels sit at
+  0.08-0.57 F_C at level 0 and fall faster than the floor (slopes 1.16-2.32 for bo, 1.45-1.75 for fkdv, the mass the
+  fastest); fkdv's and bob's non-law levels read their breakings from level 0 on (learned / exact 0.95-1.04); bo's rank
+  5 is resolved at level 1 (1.53 -> 1.17, slope 0.11), its rank 6 not yet (10.5 -> 1.57, slope 0.79). bob's mass
+  follows (slope 1.73), its other levels stay at their breakings (slopes -0.01 to 0.01).
+- A rule over all levels would read unresolved breakings as following (bo's rank 6, fkdv's w5.5); the rule therefore
+  reads the top two levels, pooled over seeds against the steppers' scatter (A82's floors were not monotone in budget).
+  Longer windows do not resolve rank 6 earlier (level 0, K = 8, 16, 32: learned / exact 10.9, 8.9, 7.2; drift and error
+  both grow as K^2.8-2.9).
+- Timing (CPU, one thread, shared): training 28 min at level 0 and 50-70 min at level 1; readout 3.5-5 min (FINS) and
+  15 s (conservation).
+Pre-registration (seeds 132-136; 60 steppers, notebook 20 on a Colab A100):
+- E0: per seed, both floors (F_S, F_C) at level 3 at most 1/2 of level 2's and 1/10 of level 0's (15/15).
+- E1: the symmetry statistic follows the floor for bo and bob and plateaus for fkdv (3/3). bob's breaking (2.5e-9) lies
+  below every floor: the registered resolution limit.
+- E2: every rank level holding a law follows (bo 1-4, fkdv 1.5, 3, 4.5, bob 1; 8 levels).
+- E3: every rank level without a law plateaus (bo 5, 6; fkdv 5, 6, 6.5, 7, 7.5; bob 2-6; 12 levels).
+- E4: joint class bo hierarchy (count 4), fkdv Hamiltonian (3), bob linearisable (1, symmetry follows: a registered
+  misreading; the dissipation of int u^2 is resolved, the symmetry breaking is not) (3/3).
+- E5: per seed at level 3, each law level with more than one density has the law as its lowest learned direction (bo 3,
+  4; fkdv 4.5; missing < 0.05) and bo's lowest at w4 is K4 (missing < 0.05) (15/15).
+- E6: per seed, fkdv at level 3, w5.5: learned / exact in [0.8, 1.5] and sqrt(lam) - eta > 0 (5/5).
+Expected weak points: E1 for fkdv (a slope <= 0.2 between levels 2 and 3 needs the error part to keep falling as in
+development and the floor to fall about 3x or more between them); E3 for bo's rank 6 (error part 0.57 of the breaking
+at level 1); E1 for bo and bob if the steppers' tangent error stops falling at the top (K4's slope 0.51 at the bottom
+against 0.35); E0's fall from level 2 to 3 (A82's budget ladder stalled at that scale with 1024 trajectories).
+Commands: notebook 20 (experiments/colab/FINS_nb20_emulator_ladder_colab.ipynb; parallel streams, the longest jobs
+first): per (equation, seed, level) `python exp90_ladder.py train --pde <eq> --seed <s> --level <l> --ckpt <dir>`, then
+`python exp90_ladder.py read --pde <eq> --seed <s> --level <l> --ckpt <dir> --out <runs>/<eq>_s<s>_l<l>.json`; verdicts
+`python exp90_ladder.py summary --runs <runs> --seeds 132,133,134,135,136 --out <stem>`.
+
+**The Benjamin-Ono hierarchy one level deeper (exp89) -- results (12.11.2026; CPU, two workers; seeds 122-131: 30 exp89
+runs and 20 A81 fkdv runs in fins_runs/d89_runs and d89_sym; summary results/conservation/d89_summary.json by the
+script's summary command).**
+Verdicts: DH0 MET (30/30 as coded; see the check on its wording), DH1 NOT MET (bo 10/10, fkdv 8/10, bob 10/10), DH2 NOT
+MET (bo 8/10, bob 10/10, fkdv 10/10), DH3 NOT MET (bo 8/10, fkdv 10/10), DH4 NOT MET (bo 8/10, fkdv 8/10), DH5 MET
+(10/10).
+Provenance: pre-registration commit d549743 at 14:19:00, first registered run claimed at 14:20:43; no run failed.
+Independent check (12.11; an agent with its own numpy code on the raw files, regenerating data with exp81's solver from
+its own scripts): every verdict reproduced. Data regenerated for all 30 runs reproduce the stored multiplier D to
+2.9e-14; references recomputed (cosymmetries exactly at bo 0-4, fkdv 0, 1.5, 3, bob 0; lowest at most 1.7e-16, next at
+least 8.0e-6); missing against its own exact density gradients at most 4.0e-14. Its rebuild of the bo pencils (s122,
+s125, s131) reproduces every quotient above round-off and gives r* = 4 on all three (its fourth quotients differ in the
+round-off), with shares within 3.5e-13 of 1 and off-D_x at most 1.3e-6 at rank 4. It derived BO's fifth density without
+the project's code and checked with integer arithmetic on random trigonometric polynomials that its rate vanishes
+exactly: I5 = int [u^5 - 10 u^2 u_xx - (20/3) u^3 Hu_x + 20 u Hu_xxx - 20 u Hu Hu_xx - 5 u^2 H(u u_x)], the only
+conserved density at rank 5 (with H on single factors only none exists); the read density is a constant times I5 to
+1.1e-8. The exact I5's own drift over spread is 6.5e-23 to 1.9e-21 at base and 1.6e-26 to 6.8e-26 refined, so the
+stored values (1.5e-21 to 2.6e-20, unchanged by refinement) are the read multiplier's own error: DH5's "exact" comes
+from exp87's 1e-10 floor, not from a drop under refinement. Its other findings: (1) DH0's wording, "one symmetry per
+level", read strictly (exactly one eigenvalue below the 1e-11 tolerance) gives bo 8/10: the commutator reference's
+second weight-5 eigenvalue is 3.7e-12 on s126 and 6.1e-12 on s129 (development showed 1.4e-12 at this level); the code
+tests the lowest per level, and the round-off gap (at most 1.7e-16 against at least 1.4e-12) shows one direction per
+level. (2) A81's classify (exp81_nonlocal_jets.py, lines 466-471) calls a base value at or below the floor with a
+refined value above it inconclusive, where the wording gives approximate (noted at D87, no run then); bo s125 is the
+first run in this case, no verdict changes. (3) No truth enters a count; the summary equals its scoring from the raw
+files.
+The failed cells come from the two count rules, not from the objects counted; each failure takes a run's later
+predictions with it:
+- bo, seeds 125 and 131: A81's refinement count r* = 3 instead of 4. The fourth quotient over the whole class is
+  round-off on every seed (base -3.9e-17 to 2.1e-14), but refined it is 5.7e-14 on s125 (base below the floor:
+  inconclusive) and 1.01e-14 on s131 (1 % above A81's 1e-14 floor, refined over base 0.91: approximate). The lowest
+  quotients reach -1.6e-14, so the floor, set on A81's 37-monomial class, lies inside the round-off band of MixKlass's
+  150 reduced monomials at weight 5; the fifth quotient (7.4e-12 to 1.7e-10, unchanged by refinement) is far above. At
+  r* = 3 the span holds three of four round-off directions, so the same two seeds fail DH3 (shares down to 0.9973) and
+  DH4 (off-D_x coefficients up to 3.0e-3).
+- fkdv, seeds 127 and 131: the multipliers' own count 4 instead of 3. The three multipliers lie at 2e-22 to 1.7e-15 on
+  every seed; a fourth direction at 2.7e-5 to 8.4e-5 (graded weight 3.51, invariance residual 0.10-0.11, Helmholtz
+  defect 3.3e-2 and 1.0: a quasi-conserved mixture, not a multiplier) and the fifth at 8.8e-4 to 2.2e-3 make D73's own
+  count (largest ratio after clipping at 1e-6) a near tie, the fourth over the clip 27-84 against the fifth over the
+  fourth 23-36; on s127 and s131 the second wins (32.5 against 27.0, 31.3 against 28.9). The extra direction then enters
+  the operator pencil (off-D_x 2.0e-2, 1.4e-2: DH4); DH3 names weights 1.5 and 3 and is unaffected.
+Neither failure was among the expected weak points (DH4's margin for bo, fkdv's Helmholtz defects), and both of those
+held: bo's off-D_x at most 1.9e-5 on the eight seeds, fkdv's Helmholtz at most 2.8e-7 for the three multipliers.
+What holds on every seed:
+- DH0: one cosymmetry per level (bo's level-4 reference at most 2.1e-16, next 8.0e-6 to 1.3e-5); for bo a symmetry at
+  each level 2-5 (weight 5 at most 1.1e-16, next 3.7e-12 to 3.5e-11).
+- BO's multipliers: five at weights 0-4 (lowest five at most 8.4e-15, sixth 1.3e-4 to 2.4e-4), missing at most 7.1e-15
+  in absolute value, Helmholtz defects at most 3.2e-8; bob the constant alone (next 4.0e-4 to 6.4e-4).
+- K5: at weight 5 the lowest quotient is round-off at base and refined (at most 1.8e-16; next 6.8e-10 to 1.9e-9), class
+  exact on 10/10; missing at the theory rank 2.3e-11 to 7.1e-7. bob r* = 2 with weights 4 and 5 approximate (1.1e-10 to
+  1.4e-9 and 1.4e-11 to 1.0e-10, unchanged by refinement); fkdv r* = 2 (third quotient 3.8e-9 to 2.6e-8, unchanged).
+- DH5: BO's fifth density from the weight-4 multiplier by the homotopy formula: drift over spread 1.5e-21 to 2.6e-20,
+  refined 1.6e-21 to 2.0e-20, its rate along the equation 1.8e-11 to 2.8e-10; its local part alone 3.0e-2 to 8.0e-2 (not
+  conserved: the density needs its H-of-a-product term).
+- On the seeds with the right counts: bo's shares of D_x Lambda within 4.6e-10 of 1 at weights 1-4 (D_x of the fifth
+  multiplier lies in the span: K5), the constant a Casimir, the weight-1 operator D_x with the other coefficients at
+  most 1.9e-5 (next eigenvalue 0.64 to 0.84); fkdv's shares within 2.2e-15, off-D_x at most 9.1e-9 (next 0.52 to 0.71).
+Post hoc (not registered; exp89_posthoc.py, runs in fins_runs/d89_posthoc): (1) A81's floor raised to 1e-13 (above the
+round-off, at most 5.7e-14, and below the first broken quotient, 7.4e-12) gives r* = 4 on 10/10; rerun at that floor,
+s125 and s131 have shares within 7.6e-13 of 1 and off-D_x at most 2.1e-7 (the registered quotients reproduced to the
+last digit). (2) A count that also requires the graded weight to be invariant (residual < 1e-2) and the Helmholtz
+defect < 1e-6, both equation-free, gives the theory's count on 30/30 (bo 5, bob 1, fkdv 3); without the rejected
+direction fkdv's operator is D_x with off-D_x at most 6.0e-9 on s127 and s131.
+Corrections to the development text (registered data): bo's shares within 4.6e-10 of 1, not 2e-12; off-D_x up to
+1.9e-5, not 3.1e-6; bo's Helmholtz defects up to 3.2e-8, not 2.8e-9; fkdv's fourth multiplier eigenvalue from 2.7e-5
+(development 3.4e-5), and its own-count margin, a near tie, was not flagged as a weak point.
+Timing: bo 335-567 s per run, bob 306-535 s, fkdv 43-65 s, A81's fkdv runs 12-22 s and 38-76 s; 2.8 CPU hours.
+Meaning: one level deeper the method still reads BO's hierarchy without the equation: the fifth multiplier by adjoint
+transport, K5 at round-off at its own weight, and the fifth density (an independent derivation confirms it is BO's I5,
+whose H-of-a-product term is necessary); where the counts are right, D_x maps the fifth multiplier onto K5. What breaks
+is counting in a large class: A81's absolute round-off floor does not scale with the class, and D73's largest-ratio
+rule is a coin toss when a quasi-conserved mixture sits about 30 times above its clip. Both are count-rule defects
+with equation-free repairs (a floor tied to the class's round-off, the graded readout's own checks), shown here only
+post hoc.
+
+**The Benjamin-Ono hierarchy one level deeper: the fifth law's multiplier, K5, their Noether pairing and the fifth
+density (exp89) -- development and pre-registration (12.11.2026; CPU; development on A81 seeds 1-2 and data seeds
+1001-1002; predictions DH0-DH5 for seeds 122-131 written before any run on them).**
+Question: exp87 counts BO's densities to rank 4 and exp88 its multipliers to weight 3, the ranks their classes hold. Do
+BO's fifth law (its multiplier, weight 4, and its density, rank 5) and the next flow K5 (weight 5) come out of the
+solver without the equation, and does D_x pair them? Controls: fKdV (Hamiltonian, not integrable: three multipliers,
+two symmetries) and BO-Burgers (dissipative: the constant multiplier, two symmetries).
+Classes (development, prototypes in the scratchpad):
+- D87's density class does not hold BO's fifth density: on zero-mean states (the mass monomial left out; with a mean,
+  Cotlar's identity makes functions of the mass conserved members of a class with two H factors) the equation's rates
+  find conserved densities at ranks 2, 3, 4 only, with one, two or three H factors on single u_k (40, 61, 73 densities
+  to rank 7; the next eigenvalue 5.5e-4, 7.9e-6, 6.8e-6).
+- A81's class with four factors and G of two- to four-factor products (wmax 5, 125 monomials) still misses them: its
+  cosymmetry reference stops at weights 0-3 (the fifth direction at 1.9e-9) and its commutator reference leaves K5 at
+  2.5e-12.
+- With mixed monomials, a product of one or two factors times G of a two- or three-factor product (MixKlass in
+  exp89_deep_bo.py; at most four factors): 104 monomials to weight 4 (68 reduced), 234 to weight 5 (150). Per weight
+  level the references find one cosymmetry at each weight 0-4 (at most 3.7e-13; next 3.0e-6 at weight 4) and one
+  symmetry at each weight 2-5 (at most 2.4e-16; next 1.4e-12 at weight 5). Over the whole class a fixed tolerance
+  misreads both (a fifth symmetry at 9.2e-14, the fifth multiplier at 1.2e-11): references are read per level.
+Method (exp89_deep_bo.py), per seed s:
+- Multipliers: exp88's adjoint transport through A81's solver in MixKlass (bo, bob to weight 4; fkdv, alpha = 1.5, to
+  weight 4.5), 32 zero-mean trajectories (A81's initial data, data seed 1000 + s) of 49 snapshots, starts 0, 16, 32,
+  horizon 16; reduction per weight level; own count (1e-6 floor), graded readout, Helmholtz test. Truth: the
+  cosymmetry reference per level on A81's generic fields (7700 + s), tolerance 1e-11.
+- Symmetries: bo, bob A81's transport pencil (exp81's code, here in MixKlass to weight 5) on A81's data (4600 + s,
+  5600 + s), base and substeps x4; A81's refinement count r* from the bottom, the lowest at weight 5 classified as A81
+  does, missing at the theory rank (4, 2) against the commutator reference (A81's convention: the reference's rank from
+  theory; a fixed tolerance would give bob four). fkdv: exp81's own runs (base and --refine 4) and their span (exp88).
+- Noether: shares of D_x Lambda in the refined span at r* over the held-out snapshots, for every multiplier whose image
+  stays in the symmetry class's weights; weight-1 operator pencil over D_x, G D_x, u, G u.
+- BO's fifth density: I(u) = sum_d <Lambda_d(u), u> / (d + 1) over the parts of degree d of the read weight-4 multiplier
+  (the homotopy formula); drift over spread on the multiplier data's windows at base and substeps x4, classified by
+  exp87's rule; the same for its local part alone (the monomials without G of a product); its rate <Lambda, K> along the
+  equation on 64 random states (scoring).
+Development (seeds 1, 2):
+- bo: multipliers 5 at weights 0-4 (lowest five at most 8.9e-15, next 1.1e-4 and 1.9e-4), reference 5, missing at most
+  3.6e-15 in absolute value, Helmholtz at most 2.8e-9; symmetries r* 4 (the fifth quotient approximate), weight 5 exact,
+  missing 1.8e-7 and 4.8e-9; shares at weights 1-4 within 2e-12 of 1, the constant a Casimir; the operator D_x (other
+  coefficients at most 3.1e-6; next 0.63, 0.80); the fifth density's drift over spread 2.3e-21 and 5.9e-21 (refined
+  1.8e-21, 6.1e-21), its rate 4.9e-11 and 9.9e-11; its local part alone 6.1e-2 (seed 2).
+- fkdv: multipliers 3 at weights 0, 1.5, 3 (the fourth eigenvalue 3.4e-5, 4.3e-5), reference 3, none at 4.5; r* 2;
+  shares 1 within 1e-15; D_x with the others at most 9.8e-9.
+- bob: the constant only (reference 1); r* 2, weights 4 and 5 approximate (5.3e-10 -> 5.3e-10, 7.4e-11 -> 7.4e-11).
+- Run time per seed: bo about 5.5 min, bob 5 min, fkdv 0.5 min plus exp81's two runs.
+Pre-registration (seeds 122-131; exp81 fkdv at both resolutions, exp89 for bo, bob, fkdv):
+- DH0: the references: one cosymmetry per level (bo at 0-4, fkdv at 0, 1.5, 3, bob at 0) and, for bo, one symmetry per
+  level 2-5 (30/30).
+- DH1: multipliers: own count = the reference's count = the theory's, at the theory's weights; missing against the
+  reference < 1e-6; Helmholtz < 1e-6 for each (30/30).
+- DH2: symmetries: bo r* = 4 with the weight-5 lowest exact and missing < 0.05; bob r* = 2 with weights 4 and 5
+  approximate; fkdv r* = 2 (30/30).
+- DH3: shares of D_x Lambda >= 1 - 1e-9 for bo's weights 1-4 (D_x of the fifth multiplier is K5) and fkdv's 1.5 and 3;
+  the constant a Casimir (20/20).
+- DH4: the weight-1 operator pencil returns D_x, other coefficients below 1e-4 (bo) and 1e-6 (fkdv), next eigenvalue
+  above 1e-2 (20/20).
+- DH5: BO's fifth density exact by refinement (refined drift over spread at most 1e-10), rate < 1e-8, and its local part
+  alone not conserved (drift over spread > 1e-6) (10/10).
+Expected weak points: DH4's bo margin (development 3.1e-6 against 1e-4); DH1's Helmholtz for fkdv (development 8.7e-8).
+Commands (fins_runs/run_d89.py, two workers): `python exp81_nonlocal_jets.py run --pde fkdv --seed <s> [--refine 4]
+--no-two-stage --save d89_sym/fkdv_s<s>[_fine]`; `python exp89_deep_bo.py run --pde <eq> --seed <s> [--sym-runs
+d89_sym] --out d89_runs/<eq>_s<s>.json`; then `python exp89_deep_bo.py summary --runs d89_runs --seeds 122,...,131 --out
+<stem>`.
+
+**Integrability fingerprint (exp87) and nonlocal Noether (exp88) -- results (12.11.2026; CPU, two workers; seeds
+112-121: exp87 160 runs, A81 160, exp74 10, exp88 10; runs in fins_runs/d87_runs, d87_sym, d88_mult, d88_runs;
+summaries results/conservation/d87_summary.json and d88_summary.json by the scripts' summary commands).**
+Verdicts: IN0-IN3 and NP0-NP4 all MET.
+Independent check (12.11; an agent with its own code on the raw files, regenerating data with exp81's solver from its
+own scripts): every verdict reproduced (IN0-IN3 80/80, NP0-NP4 10/10, D73's own count 70/80). The truth rebuilt for all
+eight classes: exact Euler-operator algebra over Q for the local ones; exact functionals and rates on random
+trigonometric polynomials for the nonlocal ones (integer arithmetic for bo and bob, 50-digit mpmath for fkdv), giving
+bo's u, u^2, u^3 + 3 Hu u_x, u^4 + 12 Hu u u_x + 8 u_x^2 and fkdv's u, u^2, u^3 + 3 Gu u_x, i.e. int (u^3/6 - u
+Lambda^(3/2) u / 2), and nothing else. Eight exp87 pencils regenerated (N and D within 5e-16); missing at the count by
+its own principal angles at most 3.9e-13 at base and 2.3e-12 refined. A81's exact verdicts for the integrable equations
+come from the 1e-14 floor on 39/40 and from the drop on mkdv s121 (6.3e-8 -> 2.0e-14). exp88 rebuilt for seeds 112 and
+121 from regenerated data: KdV shares 1 within 1e-15, Magri errors 2.0e-10 and 1.4e-9; BO shares 1 within 2e-16, D_x
+with the other coefficients at most 1.3e-9, the cosymmetry count 4 with its own adjoint (u Lambda_x - H Lambda_xx),
+missing 9e-16 against the reference and 5e-14 against its own exact density gradients, Helmholtz defects at most
+5.8e-10. The summaries regenerate exactly from the raw files; no truth enters a count. exp87's oracle had fKdV's third
+eigenvalue at up to 1.08e-11 against its 1e-10 floor (margin 9); the exact count confirms 3.
+Provenance: pre-registration commit 9d1e000 at 10:54:36, first registered run at 10:54:47. The first two workers were
+started detached and stopped after a minute to run as tracked jobs: one run had finished (exp87 kdv s112 base, kept;
+the runs are deterministic), two were interrupted and rerun from scratch. No run failed.
+exp87:
+- IN0, IN1 (80/80): the count by refinement equals the truth and the theory on every run: kdv 7, mkdv 5, burgers 1,
+  bo 4, kdvb 1, ks 1, fkdv 3, bob 1; missing at most 1.3e-13 (KdV), elsewhere at most 8.9e-15. The laws' quotients lie
+  between -2.5e-10 (KdV s112, refined) and 2.0e-11 (KdV s114, refined, rank 14), at base at most 1.6e-11; the largest
+  positive one grows under refinement (1.2e-11 -> 2.0e-11): round-off, not time error. KdV's result rests on rules set
+  in development: with |lambda| in place of negatives as 0, two KdV runs fail at the 1e-10 floor (three at 1e-11); the
+  floor's margin over the positive round-off is about 5.
+  The first broken quotient, the same after refinement: kdv 0.57-3.9, mkdv 1.1-4.6, burgers 3.9-5.9, bo 1.1e-3-6.2e-3,
+  kdvb 1.4e-2-5.6e-2, ks 66-84, fkdv 9.4e-7-3.1e-6, bob 1.5e-3-5.3e-3.
+- IN2 (80/80): A81's lam3 exact for kdv, mkdv, burgers, bo (refined at most 9.5e-16; mkdv's base values 4.2e-11-6.3e-8
+  are time error and fall to at most 2.0e-14) and approximate for kdvb (7.2e-11-7.9e-10), ks (1.3e-2-2.8e-2), fkdv
+  (6.0e-9-3.4e-8), bob (5.6e-9-4.5e-8), unchanged by refinement.
+- IN3 (80/80): hierarchy (kdv, mkdv, bo), linearisable (burgers), Hamiltonian (fkdv), dissipative (kdvb, ks, bob) on
+  every seed.
+- D73's own count (reported): right on 70/80, fkdv 4 on 10/10 at both resolutions: the quasi-invariant at 9.4e-7 to
+  3.1e-6, equal to three digits after refinement, a mixed-rank direction (graded readout 5.6-5.9, invariance residual
+  0.73-0.76).
+exp88:
+- NP0 (20/20): A81's refinement count 3 for KdV and BO on every seed: the lowest three refined at most 4.4e-16 (KdV) and
+  9.5e-16 (BO); the fourth 1.0e-7 to 7.4e-6 (KdV) and 1.1e-8 to 9.1e-8 (BO), refined over base 1.000.
+- NP1 (10/10): BO's multipliers: own count 4 at weights 0, 1, 2, 3 (lowest four at most 4.7e-15, fifth 6.4e-5 to
+  6.7e-4), equal to the reference's count (lowest four at most 1.5e-16, fifth 2.4e-7 to 7.0e-7); missing against the
+  reference and against the density gradients at most 6.2e-15 in absolute value; Helmholtz defects at most 9.4e-9.
+- NP2 (10/10): shares of D_x Lambda in A81's span within 1.3e-15 of 1 (BO weights 1-3, KdV ranks 2, 4, 6); the constant
+  a Casimir in both; KdV's rank-8 image outside A81's class, as expected.
+- NP3 (10/10): BO's weight-1 operator D_x, other coefficients at most 6.6e-9; next eigenvalue 0.51 to 0.69.
+- NP4 (10/10): KdV's weight-3 operator (1/2) u_x + u D + (1/4) D^3, coefficient error 6.2e-11 to 4.4e-9; next
+  eigenvalue 0.054 to 0.19.
+- exp74 on the new seeds (D74's MU1, reported): own count 5, missing at most 3.5e-13.
+Timing: exp87 median 9 s per run (at most 21), A81 20 s (at most 80), exp74 55 s, exp88 78 s; 2.2 CPU hours in all.
+Meaning: from snapshots of the solver alone the conservation pencil counts every equation's laws, and with A81's
+symmetries through the same solver the pair puts all eight equations in their type on every seed. Neither witness alone
+does: Burgers has the symmetries of an integrable equation and the conservation count of a dissipative one. Refinement
+is the count rule of both witnesses, and it is what keeps fKdV's quasi-invariant out of the conservation count, as it
+kept fKdV's quasi-symmetry out of A81's. Data-driven Noether works for a nonlocal equation: BO's multipliers, read by
+adjoint transport in a class with H of products, map by D_x into the symmetry span, and the operator pencil returns D_x,
+BO's Hamiltonian operator; KdV's two Hamiltonian operators come back with the symmetry count read without the equation
+(D74's qualifier removed). All through the exact solver; the learned-emulator side is not part of this test.
+Corrections to the development text (registered data; no prediction affected): KdV's round-off reaches -2.5e-10 and
++2.0e-11 at refined resolution (development: -4.3e-11 to 3.5e-11), and the largest positive value here is round-off
+growing under refinement, unlike development seed 1001's (rank 14's time error); the first broken quotient outside fKdV
+goes down to 1.1e-3 (BO s118; development 1.5e-3); BO's multiplier pencil has its lowest four at most 4.7e-15 and its
+fifth from 6.4e-5 (development 1.9e-15 and 1.9e-4). "Half of the zero-mean families on a background" is a coin flip per
+trajectory (34-35 of 64).
+Bugs found by the check (no verdict affected): (1) exp88_noether.py's BO part reused `lam` as a loop variable, so every
+registered d88_s*.npz holds the weight-3 multiplier's held-out field under `lam`, not the eigenvalues (the json and the
+npz's N, D, V, T are right); fixed (a rerun of seed 112: json identical, npz `lam` the eigenvalues). (2) exp87's
+refine_class, like A81's classify, calls a base value at or below the floor with a refined value above it inconclusive,
+where the wording gives approximate; no run hit this case.
+
+**Conservation laws of A81's eight equations, a joint integrability fingerprint (exp87), and data-driven Noether for a
+nonlocal equation at an equation-free symmetry count (exp88) -- development and pre-registration (12.11.2026; CPU;
+development on data seeds 1001-1003 and A81 seeds 1-2; predictions IN0-IN3 and NP0-NP4 for seeds 112-121 written
+before any run on them).**
+Questions. (1) A81 tells the four integrable or linearisable equations among its eight from the four others by
+refining the simulator through generalised symmetries. Do the conservation laws, read by D73's pencil from snapshots of
+the same solver, give a second witness, and does the pair classify each equation's type? Theory: KdV, mKdV, BO have both
+hierarchies; Burgers has the symmetries (Cole-Hopf) and one law; fKdV (alpha = 1.5) exactly three laws (mass, momentum,
+energy) and no symmetry beyond u_x and K; KdV-Burgers, KS, BO-Burgers the mass only. Neither witness alone places
+Burgers. (2) D74 paired KdV's multipliers with exp46's symmetry spans at exp46's true dimension (its own count 2, 2, 3).
+With A81's refinement count instead, does the pairing return KdV's two Hamiltonian operators, and does it work for a
+nonlocal equation (BO, multipliers with H of products, the operator D_x)?
+Method, exp87 (exp87_integrable.py). Data: A81's solver (integrating-factor RK4) with its grid, snapshot step and
+substeps per equation, A81's initial data; 64 trajectories of 128 snapshots, data seed 1000 + s; half of the zero-mean
+families (bo, bob, fkdv, ks) on a uniform background in [-0.5, 0.5] (zero-mean data give int u no spread). Classes
+(densities modulo total derivatives): kdv, kdvb, ks D73's KdV class (w(u) = 2, ranks to 14; 34); mkdv w(u) = 1 to rank
+8 (22); burgers w(u) = 1 to rank 6 (11); bo, bob D73's BO class (u_k and H u_k, at most one H factor, w(u) = 1, ranks
+to 6; 26); fkdv the same with A81's G = H Lambda^(1/2) (nljets takes alpha; w(u) = 1.5, w(G) = 0.5, ranks 1.5-7.5; 17).
+Truth (scoring only): symbolic for the local classes, over the whole class (kdvb and ks are not graded); for the
+nonlocal ones the null space of A81's exact rates on 256 random states. Pencil: D73's, the data's own later snapshots,
+K = 64 every 32.
+- Count by refinement (A81's rule carried to conservation quotients): every run twice, substeps x1 and x4 (data
+  regenerated); a quotient is exact if the refined value is at most 1e-10 (negative values, round-off of the scaled
+  eigenproblem, as 0) or at most 1e-2 of the base value, approximate if at least 0.1 of it, otherwise inconclusive; the
+  count is the number of lowest quotients classified exact. D73's own count (largest ratio above the 1e-6 floor) is
+  reported.
+- Symmetry side: exp81_nonlocal_jets.py unchanged (run --no-two-stage, base and --refine 4, the same seed numbers: its
+  data seeds 4600 + s, 5600 + s, 7700 + s); its lam3 class (exact / approximate / inconclusive by A81's rule).
+- Joint rule: lam3 exact and count >= 4: hierarchy; lam3 exact and count <= 3: linearisable; lam3 approximate and
+  count = 3: Hamiltonian; lam3 approximate and count <= 2: dissipative (else inconsistent or inconclusive).
+Method, exp88 (exp88_noether.py), per seed s. Symmetry side: A81's runs of exp87 for kdv and bo; the span is the refined
+run's lowest r* eigenvectors (in A81's reduced class), r* the number of lowest quotients classified exact by A81's rule
+(base against refined), counted from the bottom. Spans and shares over the refined run's held-out snapshots (6
+trajectories x 33), every field on the 2/3 band.
+- KdV: exp74 --op exact on data seed 1000 + s (D74 unchanged; its read multipliers, ranks 0-8). Share of D_x Lambda in
+  A81's span (L2 over the stacked held-out states, one coefficient vector for all); rank 8's image (weight 9) is outside
+  A81's class (weight <= 7). Operator pencils over c(u) D^j (exp74's candidates): weight 1 (D_x, the only candidate) and
+  weight 3 (u_x, u D, D^3; Magri's D^3 + 4 u D + 2 u_x reads (1/2) u_x + u D + (1/4) D^3).
+- BO: multipliers by adjoint transport through A81's solver, D Phi^T Lambda(Phi u) = Lambda(u), horizon 16 snapshots,
+  32 zero-mean trajectories (A81's initial data, data seed 1000 + s) of 49 snapshots, starts 0, 16, 32 (96 states),
+  VJPs by autograd through the solver; class: A81's for BO (products of up to three factors d_x^b H^a u and H of two-
+  or three-factor products, weights 0-4), reduced per weight by A81's SVD on the start values (45 of 57); normaliser
+  the uncentred size of Lambda(u) (D74's); own count, graded readout by weight, numerical Helmholtz test (largest
+  relative |<w, D_Lambda v> - <v, D_Lambda w>| over 8 random states and directions). Truth (scoring only): the
+  cosymmetries D_Lambda[u](K) + D_K[u]^T Lambda(u) = 0 in the same reduced class on A81's 96 generic fields (tolerance
+  1e-11, normaliser the images' and the values' size), and the gradients of exp87's BO densities (the oracle truth).
+  Shares of D_x Lambda in A81's BO span for weights <= 3 (images of weight <= 4, A81's class); operator pencil of
+  weight 1 over D_x, H D_x, u, H u.
+Development, exp87 (data seeds 1001-1003, both resolutions, 48 runs):
+- Counts by refinement equal the truth on 24/24 (kdv 7, mkdv 5, burgers 1, bo 4, kdvb 1, ks 1, fkdv 3, bob 1); the
+  truths equal the theory's; missing at most 1.2e-14. The densities read are the hierarchies (KdV to rank 14; mKdV's
+  u, u^2, u_x^2 - u^4, u_xx^2 - 10 u^2 u_x^2 + 2 u^6, the rank-8 one; BO's four; fKdV's u, u^2, u^3/3 + G u u_x).
+- D73's own count over-counts fKdV on 3/3 (4): a fourth direction at 1.1e-6, 7.4e-7, 2.0e-6 (relative drift about 1e-3
+  over the window) that refinement does not move (1.1e-6 -> 1.1e-6), a mixture of ranks 4.5-6.5 (graded readout 5.8,
+  invariance residual 0.76): a quasi-invariant of the data, classified approximate. A81 found fKdV's quasi-symmetry at
+  w5.5 (6.9e-4) the same way.
+- Round-off: the true laws' quotients lie between -4.3e-11 and 3.5e-11 (KdV; the largest positive one, at base, is rank
+  14's time error), positive ones at refined resolution at most 3.4e-12; the first broken quotient at least 7.4e-7
+  (fKdV), otherwise at least 1.5e-3.
+  A first pass with |lambda| and a 1e-11 floor left two KdV runs inconclusive (refined -1.5e-11, -4.3e-11): hence
+  negatives as 0 and the floor 1e-10.
+Development, exp88 (A81 seeds 1, 2 for kdv and bo; exp74 and BO data on data seeds 1001, 1002):
+- A81's refinement count 3 for KdV and BO on both seeds (the fourth quotient 2.7e-7, 6.5e-7 (KdV) and 2.7e-8, 2.1e-8
+  (BO), unchanged by refinement).
+- KdV: D74's own count 5 (missing 1.3e-13, 2.1e-14); shares of D_x Lambda at ranks 2, 4, 6 equal to 1 within 1e-15;
+  the constant a Casimir; weight 3 gives (1/2) u_x + u D + (1/4) D^3 with coefficient error 1.1e-9, 3.6e-9 (lowest
+  -7.3e-17, -4.6e-18; next 0.12, 0.099).
+- BO: own count 4 at weights 0, 1, 2, 3 (lowest four at most 1.9e-15, next 1.9e-4, 2.4e-4), the reference's
+  cosymmetry count 4 (missing 2.2e-15, 0), against the density gradients 0 within 4e-15; Helmholtz defects at most
+  1.0e-8; shares of D_x Lambda at weights 1, 2, 3 equal to 1 within 1.1e-15; the constant a Casimir; the weight-1
+  operator is D_x (other coefficients at most 1.7e-9; lowest 4.1e-19, 1.1e-19; next 0.53, 0.73). No weight-4 multiplier:
+  the fifth law's multiplier has a u^4 term, and the class has at most three factors.
+- Fixed in development: with A81's initial data on a background (as exp87), the BO pencil returned two more multipliers
+  at weights 2 and 3, gradients of functions of the mass: on the torus (H f)^2 - f^2 - 2 H(f H f) = -(mean f)^2, so
+  Cotlar's combinations are constants fixed by the mean, conserved and in the class. Zero-mean data (A81's convention
+  for the nonlocal class) remove them. The reference's first normaliser (images only, A81's) gave the constant, whose
+  images vanish, a 0/0 direction (a held-out norm of 1e35): the values' size is added.
+Pre-registration (seeds 112-121; exp87 on data seeds 1112-1121 at both resolutions, 160 runs; A81 on the same seed
+numbers for all eight equations at both resolutions, 160 runs; exp74 on data seeds 1112-1121; exp88 per seed):
+- IN0: the class holds the theory's number of conserved densities (7, 5, 1, 4, 1, 1, 3, 1) (80/80).
+- IN1: the count by refinement equals the truth count and missing at it < 1e-6 (80/80).
+- IN2: A81's lam3 classified as theory says, exact for kdv, mkdv, burgers, bo and approximate for the others (80/80;
+  A81's J3 on fresh seeds).
+- IN3: the joint class equals the theory's (80/80).
+- NP0: A81's refinement count r* = 3 for KdV and for BO (20/20).
+- NP1: BO multipliers: own count 4 at weights 0-3, equal to the reference's cosymmetry count; missing < 1e-6 against
+  the reference and against the density gradients; Helmholtz defect < 1e-6 for each (10/10).
+- NP2: shares of D_x Lambda in A81's span >= 1 - 1e-9 for BO's multipliers of weight 1-3 and KdV's of rank 2, 4, 6,
+  and the constant a Casimir in both (10/10).
+- NP3: BO's weight-1 operator pencil returns D_x, every other coefficient below 1e-6, next eigenvalue above 1e-2
+  (10/10).
+- NP4: KdV's weight-3 operator pencil returns (1/2) u_x + u D + (1/4) D^3 with coefficient error < 1e-6, next
+  eigenvalue above 1e-2 (10/10).
+Expected weak points: IN1 for fKdV if its quasi-invariant falls below 1e-10 on a seed (development 7.4e-7 to 2.0e-6);
+NP0 if a fourth A81 quotient is inconclusive. Reported without prediction: D73's own count (expected to over-count
+fKdV), the quasi-invariant's make-up, exp74's own count and missing (D74's MU1 on new seeds), timing.
+Commands (outside the repository, fins_runs/run_d87.py with two workers): `python exp87_integrable.py run --pde <eq>
+--seed <s> [--refine 4] --out d87_runs/<eq>_s<s>[_fine].json`; `python exp81_nonlocal_jets.py run --pde <eq> --seed
+<s> [--refine 4] --no-two-stage --save d87_sym/<eq>_s<s>[_fine]`; `python exp74_multipliers.py --op exact --data-seed
+<1000 + s> --out d88_mult/exp74_s<s>.json`; `python exp88_noether.py run --seed <s> --sym-runs d87_sym --mult
+d88_mult/exp74_s<s>.json --out d88_runs/d88_s<s>.json`; then `python exp87_integrable.py summary --runs d87_runs
+--sym-runs d87_sym --seeds 112,...,121 --out <stem>` and `python exp88_noether.py summary --runs d88_runs --seeds
+112,...,121 --out <stem>`.
+
+**Neural baselines (exp86) -- results (Colab A100, 09-11.11; nb16, all 326 registered runs: priority A 150, D 6, B 75,
+C 95, run in cell order 3-6; json and logs in fins_runs/exp86_runs from fins_nb16_1.zip; summary
+results/conservation/exp86_summary.{json,md} by exp86_neural.py summary with the pencil's rows).**
+Verdicts: NB1 and NB2 MET; NB3, NB4, ND1 and ND2 NOT MET; budget check: COMET budget-limited, FINDE unchanged.
+Independent check (an agent with its own code on the raw files): every count and censoring flag (196 counting runs),
+rule flag, internal consistency (scores at the selected K, nulls, convergence flags) and verdict reproduced, except
+the budget check, which the code had scored against the wording (bug below; FINDE was flagged instead of COMET). A CPU
+rerun of one registered run (MLP-ConCerNet, Burgers, clean, seed 102) matches the A100 json (validation loss
+1.459e-6 against 1.456e-6, missing 0.5283 against 0.5286); the scoring set built afresh equals the cache bit for bit.
+The pencil's 30 noisy counts equal exp85's exact counts, its 15 clean counts the clean runs' own.
+Provenance: 326 runs, none failed, no stderr; the first 20 on an A100-SXM4-40GB, the rest on an A100-SXM4-80GB; one
+after another (33.9 GPU hours, 34.5 hours of wall clock); budgets as registered (320 at 'full', the 6 of D at
+'long'). Median minutes per run: COMET 8.7 (KdV 17), FINDE 6.3, ConservNet 6.5, deflation 1.8, ConCerNet 1.3; COMET
+at the long budget on KdV 152. The pencil: median 12 s per run on one CPU core (at most 32 s). 174 of 967 trainings
+still improving by > 10% in their last fifth (COMET 59/311, FINDE 0/312, deflation 81/180, ConservNet 12/60,
+ConCerNet 16/70; D: COMET 4/17, FINDE 2/17).
+Erratum to the Note of 09.11, 23:50: it was not before any registered neural run. The runs began at 23:24 (20:24 UTC
+on Colab's clock); two had finished when its commit was made (23:48). The commit only renamed temporary files and
+added cells 9-10, which the run did not use: the code that ran is that of the priority-D commit (17:38). The
+pre-registration commits (16:40-17:38) precede every run.
+Bugs found by the check (fixed after it; no other verdict changes): (1) exp86_neural.budget_verdicts compared the
+per-column law shares on BBM, whose truth basis is arbitrary (the docstrings restrict law shares to KdV and BO); as the
+amendment words it -- the count or the laws identified by gradients -- COMET differs (KdV laws 4 -> 3, BBM 1 -> 0)
+and FINDE does not (KdV 3, BBM 1, Burgers 1 at both budgets). The code now compares the laws count and, for KdV and
+BO, the identified ranks. (2) rule_flags took the deflation floors in BBM's truth basis, which is an oracle null
+space fixed by round-off (floor_max over random bases of the same span spans 1e-4 to 1e-3 at 1e-2); it now uses the
+span's reduced row echelon basis. Recomputed so on the nine default BBM runs, the flags are unchanged (fire at 0 and
+1e-3, not at 1e-2), so NB2's 22 comparisons stand; the pre-registration's development floor 3.7e-4 for BBM at 1e-2
+was in the round-off basis.
+Verdicts in detail:
+- NB1 MET: the pencil right on 15/15 clean runs, missing <= 2.6e-13 (entry above).
+- NB2 MET: 22 comparisons on BBM, Burgers and KS where the rule can fire. The pencil is right on all 27 runs of the
+  judged cells; the baselines on 5 of the 64 runs whose rule can fire (81 in all): COMET on clean Burgers (seeds 102
+  and 104, loss ratios 28 and 22 at K = 2; seed 103 8.3, under 10), deflation on clean BBM (seeds 102 and 104; on
+  seed 103 H_4 passed at 6.0e-4) and on Burgers at 1e-3 (seed 104). FINDE is censored on every run.
+- NB3 NOT MET: COMET identifies KdV's rank-8 law on every seed (gradient shares 0.9984, 0.9986, 0.9976; rank 10
+  0.964, 0.975, 0.951; ranks 12 and 14 at most 0.84 and 0.59; untrained at the same K, rank 8 0.66-0.85) and BO's
+  rank-3 law (0.9944, 0.9975, 0.9970; untrained 0.94-0.985). It holds from K = 4-5 on clean data (median 0.990 at
+  K = 4), not only at the censored K = 8. FINDE (rank 8: 0.982, 0.573, 0.985) and deflation (0.830, 0.267, 0.556)
+  stay below; ConservNet and ConCerNet at most 0.33. The test is weaker than it reads: KdV's rank-8 gradient already
+  has 0.58-0.83 of its squared norm in the span of ranks 2-6 (BO's rank 3: 0.73-0.86 in ranks 1-2); COMET captures
+  99.1-99.7% of the independent part, so the identification is real. The pencil has all seven and four at >= 0.9999.
+- NB4 NOT MET: COMET right on clean Burgers on 2 of 3 seeds, deflation on clean BBM on 2 of 3 (above).
+- ND1 NOT MET: COMET at the long budget identifies KdV's rank-8 law too (0.9974); FINDE 0.963.
+- ND2 NOT MET: COMET at the long budget counts Burgers right (losses 3.7e-6, 3.5e-6, 1.4e-4 for K = 0-2, ratio 40),
+  as at the registered budget on that seed.
+- Budget check: COMET budget-limited (counts equal; laws by gradients on KdV 4 -> 3 with the same ranks 2-8, on BBM
+  1 -> 0, missing 0.35 -> 0.50); FINDE unchanged (counts and laws equal on all three pairs).
+Numbers (default variants; medians over seeds 102-104; laws by gradients, the untrained network in brackets):
+- Clean data, laws identified: KdV pencil 7, COMET 4 (2), FINDE 2 (1), deflation 3 (1); BO pencil 4, COMET 2 (2),
+  FINDE 2 (1), deflation 2 (1); BBM pencil 3, deflation 3 (1; missing 0.004), COMET 1 (2), FINDE 1 (1); Burgers and
+  KS every method the mass. ConservNet and ConCerNet: the mass in every equation (laws 1, as untrained).
+- Missing (gradients), clean: pencil <= 2.6e-13 (KdV median 2.0e-14); KdV COMET 1.47, FINDE 3.03, deflation 4.00;
+  BO 0.15, 0.44, 1.01; BBM 0.69, 0.28, 0.004.
+- Under noise: COMET keeps 4 of KdV's 7 at 1e-3 and 1e-2 (missing 1.32 and 1.85); the pencil has 7 and 5 (missing
+  5.7e-3 and 1.11), BO 4 and 3, KS at 1e-2 0 of 1. (COMET's targets at 1e-2 are 0.78-1.05 noise, but that noise is
+  independent across snapshots and of the inputs, so the fit averages it out.) At 1e-2 deflation's rule fires on none
+  of the 15 runs.
+- Cosine with u_t off the family, clean medians: pencil 1.7e-12 to 4.8e-10; ConCerNet 2.4e-5 to 2.1e-3, deflation
+  1.3e-4 to 1.8e-3, ConservNet 1.9e-4 to 3.8e-3, COMET 2.3e-3 to 3.9e-2, FINDE 4.7e-3 to 0.16.
+- The pencil's counts: right on every judged run (27/27) and on clean KdV and BO; on KdV at 1e-3 and 1e-2 its exact
+  counts are 8, 7, 8 and 6, 7, 6 (exp85). The baselines' wrong counts: COMET and FINDE censored (over) on all but the
+  five runs above and COMET on clean KS seed 104 (0); deflation over, under or zero (BBM 2 at 1e-3 on seeds 102 and
+  104 and at 1e-2 on all; KdV 3, 3, 3 clean and 2, 2, 1 at 1e-3; BO 4, 3, 3 clean, 2, 2, 2 at 1e-3, 1, 0, 0 at
+  1e-2). Counts on KdV and BO are not judged.
+Ablations (C, seed 102; single runs, and GPU runs are not deterministic: the same configuration twice -- ConCerNet
+with K = k_true = 1 on Burgers and KS -- gave KS clean missing 0.035 and 0.104, so differences of that size are
+noise):
+- The equation's u_t of the clean snapshots changes COMET and FINDE little at 0 and 1e-2 (laws within one, counts
+  equal); deflation with it at 1e-2 recovers what the differences lose (BBM count 3, 3 laws; KdV 2 laws), while on
+  clean BBM it over-counts (4+, where the differences gave 3).
+- The published MLPs identify no law by gradients in any equation (ConservNet, ConCerNet, deflation; deflation over-
+  counts on clean data), against the mass for DensityNet.
+- ConCerNet with K = k_true identifies 0-2 laws (values 0-3): its K outputs do not separate the laws (for Burgers and
+  KS it is the default configuration run again).
+- The pencil's low-passed snapshots at 1e-2 change little.
+Reading: the pencil is the only method that counts right on every judged cell and, on clean data, identifies every
+law of the class as a functional, with missing at round-off, in seconds on a CPU. The neural baselines did better than
+predicted on two points: COMET's local densities, trained on u_t from differences, identify KdV's laws up to rank 8
+(and nearly 10) at every noise level, and deflation recovers BBM's three laws and counts them on two of three clean
+seeds; COMET also counts clean Burgers on two of three. Everywhere else their counts are wrong, their higher laws
+missing, and off the data's family their quantities' cosines with u_t are 2e-5 to 0.16 against the pencil's 2e-12 to
+5e-10 (clean medians); ConservNet and ConCerNet learn the mass, their published MLPs nothing. NB4's mechanism
+(quantities conserved on the family pass at no cost) shows on single seeds (COMET's ratio 8.3 on Burgers seed 103,
+deflation's H_4 on BBM seed 103) but did not hold on the others; NB3 underrated COMET.
+
+**Neural baselines (exp86) -- the pencil's side (CPU, 09.11, evening; clean runs on seeds 102-104 in fins_runs/nn_runs,
+15 runs; the pencil's rows on seeds 102-104 at every level in results/conservation/neural_pencil_rows.json, by
+exp86_neural.py pencil).**
+NB1 MET: the pencil's count right on 15/15 clean runs (noise detected on none; own count), missing in the gradient
+metric <= 2.6e-13 (D metric <= 2.9e-13), every law identified by gradients and by values, cosine with u_t off the
+family <= 2.8e-9. The registered exp85 runs at 1e-3 and 1e-2 (seeds 102-104) scored the same way, per equation at 1e-3 /
+1e-2 -- counts; laws by gradients; laws by values; largest missing; largest cosine off the family:
+- KdV: 878 / 676; 6, 7, 7 / 5, 5, 4; 4, 7, 6 / 5, 6, 5; 3.1e-2 / 2.0; 3.6e-4 / 7.1e-4.
+- BO: 444 / 444; 4 / 3; 4 / 3, 3, 4; 7.0e-3 / 0.44; 3.0e-5 / 2.4e-4.
+- BBM: 333 / 333; 3 / 3; 3 / 3; 3.9e-7 / 1.5e-4; 1.6e-5 / 4.5e-4.
+- Burgers: 111 / 111; 1 / 1; 1 / 1; 2.5e-6 / 1.0e-4; 1.4e-3 / 2.2e-2.
+- KS: 111 / 111; 1 / 0; 1 / 1; 2.4e-4 / 0.15; 1.3e-2 / 0.12.
+Reading: on clean data the pencil's functionals are the laws to round-off in all three senses. Under noise the right
+counts carry contaminated densities that the gradient and off-family scores see and the values do not: KS at 1e-2
+keeps the mass's values but its gradient share is 0.85-0.99 and its cosine with u_t off the family reaches 0.12
+(Burgers at 1e-2: 0.022). The neural side waits for nb16; its independent check will cover these rows too.
+
+**Neural baselines for conserved functionals (exp86: neural_cons.py, exp86_neural.py; Colab notebook
+experiments/colab/FINS_nb16_neural_baselines_colab.ipynb) -- development and pre-registration (09.11, afternoon; CPU
+development on data seeds 1007 and 1001, no GPU; written before any run on seeds 102-104).**
+Question: on the pencil's own data, do the published neural methods for conserved quantities find the laws, and can they
+count them? The list of baselines read but not ported (05.11) names ConservNet, ConCerNet, COMET, FINDE and neural
+deflation as the neural class; exp86 ports all five from the authors' repositories (neural_cons.py docstring: sources by
+file, settings as published, every deviation declared).
+Protocol.
+- Data: exp73's evaluation trajectories of seed s (data seed 1000 + s; 64 trajectories, 128 grid points x Nt snapshots)
+  with corrupt.py's EVAL noise, the draws the pencil read; trajectories 1-56 train, 57-64 validate; fields standardised
+  by the training mean and standard deviation; raw noisy snapshots unless --input lowpass.
+- Encoders: COMET and FINDE their published PDE networks (COMET_Continuous: circular Conv1d 4 x 250, kernel 5,
+  LogSigmoid, densities averaged over x; FINDE: CNN 3 x 200, kernel 3, tanh, quantities = global sums). ConservNet and
+  deflation were published for ODEs and lattices, ConCerNet for ODEs and, through an autoencoder, the heat equation; the
+  three get FINDE's quantity network (DensityNet: a learned local density with a 7-point receptive field, summed over
+  x), and in ablation C their published MLPs on the 128 values (ConCerNet's tanh MLP of three of its four scripts). BO's
+  u_t (Hilbert transform) and BBM's (inverse Helmholtz operator) are nonlocal; COMET's and FINDE's convolutions see 17
+  and 7 points.
+- u_t (COMET, FINDE, deflation): fourth-order central differences of the snapshots the method reads, as exp73's dt
+  baseline, on the interior snapshots 3..Nt-2 only (the one-sided end stencils are inaccurate and correlate input and
+  target noise). Ablation C: the equation's u_t of the clean snapshots (an oracle; the equation's u_t of the noisy
+  snapshots is worse than the differences, relative error 6.8 for KdV at 1e-2). FINDE is trained on u_t (its
+  --train_deriv option): its default loss integrates the learned field across one data step, out of reach for an
+  explicit step at the data's stiffness (max |lambda| dt: KdV 103, BO 32, KS 2.2e4). FINDE's projection is computed
+  through a QR factorisation (the same formula; the normal equations fail in float32 from K = 3); in float32 it is
+  within 3e-4 of float64 up to K = 4 at initialisation, while at K = 8 the quantities' gradients are themselves
+  ill-conditioned there (field 8%, parameter gradients 45% off); only the KdV and BO sweeps pass K = 4.
+- Budgets: ConservNet 10^5 steps and ConCerNet 1000 epochs (as published); COMET 4000 steps of batch 32 per K (about 18
+  epochs, published 1000), FINDE 4000 steps of batch 200 per K (published 30000), deflation 2000 steps of batch 500 per
+  H (published 1000-15000) -- COMET's and FINDE's cut to fit their sweeps in about 8 T4 hours for priority A (CPU
+  timings). A training is flagged unconverged when the best validation loss of its last fifth is more than 10% below the
+  best before it; the share is reported.
+- Counts. COMET and FINDE: K = 0, 1, ..., k_true + 1; count = K - 1 at the first K whose validation loss exceeds tau =
+  10 times the lowest at smaller K, else k_true + 1 (censored). Deflation: H_1, H_2, ... in turn; count = k - 1 at the
+  first H_k whose validation loss exceeds 1 / (10 N), N = 128 (a random gradient direction gives 1 / N), else k_true + 1
+  (censored); deflation power alpha = 1 (the authors run 0.5 and 1 for every system; with 0.5 the loss of a near-copy of
+  an earlier quantity vanishes with its independent part -- in development H_2 on Burgers collapsed onto the mass,
+  learned rank 1, and passed). The papers judge the jump by eye; these rules are fixed here. Stopping one past the truth
+  decides right or wrong (a censored count is wrong whatever lies beyond); k_true bounds the compute and enters no
+  decision. A non-finite loss ends the sweep and marks the run failed. ConservNet (one quantity) and ConCerNet (K = 1 as
+  published; K = k_true in ablation C) do not count. Counts are judged only for BBM, Burgers and KS: KdV and BO are
+  integrable, k_true (7, 4) is the class's count, and a method that found further laws would never jump at k_true + 1;
+  for KdV and BO the counts are reported and the laws scored.
+- Whether a rule can fire on the data is decided before training from oracle quantities that do not depend on the method
+  (exp86_neural.rule_flags, stored per run: the equation's u_t of the clean snapshots, the class's true laws). With u_t
+  error eps a validation loss ratio cannot exceed (1 + eps^2) / eps^2; the sweep rule needs that ceiling above 3 tau =
+  30. Deflation needs the true laws' own deflation losses with the data's u_t (in turn from the smallest, means over 128
+  training states with the loss's projection denominators) below 1 / (3 tau N) = 2.6e-4. On data seed 1007: eps =
+  6.3e-2, 9.9e-2, 0.77 (KdV at 0, 1e-3, 1e-2), 0.22, 0.22, 0.30 (BO), 3.0e-4, 5.6e-3, 5.6e-2 (BBM), 5.7e-6, 9.6e-2, 0.96
+  (Burgers), 1.1e-4, 1.7e-2, 0.17 (KS); the sweep rule cannot fire for KdV and Burgers at 1e-2 and for BO at any level
+  (ceilings 12-22); the deflation floors exceed 2.6e-4 for KdV and BO at 1e-3 and 1e-2 and for BBM, Burgers and KS at
+  1e-2 (3.7e-4, 3.8e-3, 7.8e-4) and are at most 9.4e-5 elsewhere. Runs whose rule cannot fire are marked and left out of
+  NB2.
+- Scoring (exp86_neural.py docstring), clean held-out data of data seed 1000 + s + 50000:
+  (i) gradient identification at 128 states of 16 trajectories -- the learned quantities' gradients and the true laws'
+  gradients (central differences of exp73's class functionals), columns normalised, span two subspaces of R^128; missing
+  = k_true minus the summed squared principal cosines (the gradient analogue of the pencil's missing), extra, rank, laws
+  = principal cosines^2 >= 0.99, and each law's share inside the learned span (KdV and BO: one law per rank): a law
+  credited as a functional of the field;
+  (ii) values -- kernel ridge from the learned quantities to the laws (RBF on normal scores plus a linear kernel,
+  bandwidth and penalty by cross-validation), fitted on trajectory means of 7/8 of 512 held-out trajectories and applied
+  to 4 snapshots of each of the others; laws_values = canonical correlations^2 >= 0.99 between predictions and laws over
+  the 2048 states: what the quantities encode on the data's family, whatever they do off it (synthetic checks: tanh, exp
+  and cubes of up to 7 laws are credited fully, a generic nonlinear mixture of 7 laws 5/7, noise and quantities moving
+  along trajectories 0);
+  (iii) conservation -- |grad q . u_t| / (|grad q| |u_t|) with the equation's u_t at the family's states and at 64
+  random band-limited states off the family (exp73.random_states), and the within-trajectory share of variance along 64
+  held-out trajectories.
+  Count-0 runs score missing = k_true. Every run also scores its network untrained at the selected K (a DensityNet's
+  linear part is a multiple of the mass, and random local densities partly span low-order laws: an untrained COMET at K
+  = 4 on BBM covers 2 of 3 laws in both senses); the summary shows both. The pencil's functionals are scored the same
+  way (exp86_neural.py pencil: the exact counts and subspaces of the registered exp85 runs at 1e-3 and 1e-2, and clean
+  runs of this experiment).
+- Runs (nb16, T4): priority A -- noise 0 and 1e-2, seeds 102 and 103, five equations x five methods (100 runs), then
+  seed 104 (50); priority B -- noise 1e-3, seeds 102-104 (75); priority C, seed 102 -- COMET, FINDE and deflation with
+  the oracle u_t, ConservNet, ConCerNet and deflation with their MLPs, ConCerNet with K = k_true, all five on the
+  low-passed snapshots at 1e-2 (95). The pencil: clean runs on seeds 102-104 (exp73 as run_ablation.py group tc at noise
+  0; CPU, here) and its rows in results/conservation/neural_pencil_rows.json.
+Independent review of the ports before this entry (an agent with the authors' repositories; two passes): architectures,
+losses, reductions, perturbations, optimisers, init and frozen biases identical to the authors' code (float64 checks
+within 1e-15); COMET's Jacobian and orthogonalisation exact; deflation's frozen-basis precomputation equal to the
+per-step recomputation; the rule-flag index mapping exact. Fixed after the first pass: FINDE's projection (normal
+equations in float32, cond ~3e10 at initialisation, relative error up to 160 at K = 8), the gradient-span rank cut on
+unnormalised columns (KdV's law gradients span 9e7 in norm: the truth scored against itself gave missing 5.0, a clean
+pencil run 1.00), the end snapshots of the u_t methods, count-0 runs left out of medians, nulls at one quantity only,
+non-finite losses, ConCerNet's MLP, the declared deviations (ConservNet keeps its best state, which its code does not;
+deflation's trajectory form fits a Hamiltonian network first; COMET's published count is for ODEs, COMET_Continuous was
+run with ncom 0-2), atomic writes and error reporting in the notebook; and the first draft's NB4, decided by the
+ceilings and floors above. The first pass also showed that gradients alone cannot credit a law learned on the family
+only: a deflation quantity (MLP, BBM clean) with validation loss 5.8e-7 and no gradient in the laws' span (missing
+2.999) had held-out values that are a linear combination of the three laws (R^2 0.992) -- hence the values and
+off-family scores. Fixed after the second pass: the values score (the first version, quadratic features on trajectory
+means, credited quantities that are not conserved and missed nonlinear encodings), medians instead of means in the
+deflation floors, margins for the rule flags, NB1 needing all 15 runs, a versioned scoring cache.
+Development (CPU; not the registered seeds):
+- Truth check at the scoring states: the true laws' gradients have median cosine 5e-12 (KdV) and 2e-12 (BBM) with the
+  equation's u_t. The pencil's scoring on development runs (data seed 1001): KdV clean count 7/7, missing 3.9e-13, laws
+  7 (gradients), cosine off the family 7.4e-11; KdV at 1e-3 7/7, 0.30, 6, 2.0e-4; at 1e-2 6/7, 1.44, 4, 3.7e-4; BBM at
+  1e-3 and 1e-2 3/3, 7.2e-9 and 1.2e-5, 3 and 3; KS 1/1, 5.7e-4 and 0.065, laws 1 and 0, cosines off the family 1.4e-2
+  and 7.4e-2.
+- Data seed 1007, clean, before the review (budgets then drafted): the MLP-ConservNet had not converged on BBM at 30000
+  steps (validation loss 0.69, from 1.0) -- its budget was raised to the published 10^5; COMET at a tenth of its budget
+  on Burgers had validation losses 4.6e-3, 3.0e-3, 4.9e-3 for K = 0, 1, 2 (no jump; the K = 1 quantity is the mass,
+  missing 0.008), FINDE 8.9e-3, 1.7e-3, 4.9e-3. A relative jump rule first drafted for deflation (10 times the lowest
+  earlier loss) would count 1 whenever H_1 lands on the mass at a much lower loss than any other quantity, as
+  DensityNet's start makes likely; it was replaced by the absolute rule above.
+- Data seed 1007, clean, after the first review fixes: MLP-ConCerNet (published budget) -- a quantity conserved along
+  held-out trajectories (within share 1.7e-6) with 95% of its gradient in the laws' span (extra 0.048) but no law
+  credited, cosine off the family 3.8e-3, still improving at the end. MLP-deflation (registered budget) -- four
+  quantities all below the threshold (validation losses about 5e-7 against 7.8e-4), count censored at 4, none in the
+  laws' span (missing 2.99), cosines off the family 2.8e-3 to 3.8e-3, within shares 6e-3 to 1.3e-2, every training still
+  improving. Deflation with DensityNet at a seventh of its budget on Burgers: H_1 is the mass (missing 0.000, within
+  share 4e-9), H_2 passes the threshold too (validation loss 3.6e-6) as a near-copy of it (learned rank 1, the reason
+  for alpha = 1): count censored at 2. COMET at a tenth of its budget on Burgers: validation losses 5.1e-3 and 7.5e-2
+  for K = 0, 1 (count 0; the K = 1 quantity is not the mass, missing 0.77). FINDE at a tenth of its budget on BBM: 0.66,
+  0.62, 0.62, 0.55 for K = 0-3 (the local CNN does not fit BBM's nonlocal u_t at this budget).
+Predictions (default variants: DensityNet, u_t from differences, raw input; a cell is an equation at a noise level,
+scored on the seeds it has; a cell without runs is not scored):
+- NB1. The pencil on clean data, seeds 102-104: count right on 15/15 runs, missing (gradients) <= 1e-3 on each.
+- NB2. For BBM, Burgers and KS, in every cell of priorities A and B, on the runs whose rule can fire, the pencil's exact
+  count is right on at least as many seeds as each counting baseline's (COMET, FINDE, deflation).
+- NB3. Clean data: no baseline identifies (gradient share >= 0.99, median over seeds) any of KdV's laws of rank 8-14 or
+  BO's laws of rank 3-4; the pencil identifies all seven and four.
+- NB4. Clean data: COMET, FINDE and deflation count right on at most one seed for each of BBM, Burgers and KS (they
+  over-count: quantities conserved on the data's family cost them no loss).
+Reported without predictions: values and off-family scores, the untrained networks, the single-quantity methods, noise
+1e-3 beyond NB2, every ablation of C, convergence shares, times.
+Addendum (09.11, 17:20, before any registered neural run): with alpha = 1, deflation with DensityNet at a seventh of
+its budget on Burgers (data seed 1007, clean) learns the mass as H_1 (validation loss 3.9e-9) and an independent H_2
+(learned rank 2) at 1.4e-3, above 7.8e-4: count 1, right, both trainings still improving -- against NB4's expectation
+for deflation at this budget. The notebook ran end to end on CPU at the smoke budget (data seeds 1007-1008, BBM; cells
+1-7).
+Amendment (09.11, 17:45, before any registered neural run): priority D, a budget check. COMET and FINDE run at the
+budget 'long' -- COMET 40000 steps of batch 32 per K (10 times the registered budget, about 18% of the published 1000
+epochs), FINDE 30000 steps per K (its published budget) -- on clean KdV, BBM and Burgers, seed 102 (6 runs; notebook
+cell 4, right after priority A on seeds 102-103). The registered budgets were set by compute, not by convergence; this
+checks what they cost the two methods.
+- ND1. At the long budget neither COMET nor FINDE identifies (gradient share >= 0.99) any of KdV's laws of rank 8-14.
+- ND2. At the long budget both count BBM and Burgers wrong.
+- Reporting rule, fixed now: if a long-budget run differs from the registered-budget run of the same cell and seed in
+  its count or in the laws it identifies by gradients, that method's results in the main grid are reported as
+  budget-limited; NB2-NB4 stand as scored, with that mark. Scored by exp86_neural.py summary (budget_verdicts).
+Note (09.11, 23:50, before any registered neural run): nb16 gains cells 9-10, the same 326 runs as four background
+streams with disjoint jobs for a large GPU (on an A100 COMET's step takes 28 ms at K = 1 and at K = 4: the GPU is
+mostly idle); the temporary files of the results and of the scoring cache are now per process. Runs, budgets and
+scoring are unchanged. While the cell was tested here, a harness error started the unmodified streams at the smoke
+budget on seeds 102-104; they were stopped within a minute, during data generation (four empty logs, no training, no
+output), and the logs deleted.
+
+**Exact nulls in the count (exp85) -- results (CPU, 09.11, morning; Part B: fresh seeds 102-111, 100 runs with the
+global cut and 64 trajectories in fins_runs/tc_runs, results/conservation/exact_posthoc.json and
+exact_summary.{json,md}; Part A: results/conservation/exact_rescore_{weakcheck,raised,owncut}.json and their
+summaries; by exp85_exact.py).**
+Verdicts (Part B): EX1 and EX3 MET; EX2 NOT MET on KdV at 1e-3 (the exact count right on 6/10, predicted >= 7/10; BO at
+1e-2 10/10 and KdV at 1e-2 1/10 hold).
+Independent check (an agent with its own pencils, walks, exact nulls and an adaptive Gauss-Kronrod quadrature in u as a
+second method): every count, cell and verdict of both parts reproduced; no bug changes a count or a verdict. Order of
+events: pre-registration commit 10:37:32, never amended; the first file naming seeds 102-111 127 s later; each json
+written once, each seed scored after its last run. imhof_sf against known answers: 40 F-distribution cases (p from 0.3
+to 1e-6) within 7.8e-11 relative at p = 1e-3, small weighted sums against 10^7-draw Monte Carlo within |z| <= 1.97;
+against the second quadrature, all 1077 tests of both parts with p between 1e-5 and 0.1 within 7.7e-9 relative (1.9e-10
+near 1e-3); 10^6-draw Monte Carlo of the actual statistics on 13 Part B tests and exp84's four knife-edge tests within
+|z| <= 1.87. Its absolute floor is about 7.8e-14 (rounding of 0.5 + the integral), and it loses accuracy when a few
+weights carry the variance and many tiny ones the mean (chi2_1 - (c/M) chi2_M with M = 10^5: 0.0117 for 0.0100); the
+count's forms have 101-128 comparable eigenvalues per trajectory and never come near this. Part B: the Monte Carlo walk
+equals exp82's procedure on 100/100 runs with all 677 Monte Carlo p identical, the exact walk on 100/100; series and
+missing reproduce from the raw files (within 4.1e-13 and 8.2e-10); KdV s111 at 1e-3 rerun bit for bit. Part A: the exact
+counts equal the check's on 960/960 runs and the earlier checks' exact counts. EX3 was nearly certain after development.
+EX2 turns on three exact decisions for KdV at 1e-3, each within a factor 3 of alpha (s111's seventh direction at
+9.30e-4, s109 at 5.46e-4, s102 passing at 2.95e-3); flipping any one gives 7/10. Code against wording: exp85_exact.flips
+also counts the shallow pencil's clear-pass decision where a guard ratio above 1.2 makes it irrelevant (stricter, no
+effect).
+Erratum to the pre-registration (09.11): the Lugannani-Rice saddlepoint is 4.7% and 5.6% low on the two weak-form
+knife-edge tests, not 5-6%.
+Numbers:
+- Part B. Noise detected on 100/100. The exact and Monte Carlo walks agree on every count of all 100 runs and on every
+  decision (no test decided differently). KdV at 1e-3 counts 8787777676 (8 on s102 and s104, 6 on s109 and s111); BO at
+  1e-3 9/10 (5 on s109); BO at 1e-2 10/10; KdV at 1e-2 1/10 (6766566666); BBM, Burgers and KS 10/10 at both levels.
+- Part A (re-analysis, not blind). Over the 960 runs of exp82-exp84 the exact checked count differs from the Monte Carlo
+  one on 4: KdV s89 at 1e-3 under the global cut (exp83, 7 -> 6) and three runs on s92 with 256 trajectories (exp84: BO
+  4 -> 3 under the global cut, 5 -> 3 under the own-plateau cut, KdV 6 -> 7 under the own-plateau cut); a sub-count
+  differs on 6 more. Under exact counts exp82's verdicts are unchanged (TW1-TW4, TW6, TW7 MET; TW5 NOT MET) and so are
+  exp83's (RC1-RC3, RC5, RC6 MET; RC4 NOT MET; KdV at 1e-3 under the global cut 7/10, the two counts equal on 9/10);
+  exp84's RO4 and RO5 swap (RO2, RO4, RO6 MET; RO1, RO3, RO5 NOT MET), as its check had found.
+- The method (global cut, 64 trajectories, exact counts) over the 70 registered seeds 42-111: BBM, Burgers and KS
+  70/70 at both levels; BO 69/70 at 1e-3 and 66/70 at 1e-2; KdV 57/70 at 1e-3 (6 on 11 runs, 8 on 2) and 4/70 at 1e-2.
+Reading: exact nulls take the Monte Carlo out of the count without changing it where it was not at a knife edge: on
+1060 runs the checked count changes on 4, each decided by a test within a factor 1.5 of alpha. From here on the
+method's count uses exact nulls. EX2's failure is KdV at 1e-3 on a weaker block (6/10 under either null; 57/70 over
+the registered seeds), not the nulls.
+
+**Exact nulls in the count (exp85: conslaw.imhof_sf, vr_pvalue_exact, weak_pvalue_exact; exact=True in noise_count,
+noise_count_shallow and weak_check; exp85_exact.py) -- development and pre-registration (09.11, morning; CPU).**
+Under their nulls (white noise with each trajectory's lag-1 variance, the statistic's own variance estimate recomputed
+from the draw) the count's two white-noise statistics, the variance ratio at lag 64 and the weak-form statistic, are
+ratios of Gaussian quadratic forms. Their tail is P(sum_b sigma_b^2 sum_j mu_j(r) z_bj^2 > 0), with mu_j(r) the
+eigenvalues of A - rB on one trajectory; conslaw.imhof_sf evaluates it by Imhof's inversion (trapezoid in log u). This
+replaces the Monte Carlo of 10^4 draws, whose standard error near alpha = 1e-3 is about 3e-4 and which decided two of
+exp84's verdicts.
+Validation: on white noise with heterogeneous variances the exact p agrees with a 10^5-draw Monte Carlo within its error
+(variance ratio 0.590 vs 0.592, 0.903 vs 0.902, 0.131 vs 0.131; weak-form 0.0357 vs 0.0362, 0.106 vs 0.107, 0.0329 vs
+0.0324). Steps h = 0.05, 0.02 and 0.01 change p by less than 1e-12. On exp84's four knife-edge tests it gives 6.7732e-4,
+8.3507e-4, 1.2087e-3 and 1.1251e-3, equal to the exp84 check's implementation; the Lugannani-Rice saddlepoint agrees
+within 3e-8 on the two variance-ratio tests and is 5-6% low on the two weak-form ones. A test takes about 0.1 s with 64
+trajectories.
+Development (exact vs Monte Carlo counts on the development runs scored in exp83-exp84; their weak-form Monte Carlo had
+2000 draws): the deep, shallow and checked counts are equal on all 100 runs of the global cut with 64 trajectories (data
+seeds 1001-1010). Over the other 320 development runs (raised and own-plateau cuts, 256 trajectories) the checked count
+differs on 3 (6 -> 7, 6 -> 5 and 5 -> 4) and a sub-count on 3 more.
+Pre-registration.
+Part A, re-analysis, not blind (the checks of exp82-exp84 already recounted those runs with exact nulls):
+exp85_exact.py rescore recounts every run of weakcheck_posthoc.json, raised_posthoc.json and owncut_posthoc.json (960
+runs) with exact nulls; those experiments' summaries then give their verdicts under exact counts. Reported as such,
+without predictions.
+Part B, fresh seeds 102-111 (data seeds 1102-1111; exp73 as in exp82 with the global cut, run_ablation.py group tc, 64
+trajectories, all equations at both levels, 100 runs; scored by exp85_exact.py posthoc both ways; a cell without its 10
+runs fails its prediction). The rates behind EX1 and EX2 are the registered ones of this configuration over seeds
+42-101: 60/60 in the seven cells of EX1, 52/60 for KdV at 1e-3, 56/60 for BO at 1e-2, 3/60 for KdV at 1e-2.
+- EX1. Noise detected on all 100 runs; the exact count right on >= 9/10 for BBM, Burgers and KS at both levels and for
+  BO at 1e-3.
+- EX2. The exact count right on >= 7/10 for KdV at 1e-3, on >= 8/10 for BO at 1e-2 and on <= 3/10 for KdV at 1e-2.
+- EX3. The exact and Monte Carlo checked counts equal on >= 95/100 runs, and every test that the two walks decide
+  differently has an exact p within a factor 3 of its threshold (1e-3, or 1e-2 for the shallow pencil's clear pass).
+From here on the method's count uses exact nulls.
+
+**The method with the per-trajectory cut (exp84) -- results (CPU, 09.11, night; fresh seeds 92-101: 200 runs with 64
+trajectories, both cuts, all equations at both levels, and 100 with 256 trajectories, both cuts, all equations at 1e-2,
+in fins_runs/tc_runs; results/conservation/owncut_posthoc.json and owncut_summary.{json,md}, by exp84_owncut.py).**
+Verdicts: RO2, RO5 and RO6 MET; RO1, RO3 and RO4 NOT MET. RO1 fails on one cell, KdV at 1e-3 (the counts equal on 8/10);
+RO3 on its span clause; RO4 on the own cut's count (KdV at 1e-2 with 256 trajectories right on 4/10, predicted >= 5/10).
+Independent check (an agent with its own cuts, pencils, counts with exact nulls by Imhof inversion and missing
+dimensions): the scored rows, cells and verdicts reproduce as a run of the registered procedure, and the code's logic
+matches the wording. Order of events: the pre-registration commit was amended once, 17.6 s after its first version, to
+add only the README's 39 lines; the first file naming seeds 92-101 came 48 s after the amend; each json and npz was
+written once; each seed was scored after its last run. Cuts reproduced on 300/300 (lowpass_k, lowpass_k2, raised_n,
+raised_n2 equal; I and I2 within 6.8e-13), missing on 300/300 (within 1.8e-9; largest principal-angle sine 5.6e-8), KdV
+s96 at 1e-2 with the own cut and 256 trajectories rerun bit for bit, the two development claims checked (12/20; 80/80
+equal). The own plateau reads 0.885-1.116 of the known noise level on every equation. Counts equal on 295/300, the
+checked count on 297/300. With exact nulls two verdicts swap, both decided by single tests on s92 with 256 trajectories
+whose exact p lies within a factor 1.5 of alpha: KdV with the own cut counts 7 (the weak-form tests of its sixth and
+seventh directions give 1.21e-3 and 1.13e-3, the registered Monte Carlo 9e-4), so RO4 would be MET (5/10); BO counts 3
+under both cuts (the deep test of the fourth direction gives 6.8e-4 own and 8.4e-4 global, the Monte Carlo 1.1e-3 and
+1.2e-3), so RO5 would be NOT MET (over k_true 6/10, global right 9/10). At p near 1e-3 the 10000-draw Monte Carlo has a
+standard error near 3e-4: RO4 and RO5 are decided inside it (a fresh 10000-draw run flips the decisive test with
+probability 0.24 and 0.15). The streams are seeded by the data seed only, and KdV, BO and BBM share a noise draw per
+seed, so Monte Carlo errors are correlated across cuts and equations; all four differences at 256 trajectories fall on
+s92. Of 973 decisions within a factor 3 of their threshold, ten single flips change a verdict, all on RO4 or RO5. The
+development statement that no trajectory keeps every mode under the own plateau holds by construction (half of a
+trajectory's top-quarter bins lie below their median, so any factor >= 1 cuts it), not as a finding.
+Numbers (exp82's count, right; noise detected on all 300 runs):
+- 64 trajectories, paired. KdV at 1e-3: global 9/10 (7777777767), own 8/10 (7777776787): on s98 the own cut's deep
+  pencil loses the seventh law (missing 1.0 at k_true, 6), on s100 the shallow pencil counts 8 (global 6). BO at 1e-2:
+  global 9/10 (5 on s95), own 0/10 (5 on all ten). KdV at 1e-2: global 2/10 (6666766676), own 3/10 (6667778866; 8 on s98
+  and s99); the deep pencil within 0.2 of the laws on 2/10 (global) and 1/10 (own). The other seven cells: the two
+  counts equal on 10/10 each, all right. The own cut raises a median of 8-13 of 64 trajectories per cell (KS at 1e-2:
+  0).
+- 256 trajectories at 1e-2. KdV: global 0/10 (5556656566), own 4/10 (6766877576: 6 on four, 5 on s99, 8 on s96); the own
+  cut's deep count is right on 5/10 (8766877677) and the weak-form check lowers s101 7 -> 6, s92 8 -> 6 and s99 6 -> 5;
+  the deep pencil within 0.2 of the laws on 1/10 (global) and 5/10 (own). BO: global 10/10, own 3/10 (5 on seven). KS,
+  Burgers and BBM: 10/10 under both cuts, the counts equal on 10/10. The own cut raises a median of 46-49 of 256
+  trajectories (KS: 1).
+Reading: the per-trajectory cut does not hold its development numbers for KdV. With 256 trajectories it gives the
+seventh law at 1e-2 on 4/10 fresh runs (5/10 with exact nulls; development 12/20; exp83's raised cut with the global
+plateau 8/10 on its fresh seeds), and the weak-form check removes it on one of the five runs where the deep count had
+it. It costs BO's count at 1e-2, as exp83 showed (0/10 with 64 trajectories, 3/10 with 256 under either null), and
+changes two of KdV's counts at 1e-3 (one right count lost). The registered numbers therefore do not support replacing
+the global cut. The recommendation is to keep the global cut as the method's low-pass, with exp83's two qualifications
+(BO's count at 1e-2 rests on the truncation drift; KdV's seventh law at 1e-2 is not verified), and to treat the per-
+trajectory cut as a diagnostic of that trade-off, not as a fix for KdV at 1e-2. Two of the six verdicts (RO4, RO5)
+turned on Monte Carlo error at p near alpha; the count's nulls should be computed exactly (the checks' Imhof inversion)
+before the next registration.
+
+**The method with the per-trajectory cut (exp84: conslaw.noise_lowpass_raised(own=True), exp73 --raised --own-plateau,
+exp84_owncut.py) -- development and pre-registration (09.11, night; CPU; data seeds 1001-1020).**
+Decision (09.11): the raised cut joins the method as its low-pass, against each trajectory's own plateau. exp83's
+check found that corrupt.py scales each trajectory's noise by its own spread while the raised cut compared every
+trajectory with the global plateau, so at the shallow cut the noisiest trajectories kept every mode. With the own
+plateau (the median power over the trajectory's top quarter of wavenumbers, mean over snapshots), each trajectory's cut
+is raised from the global cut to the first wavenumber where its power is below the factor times that plateau.
+Development (data seeds 1001-1010 with 64 trajectories, 1001-1020 with 256; runs in fins_runs/tc_dev_own, compared with
+tc_dev, tc_dev256 and tc_dev_raised; exp82's count, unchanged, at 2000 Monte Carlo draws):
+- On data seed 1001 at 1e-2, the trajectories keeping every mode at the shallow cut go from 3-4 per run (KdV, BO, BBM)
+  to none, and the largest raise there from 44-51 wavenumbers to at most 8; at the deep cut both versions raise 10-20 of
+  64 trajectories (KS: 0-1) by at most 3-7.
+- 64 trajectories: the own cut's counts equal the global cut's on all 80 runs of the eight cells other than KdV and BO
+  at 1e-2. BO at 1e-2: 5 on 10/10 (global right on 10/10). KdV at 1e-2: right on 3/10 (counts 6776666786; global
+  2/10), the deep pencil's span within 0.2 of the laws on 5/10 (global 2/10).
+- 256 trajectories at 1e-2: KdV right on 12/20 (6 on seven, 8 on one; span within 0.2 on 12/20; the global plateau's
+  raised cut 14/20, the global cut 0/10); BO over k_true on 9/10 (global right on 10/10); KS, Burgers and BBM right on
+  5/5 each under both cuts.
+Pre-registration (fresh seeds 92-101, data seeds 1092-1101; exp73 as in exp82 with the global cut (run_ablation.py
+group tc) and with --raised --own-plateau (group tco), 64 trajectories, all equations at both levels, 200 runs; 256
+trajectories at 1e-2 for all five equations under both cuts (group tco256), 100 runs; scored by exp84_owncut.py with
+exp82's count, 10000 Monte Carlo draws; a cell without its 10 pairs fails its prediction):
+- RO1. 64 trajectories, the eight cells other than KdV and BO at 1e-2: noise detected on every run of both cuts, and
+  the two counts equal on >= 9/10 per cell.
+- RO2. BO at 1e-2, 64 trajectories: the own cut's count exceeds k_true on >= 8/10; the global cut's is right on
+  >= 8/10.
+- RO3. KdV at 1e-2, 64 trajectories: the own cut's count is right on at least as many runs as the global cut's, and
+  its deep pencil is within 0.2 of the laws on at least 2 more runs.
+- RO4. KdV at 1e-2, 256 trajectories: the own cut's count is right on >= 5/10; the global cut's on <= 2/10.
+- RO5. BO at 1e-2, 256 trajectories: the own cut's count exceeds k_true on >= 7/10; the global cut's is right on
+  >= 8/10.
+- RO6. KS, Burgers and BBM at 1e-2, 256 trajectories: the own cut's count is right on >= 9/10 per equation and equals
+  the global cut's on >= 9/10.
+If all hold, the method's table reads: with 64 trajectories the counts of the global cut in eight cells, BO's fifth
+direction counted at 1e-2 (its drift below the resolution) and KdV at 1e-2 mostly short of the seventh law; with 256
+trajectories KdV's seventh law at 1e-2 on at least half the runs and the other equations unchanged.
+
+**Global vs per-trajectory raised cut (exp83) -- results (CPU, 08.11, night; fresh seeds 82-91: 200 runs with 64
+trajectories, both cuts, all equations at both levels, and 40 with 256 trajectories, both cuts, KdV and BO at 1e-2, in
+fins_runs/tc_runs; results/conservation/raised_posthoc.json and raised_summary.{json,md}, by exp83_raised.py).**
+Verdicts: RC1, RC2, RC3, RC5 and RC6 MET; RC4 NOT MET on its span clause (with 64 trajectories the raised deep pencil
+is within 0.2 of KdV's laws at 1e-2 on 3/10, predicted >= 5/10; its other two clauses hold).
+Independent check (an agent with its own cuts, pencils, counts with exact nulls by Imhof inversion, missing and
+split): RC1-RC6 reproduced as worded, no bug changes a verdict. Order of events: pre-registration commit 22:24:54, the
+first file naming seeds 82-91 eight seconds later, each json and npz written once, each seed scored after its last
+run. Cuts reproduced on 240/240 (lowpass_k, lowpass_k2, raised_n, raised_n2 equal; I within 3.6e-13, I2 within
+8.5e-13); missing on 240/240; the split within 8.9e-10; BO s86 at 1e-2 with the raised cut rerun bit for bit; the two
+development claims checked (BO at 1e-2 10/10 and 5 on 10/10; KdV with 256 trajectories raised 14/20). Counts equal on
+237/240, the checked count on 239/240: with the exact null the deep count of KdV s89 at 1e-3 under the global cut is 6
+(p 8.99e-4; the 10000-draw Monte Carlo gave 7), so that cell is 7/10 under the global cut and the counts equal on 9/10
+(RC5 still holds); two shallow counts differ without changing a checked count. Margins: RC1 holds exactly at its limit
+(global 9/10); flipping the guard decision of BO s85, s88, s90 or s91 under the global cut (ratios 1.71-2.41 against
+1.2, so far in relative terms) would give 8/10; of 688 decisions within a factor 3 of their threshold, five single
+flips change a verdict (those four and KdV s85 at 1e-3, p 9.56e-4, for RC5). Cosmetic: exp83_raised.verdicts gives no
+verdict (rather than NOT MET) for a cell without 10 pairs, and split_drift also runs on the unused BO rows with 256
+trajectories.
+Two findings of the check on the raised cut's design, as registered:
+- corrupt.py scales each trajectory's noise by its own standard deviation, while noise_lowpass_raised compares each
+  trajectory's power with the global plateau. At factor 10 every trajectory is still cut (raises up to 4 wavenumbers
+  for KdV, 8 for BO, 13 for Burgers: the pre-registration's "by 1-4 wavenumbers" holds for KdV only). At factor 2 the
+  trajectories whose own floor is 2.3-7.6 times the global plateau never meet the threshold and keep every mode (3-6
+  of 64 for KdV, 3-9 for BO, 1-6 for BBM; 14-21 and 13-24 of 256 for KdV and BO); they carry 73-100% of the shallow
+  series' white variance along BO's fourth and KdV's fourth to seventh densities.
+- Sensitivity (raised runs recounted with exact nulls): cutting those trajectories at the global cut changes one
+  checked count (KdV s87 with 64 trajectories, 6 -> 5) and no verdict; a per-trajectory plateau at both cuts leaves RC1,
+  RC3 (7/10) and RC4 as they are, but BO with 256 trajectories over-counts on 7/10, so RC2 depends on the global
+  plateau. Under the raised cut BO's fifth direction (0.9-24% inside the true span) passes the deep variance-ratio test
+  (p 0.042-0.91; 0.0079-0.78 with 256 trajectories); the weak-form check exempts it on 5/10 and 8/9 runs but would pass
+  it anyway (p >= 0.18 and >= 0.0072), so the exemption floor decides neither RC1 nor RC2.
+Numbers (exp82's count, right):
+- 64 trajectories, paired: noise detected on 240/240. BO at 1e-2: global 9/10 (5 on s82), raised 0/10 (5 on all ten).
+  KdV at 1e-2: global 1/10 (counts 6666676668), raised 3/10 (6766667766), equal on 5/10; the deep pencil's span within
+  0.2 on 0/10 (global, 0.21-1.0) and 3/10 (raised: 0.035, 0.062, 0.087; the others 0.84-1.1). The other eight cells: the
+  two counts equal on 10/10 each (KdV at 1e-3 8/10 under both, the rest 10/10). The raised cut lifts a median of 8-14 of
+  the 64 trajectories per cell (KS at 1e-2: 1).
+- 256 trajectories: KdV at 1e-2: global 0/10 (6 on all), raised 8/10 (6 on s84, 8 on s87); span within 0.2 on 0/10
+  (global, 0.49-1.1) and 7/10 (raised, 0.012-0.12; 0.23, 0.65, 0.94 on the others). BO at 1e-2: global 10/10, raised
+  1/10 (right on s82, 5 on nine). The raised cut lifts a median of 39 (KdV) and 46 (BO) of the 256 trajectories.
+- The clean split of BO's fifth direction (global, 64 trajectories): the truncation multiplies its drift by 0.51-3.41,
+  median 1.95, above 1 on 8/10.
+Reading: the registered runs confirm the development picture. At 1e-2 the global cut's truncation drift decides the
+two high-order cells: it rejects BO's fifth direction, whose own drift the noise hides (with the drift removed it is
+accepted on 10/10 runs with 64 trajectories and 9/10 with 256), and it rejects KdV's seventh law, which without it is
+limited by variance (3/10 with 64 trajectories, 8/10 with 256). The global cut stays the method and its registered
+counts stand, with two qualifications for the paper: BO's count at 1e-2 rests on the truncation drift (the cut doubles
+the fifth direction's drift, median 1.95), and KdV's seventh law at 1e-2 is recovered with the raised cut and 256
+trajectories, where the global cut stays at 0/10. RC4's span clause failed: with 64 trajectories the raised cut gives
+the span on 3/10 runs (development 6/10). The raised cut is a diagnostic as built: its global plateau leaves the
+noisiest trajectories unfiltered at the shallow cut, and a per-trajectory plateau is the cleaner design for any further
+use (under it the BO and KdV findings keep their direction: BO with 256 trajectories over-counts on 7/10, KdV is right
+on 7/10).
+
+**Global vs per-trajectory raised cut: the truncation drift decides KdV's seventh law and BO's fifth direction at 1e-2
+(exp83: conslaw.noise_lowpass_raised, exp73 --raised, exp83_raised.py) -- development and pre-registration (08.11,
+evening; CPU; data seeds 1001-1020).**
+Development after exp82 (data seeds 1001-1020; runs in fins_runs/tc_dev, tc_dev256 and tc_dev_raised; scored with
+exp82's count at 2000 Monte Carlo draws):
+- The weak-form route (the weak-form pencil's directions walked with the weak-form test, stopping at the first failure).
+  At the deep cut it counts 7 for KdV at 1e-2 on 6/7 runs with 64 trajectories, but only because the pencil fits its
+  directions to the data the test reads: estimated on one half of the trajectories, the sixth and seventh directions
+  read 1.3-13500 on the other half (above 2.3 on 23 of 24). At the shallow cut with 256 trajectories it was right on the
+  first 4 seeds but on 5/9 of a wider set; cross-fitted (pencil on one half, test on the other) the test fails on the
+  estimated directions' small leaks (counts 0-1 on most runs). Dropped.
+- The truncation drift sits in the steepest trajectories. Without the 25-50% of trajectories with the most power
+  between the two cuts (u_5x^2 at the shallow minus the deep cut), KdV's highest three densities read 0.8-1.4 at the
+  deep cut (256 trajectories; 1.2-90 with all); but counted on the smooth half the high laws lose their
+  information (over-counts, span missing 0.9-1.6). Dropped.
+- The raised cut keeps the steep trajectories and their signal. conslaw.noise_lowpass_raised raises a trajectory's
+  cut, from the global one, to the first wavenumber where its own power (mean over snapshots) is below the factor times
+  the global plateau; exp73 --raised applies it at both cuts (10 and 2 x the plateau). It raises 6-15 of 64
+  trajectories (29-54 of 256), by 1-4 wavenumbers. KdV's highest three densities then read 0.6-1.9 at the deep cut
+  (64 trajectories, seeds 1001-1010; global cut 0.8-4.7).
+- exp82's count, unchanged, on seeds 1001-1010 with 64 trajectories (global; raised): KdV at 1e-2 2/10; 4/10 (counts
+  6766667666; 6877767886), the deep pencil's span within 0.2 of the laws on 2/10; 6/10. BO at 1e-2 10/10; 0/10 (5 on
+  all ten). The other eight cells 10/10 under both, the counts equal on 80/80. With 256 trajectories: KdV at 1e-2 0/10
+  (global, 6 on all ten); 14/20 (raised; 6 on four, 8 on two; span within 0.2 on 16/20). BO at 1e-2 10/10 (global); 0/5
+  (raised). Raised, also KdV at 1e-3, KS and BBM at 1e-2: 5/5 each.
+- BO's fifth direction. The deep pencil's |lambda| at 1e-2 is 2e-4 to 6e-4 under the global cut and 3e-5 to 2.5e-4
+  under the raised one (1.1e-5 to 2.6e-5 at 1e-3 under either). On clean data the global run's fifth direction drifts
+  (lag 64 over spread) 2.6e-5 to 2.4e-4 unfiltered and 1.0e-4 to 3.8e-4 low-passed at the run's cut: the truncation
+  multiplies it by 0.6-6.3 (median 2.05, above 1 on 8/10).
+Reading: at 1e-2 the noise floor hides a drift of order 1e-4 (BO's fifth direction is accepted under the raised cut
+even with 256 trajectories), and the global cut's truncation drift penalizes high-order directions. It gives BO's count
+the rejection of the fifth direction and costs KdV its seventh law. Without the truncation drift, KdV's seventh law is
+limited by variance (4/10 with 64 trajectories, 14/20 with 256).
+Pre-registration (fresh seeds 82-91, data seeds 1082-1091; exp73 as in exp82, with the global cut (run_ablation.py
+group tc) and with --raised (group tcr), 64 trajectories, all equations at both levels, 200 runs; 256 trajectories for
+KdV and BO at 1e-2 under both cuts (group tc256), 40 runs; scored by exp83_raised.py with exp82's count, 10000 Monte
+Carlo draws):
+- RC1. BO at 1e-2, 64 trajectories: the raised cut's count exceeds k_true on >= 8/10; the global cut's is right on
+  >= 9/10.
+- RC2. BO at 1e-2, 256 trajectories: the raised count exceeds k_true on >= 8/10; the global one is right on >= 8/10.
+- RC3. KdV at 1e-2, 256 trajectories: the raised count is right on >= 6/10; the global one on <= 2/10.
+- RC4. KdV at 1e-2, 64 trajectories: the raised deep pencil's span is within 0.2 of the laws on >= 5/10 and the global
+  one's on <= 3/10, and the raised count is right on at least as many runs as the global one.
+- RC5. The other eight cells, 64 trajectories: noise detected on every run of both cuts, and the two counts equal on
+  >= 9/10 per cell.
+- RC6. BO at 1e-2, global cut, 64 trajectories: the fifth direction's clean drift at the run's cut over unfiltered has
+  median >= 1.5 and exceeds 1 on >= 7/10.
+If all hold: the global cut stays the method and its registered counts stand, with one qualification: its BO count at
+1e-2 rests on the truncation drift. KdV's seventh law at 1e-2 is then recoverable with the raised cut and 256
+trajectories.
+
+**The open cells at 1e-2: the weak-form check (exp82) -- results (CPU, 07.11, morning; fresh seeds 72-81, 100 runs plus
+20 with 256 trajectories in fins_runs/tc_runs, and exp80-exp81's 300 runs on seeds 42-71 scored anew with exp81's
+counts reused; results/conservation/weakcheck_posthoc.json and weakcheck_summary.{json,md}, by exp82_weakcheck.py).**
+Verdicts: TW1-TW4, TW6 and TW7 MET; TW5 NOT MET on its span clause (the weak-form pencil's lowest seven directions miss
+<= 0.2 of KdV's laws at 1e-2 on 6/10 fresh runs, predicted >= 8/10; its two count clauses hold). Of the 420 scored runs
+the check changes the count on ten: it removes all seven of exp81's KS over-counts at 1e-2 and lowers three KdV counts
+at 1e-2 (s53 7 -> 6, s64 7 -> 5, and with 256 trajectories s81 6 -> 5).
+Independent check (an agent with its own code and exact nulls by Imhof inversion): TW1-TW7 reproduced as worded, no bug
+changes a count or a verdict; TW6 holds exactly at its limit (two right counts lowered, limit 2). Order of events:
+pre-registration commit 05:59:26, the first file naming seeds 72-81 seven seconds later, each written once, scoring
+05:59:51 to 06:51:20. The series reproduce from the raw files within 4.9e-13 on 120/120 (own noise draw and low-pass);
+the counts on 119/120 fresh runs and 299/300 old ones (the guarded shallow count on KdV s75 at 1e-2, 5 with the exact
+null at p 8.3e-4 against 6, and on KdV s60, known from exp81's check; exp81's and the checked counts unchanged);
+missing on 420/420; KS s74 at 1e-2 rerun bit for bit. The weak-form statistics agree within 1.2e-8 and no decision
+differs between the Monte Carlo and the exact p; on white noise the test is slightly conservative (37 rejections in
+4500 at 1e-2, 2 at 1e-3). Close calls: no single flip of the 756 decisions within a factor 3 of their threshold changes
+a verdict; on fresh runs one flip changes a count (KdV s81 at 1e-3, deep p 3.95e-4: 8 in both). The floor: on fresh
+runs one exempt direction is not conserved (BO s75's extra one, 2.5% in the true span); a floor of 1e-6 would change
+three counts (KdV-256 s81 5 -> 3, KdV s44 6 -> 3, KS s60 1 -> 0) and no floor three fresh ones (KS s74 1 -> 0, KdV-256
+s74 and s81 5 -> 2): exempt conserved directions carry a leak the test resolves (Burgers' deep mass direction would fail
+on 15/20 fresh runs). Cosmetic: TW2's code (exp82_weakcheck.py:158) tests `a > 1 and b > 1`, KS's k_true written in.
+Errata to the development text of the pre-registration (07.11, found by the check):
+- The quoted white-noise quantiles (0.99 1.27, 0.999 1.39) are those of 64 trajectories of 101 snapshots, KS's and
+  Burgers' (exact 1.272 and 1.375); for the 128 snapshots of KdV, BO and BBM they are 1.229 and 1.314. Each decision
+  uses a null for its own series, so nothing changes.
+- "The checked count equals exp81's on all 288 runs": 184 development runs were scored (the 104 exp81 development runs
+  and KS on seeds 1001-1040 at both levels); the claim holds on all 184, with and without the exemption.
+- BO's nearly conserved direction sits at |lambda| 2e-4 to 7e-4 on the development seeds, but below the floor on both
+  registered over-counts (s50 7.9e-5, s75 9.6e-5); tested, it passes (p 0.16 and 0.12 in s50's two pencils, 0.029 on
+  s75), so the floor changed no count.
+Numbers (right; the checked count equals exp81's wherever nothing else is said):
+- Seeds 72-81 (confirmatory): noise detected on 100/100. KS at 1e-2: exp81's count 9/10 (2 on s74), the checked count
+  10/10; s74's extra direction reads 2.96 (exact p 4e-12). Other cells: KdV 10/10 at 1e-3 and 0/10 at 1e-2, BO 10/10
+  and 9/10, KS 10/10 at 1e-3, Burgers 10/10 and 10/10, BBM 10/10 and 10/10. KdV at 1e-2 counts 6 on nine runs and 8 on
+  s80, where the three directions above the floor pass the check (1.03-1.43); the weak-form pencil's lowest seven
+  directions miss 0.0074-0.66 (median 0.041; above 0.2 on s72 0.61, s75 0.25, s77 0.66, s81 0.38), the deep pencil's
+  0.42-1.0 (median 0.91, <= 0.2 on 0/10), the weak-form pencil's lower on 10/10.
+- 256 trajectories at 1e-2: KS 10/10 by every count. KdV: exp81's count 0/10 (6 on seven runs, 5 on three); the check
+  lowers s81 6 -> 5, rejecting its sixth direction (99% in the true span; missing 2.00 at five, 1.04 at six) at 2.21.
+  The weak-form pencil misses 0.0028-0.19 (median 0.066, <= 0.2 on 10/10), the deep pencil 0.60-1.0.
+- Seeds 42-71 (not blind): KS at 1e-2 30/30 (exp81 24/30; the extra directions read 3.33-4.92). KdV at 1e-2 0/30
+  (exp81 2/30). On s53 the check rejects a seventh direction that lies 93% in the true span but adds only 0.40 of a law
+  (missing 1.04 at six, 0.64 at seven; 2.04, exact p 1.5e-4): exp81's count was right in number, not in span. On s64 it
+  rejects a sixth direction 95% in the true span that adds 0.94 of a law (missing 2.00 at five, 1.06 at six, 0.145 at
+  seven; 2.73). The weak-form pencil <= 0.2 on 22/30 (median 0.093). The other 18 cells are unchanged.
+- What the floor exempts (|lambda| <= 1e-4): every accepted direction of BBM, BO and Burgers, KS's mass direction and
+  KdV's lowest four to six; the check tests KdV's higher directions (133 tests, 130 passes at 0.55-2.27) and KS's extra
+  direction (8 tests, 8 rejections).
+- Over the 40 registered seeds 42-81 (64 trajectories): KS at 1e-2 33/40 (exp78 and exp81) -> 40/40; BBM at 1e-2 32/40
+  (exp78) -> 40/40 (exp81, exp82); BO at 1e-2 38/40; KdV at 1e-3 35/40 and at 1e-2 2/40 -> 0/40; the other five cells
+  40/40.
+- Post hoc, the true densities (fresh runs): at the shallow cut they pass the weak-form test (p < 1e-3 on none of the
+  fresh series, by the check; KdV's highest three read at most 1.64, 1.56, 1.39 with 64 trajectories and 1.14, 1.32,
+  1.43 with 256); at the deep cut KdV's fifth to seventh read up to 2.5, 6.9 and 14 with 64 trajectories and 5.3, 12 and
+  21 with 256. On s64 and s81 the true sixth density reads 0.73 and 0.97 at the shallow cut, where the estimated sixth
+  direction was rejected.
+- Development after the results (data seeds 1001-1007, KdV at 1e-2, not registered): the weak-form pencil's directions
+  walked in order with the weak-form test at the shallow cut, stopping at the first failure, count 7 on 2/7 runs with
+  64 trajectories (the eighth direction passes on four, p 0.011-0.13; s1005's first fails at 13.6), on 2/4 with 128 and
+  on 4/4 with 256 (the seven passing at p >= 0.017, the eighth rejected at p <= 2.5e-4).
+Reading: KS at 1e-2 is closed. Its extra direction drifts too slowly for the variance ratio at lag 64 on 1-3 runs in
+10, but the windowed derivatives over 65 snapshots read it at 2.96-4.92 against a 0.999 white-noise quantile of 1.375
+(KS's 101 snapshots); the check removes all seven over-counts on 40 seeds and changes no count of BBM, BO, Burgers or KS
+at 1e-3. KdV at 1e-2 is not closed, and the registered runs place the failure more precisely than the pre-registration
+did. The test at the shallow cut is sound (the true densities pass it); what fails is the deep pencil's directions,
+bent by the deep cut's truncation drift (the true high densities read up to 14-21 there): its sixth direction on s64
+and s81 is 95-99% in the true span, and the test rejects the remainder, a leak of non-conserved functionals. So the
+count stops at the six laws it can verify, while the weak-form pencil holds the seven (<= 0.2 on 6/10 fresh runs, 10/10
+with 256 trajectories). The development check above suggests the remaining route: counting the weak-form pencil's
+directions at the shallow cut is limited by variance, not bias, and with 256 trajectories it counts seven on 4/4
+development runs where the deep-cut count is right on 0/4. For the paper: the noise-aware count is the two-pencil count
+with the weak-form check; on the 40 registered seeds it is right in every cell but KdV at 1e-2 (0/40; it stops at six on
+34/40, and the weak-form pencil gives the span), BO at 1e-2 (38/40) and KdV at 1e-3 (35/40).
+
+**The open cells at 1e-2: a weak-form check against KS's over-counts, KdV's limit (exp82: conslaw.weak_check,
+exp82_weakcheck.py) -- development and pre-registration (07.11, morning; written after development on data seeds
+1001-1040 and before any run on seeds 72-81; seeds 42-71 were run for exp80-exp81).**
+Question: exp81 left two cells at 1e-2. On KS its count accepts a non-conserved direction on 1-3/10 per block; on KdV
+it verifies six of the seven densities. Can either be closed, and if not, why?
+- KS. The extra direction is noise plus a weak drift, not fast chaos: with each trajectory's noise level read off the
+  spatial plateau (median power over ln 2, the median of an exponential) and propagated through the low-pass and the
+  functionals, the predicted white variance of its series matches the observed lag-1 variance (ratio 0.92-1.11 on
+  seeds 1001-1004; mass 0.96-1.03), so a noise-model test adds nothing. A weak-form white-noise test does: the windowed
+  derivatives g = sum_j a_j y(s + j) over 65 snapshots (the weak-form pencil's weights) against their white-noise
+  expectation (conslaw.weak_ratio, weak_pvalue: Monte Carlo with per-trajectory variances; white-noise quantiles 0.99
+  1.27, 0.999 1.39). On KS's first non-conserved direction at 1e-2 it reads 3.2-14 (deep and shallow cut, seeds
+  1001-1004) where the variance ratio reads 0.97-2.06; at the shallow cut, where the variance ratio passes it (s1001,
+  s1002), it reads 3.2 and 4.5.
+- Where the test can be used: at the deep cut it rejects BBM's conserved third direction on 9/10 (truncation drift,
+  seen sharply); at the shallow cut KdV's conserved directions at 1e-3 read 0.81-1.30 and BBM's (shallow pencil)
+  0.74-1.77 (p >= 4e-3). It also resolves an estimated direction's small leak of non-conserved functionals: KS's mass
+  direction of the shallow pencil fails it on 4/40 (up to 2.57), the deep pencil's reaches p 1e-3 on s1017. Hence the
+  rule exempts directions whose drift energy is at most 1e-4 of their spread (|lambda| <= 1e-4; KS's mass and BBM's
+  and BO's conserved directions sit at 1e-6 to 1e-5, KS's extra directions at 0.3-0.9, BO's nearly conserved one at
+  2e-4 to 7e-4).
+- Rule (exp82): exp81's two counts (exp78's on the deep pencil, the guarded one on the shallow pencil); in each, every
+  accepted direction with |lambda| > 1e-4 must also pass the weak-form test at alpha 1e-3 on its series at the shallow
+  cut, walking in order and stopping at the first failure; the count is the larger of the two checked counts (the deep
+  pencil on ties); it is never above exp81's.
+- Development (seeds 1001-1040 for KS, the exp81 development runs otherwise, Monte Carlo 2000 draws, without the
+  exemption): the checked count equals exp81's on all 288 runs (KS at 1e-2: no over-count on 40 seeds to remove; its
+  first non-conserved direction reads 2.91-13.6 at the shallow cut, median 4.58, so the check would reject it on 40/40).
+- KdV at 1e-2 is a different failure. The weak-form pencil in time keeps the seven densities in its lowest seven
+  directions (missing 3.0e-3 to 0.12 on seeds 1001-1007, the deep pencil >= 0.96 on 5/7), but the seventh density's
+  conservation cannot be verified: at the deep cut its truncation drift is about twice its noise, at the shallow cut its
+  noise is 20-100 times larger, and no cut between serves both. The drift is a bias, so more data resolves it rather
+  than averages it away: exp81's count right on 2/7 with 64 trajectories, 2/4 with 128 and 0/4 with 256 (seeds
+  1001-1004), while KS at 1e-2 with 256 trajectories is right on 10/10.
+Predictions. Confirmatory: fresh seeds 72-81 (data seed 1000 + s), five equations at 1e-3 and 1e-2, 100 runs of exp73
+--auto-denoise --save-series --shallow-factor 2, plus KdV and KS at 1e-2 with --n 256 (20 runs), scored by exp82
+(Monte Carlo 10000 draws):
+(TW1) Noise detected on 100/100; outside KS at 1e-2 the checked count equals exp81's on >= 9/10 runs of every cell.
+(TW2) KS at 1e-2: the checked count right on >= 9/10, with at most one of exp81's over-counts left.
+(TW3) The check lowers a right exp81 count on at most 1 of the 100 runs.
+(TW4) BBM at 1e-2: the checked count right on >= 9/10.
+(TW5) KdV at 1e-2: the checked count right on <= 3/10 (the limit stays); the weak-form pencil's lowest seven
+  directions miss <= 0.2 of the truth on >= 8/10 runs, the deep pencil's on <= 3/10.
+(TW7) 256 trajectories at 1e-2: KdV's exp81 count right on <= 2/10, KS's on >= 9/10.
+Secondary, not blind (seeds 42-71, exp80's and exp81's runs, exp81's counts reused):
+(TW6) KS at 1e-2 the checked count right on >= 28/30 (exp81 24/30); a right exp81 count lowered on at most 2 of the
+  300 runs; in every other cell the two counts agree on >= 27/30.
+
+**The two-pencil noise-aware count (exp81) -- results (CPU, 07.11, night; fresh seeds 62-71, 100 runs in
+fins_runs/tc_runs, and exp80's 200 runs on seeds 42-61 scored anew; results/conservation/twopencil_posthoc.json and
+twopencil_summary.{json,md}, by exp81_twopencil.py).**
+Verdicts: TP1-TP6 MET. On the 300 runs the two-pencil count differs from exp78's on 8, all BBM at 1e-2, all repairs.
+Independent check (an agent with its own code and an exact null by Imhof inversion): TP1-TP6 MET as worded; no bug
+changes a count or a verdict. Order of events: pre-registration commit 03:27:58, the first file naming seeds 62-71 ten
+seconds later, nothing overwritten, scoring 03:56 to 04:20. Noise draws, detection, both cuts and both series reproduce
+on 300/300 (series within 6.2e-13); the deep, two-cut and two-pencil counts and the chosen pencil on 300/300; the
+guarded shallow count on 299/300 (KdV s60 at 1e-2: 6 with the exact null against 5 with the Monte Carlo, p 1.05e-3
+against 9e-4; the two-pencil count is 6 either way); missing on 300/300; a fresh run (BBM s62 at 1e-2) rerun bit for
+bit. Close calls: no single flipped decision changes a verdict; two of the three fresh BBM repairs follow borderline
+deep rejections (s62 p 5.6e-4, s71 4.9e-4; accepted, the deep count would be right anyway), s68's is decisive, and the
+shallow passes on those runs are clear (p >= 0.034, noise ratio <= 1.013). Tie rule: ties went to the deep pencil on
+97/100 fresh runs; shallow on ties would lower BBM's median missing at the count at 1e-2 from 1.0e-5 to 2.3e-6.
+Erratum to the development text of the pre-registration (07.11, found by the check): BO s1011's over-count without the
+clear-pass condition is a Monte Carlo artifact, its fifth direction's exact p at the shallow cut being 8.5e-4, below
+alpha, so the count is 4 with or without the condition; with the exact null the condition changes no count on any of
+the 124 development or 300 registered runs. And BO at 1e-2 with the shallow pencil alone is right on 7/14 under the
+registered rule (6/14 was scored before the condition was added).
+Numbers (right; the two-pencil count equals exp78's wherever nothing else is said):
+- Seeds 62-71 (confirmatory): noise detected on 100/100. BBM at 1e-2: exp78's count 7/10 (2 on s62, s68, s71), exp80's
+  7/10 (no rescue), the two-pencil count 10/10, the shallow pencil chosen exactly on s62, s68 and s71 (missing at the
+  count 1.5e-6, 2.9e-6, 1.5e-6); the shallow pencil's missing at k_true below the deep one's on 10/10, ranges 8.3e-7 to
+  5.6e-6 against 3.6e-6 to 4.5e-5, medians 2.3e-6 against 2.4e-5. Other cells: KdV 9/10 and 1/10, BO 10/10 and 10/10,
+  KS 10/10 and 9/10 (one over-count by exp78's count), Burgers 10/10 and 10/10, BBM at 1e-3 10/10. The shallow pencil
+  alone: BO at 1e-2 4/10 (median missing 9.6e-2 against the deep pencil's 1.5e-2), KdV 5/10 and 0/10.
+- Seeds 42-61 (not blind): BBM at 1e-2 the two-pencil count 20/20 (exp78 15/20, exp80 17/20), the shallow pencil chosen
+  on s46, s47, s48, s51 and s52 (missing at the count 7.7e-7 to 2.3e-6), lower missing at k_true on 20/20; no
+  over-count created; the other 18 cells unchanged.
+- Over the 30 registered seeds BBM at 1e-2 goes from 22/30 (exp78) and 24/30 (exp80) to 30/30; the development seeds
+  gave 27/27.
+Reading: the low-pass damage on BBM was in the directions as much as in the test. Built at the shallow cut, the
+pencil keeps BBM's three laws with ten times smaller error, and the guard keeps the deep cut's power where the shallow
+pencil alone loses it (BO, KdV, KS): the larger of the two guarded counts repairs every BBM failure on fresh seeds and
+changes nothing elsewhere. What it does not touch: KdV at 1e-2 (a span problem, right on 0-1/10 in every block) and
+KS at 1e-2, where exp78's count over-counts on 1-3/10 per block (a loss of power at the deep cut that no rule adding
+directions can undo). For the paper, the noise-aware count is now the two-pencil count; its open cases are KdV at 1e-2
+and KS at 1e-2.
+
+**The two-pencil noise-aware count (exp81: conslaw.noise_count_shallow, exp81_twopencil.py) -- development and
+pre-registration (07.11, night; written after development on data seeds 1001-1027 and before any run on seeds 62-71;
+seeds 42-61 were run for exp78-exp80 and their outcomes shaped this rule).**
+Question: exp80's re-test at the shallow cut left half of BBM's failures because the deep pencil's conserved direction
+itself drifted there; the pencil built at k < 14 counted right on all ten of seeds 42-51 (exp79's diagnosis). Does
+taking the directions, not only the test, from the shallow cut repair the count without costing KS and BO their power?
+- Rule (conslaw.noise_count_shallow; exp81): the lag-difference pencil of the shallow series I2 (2 x the plateau),
+  walked in |lambda| order; a direction counts if |lambda| <= 1e-6, or c.I2 passes the white-noise test at alpha 1e-3
+  and either passes it clearly (p >= 0.01) with the shallow cut raising its white variance over the deep series c.I at
+  most 1.2 times, or c.I passes the test too; the walk stops at the first failure. The count is the larger of this and
+  exp78's count on the deep pencil, with the directions of the pencil that gave it (the deep one on ties); it is never
+  below exp78's. No new pipeline: the runs are exp80's (exp73 --auto-denoise --save-series --shallow-factor 2).
+- Development (exp73 --shallow-factor 2 on seeds 1001-1007 for KdV, 1001-1014 for BO, 1001-1010 for KS, 1001-1004
+  for Burgers, 1001-1027 for BBM, at 1e-3 and 1e-2; 124 runs in fins_runs/tc_dev): the two-pencil count equals exp78's
+  on every KdV, BO, KS and Burgers run; BBM at 1e-2 right on 27/27 (exp78 22/27, exp80 26/27), the shallow pencil
+  chosen exactly on exp78's five failures, s1024 included; BBM at 1e-3 27/27. The shallow pencil alone is worse where
+  noise dominates its modes: BO at 1e-2 right on 6/14 (median missing 4.8e-2 against the deep pencil's 1.8e-2), KdV
+  5/7 and 0/7; hence the larger of the two counts rather than the shallow pencil alone. Without the clear-pass condition
+  BO at 1e-2 over-counts on 1/14 (s1011: the shallow pencil's fifth direction passes with p 1.1e-3 at noise ratio 1.10);
+  with it, and with G 1.1 or a clear-pass level of 0.05, every development count is the same. BBM's span at 1e-2: the
+  shallow pencil's missing at k_true 2.4e-7 to 4.2e-6 (median 1.4e-6) against the deep pencil's 1.5e-6 to 1.3e-4
+  (median 1.4e-5), lower on 26/27; at 1e-3 medians 9.0e-9 against 1.8e-8 (lower on 23/27).
+Predictions. Confirmatory: fresh seeds 62-71 (data seed 1000 + s), five equations at 1e-3 and 1e-2, 100 runs of exp73
+--auto-denoise --save-series --shallow-factor 2, scored by exp81 ("deep" = exp78's count):
+(TP1) Noise detected on 100/100; on KdV, BO, KS and Burgers at both levels the two-pencil count equals the deep count
+  on >= 9/10 runs of every cell.
+(TP2) BBM at 1e-2: the two-pencil count right on >= 9/10, and at most one deep-count failure left unrepaired.
+(TP3) No over-count created: no run's two-pencil count exceeds k_true where its deep count did not (100 runs).
+(TP4) BBM at 1e-3: the two-pencil count right on >= 9/10.
+(TP5) BBM at 1e-2: the shallow pencil's missing at k_true below the deep pencil's on >= 8/10 runs and its median at
+  least 3 times lower; on every BBM run where the shallow pencil is chosen, missing at the two-pencil count <= 1e-4.
+Secondary, not blind (seeds 42-61, exp80's runs scored anew):
+(TP6) BBM at 1e-2 the two-pencil count right on >= 19/20 (exp78's count 15/20); no over-count created on the 200 runs;
+  in the other 18 cells the two-pencil count equals the deep count on >= 9/10 runs each.
+
+**The two-cut noise-aware count (exp80) -- results (CPU, 07.11, night; seeds 52-61 and 42-51, 200 runs in
+fins_runs/tc_runs; results/conservation/twocut_posthoc.json and twocut_summary.{json,md}, by exp80_twocut.py).**
+Verdicts: TC1-TC5 MET (the confirmatory block, fresh seeds 52-61), TC6 NOT MET (seeds 42-51, not blind): on BBM at 1e-2
+the two-cut count is right on 8/10 against >= 9/10 (exp78's count 6/10); its other parts hold. On the fresh seeds the
+rule never fired: the two counts agree on 100/100 runs, so TC2-TC5 hold without a single rescue (TC5 vacuously).
+Independent check (an agent with its own code; exact null by Imhof inversion): every number and the six verdicts
+reproduce, and no bug changes a count or a verdict. Order of events: pre-registration commit 00:34:25, runs 00:34:43 to
+00:57:08 (seeds 52-61 first), no earlier file naming seeds 52-61, code unchanged since the commit. Noise draws,
+detection, both cuts and both series reproduce on 200/200 (series within 6.2e-13), the single, two-cut and gap counts on
+200/200, missing on 200/200 (within 8.6e-12); the pencils of seeds 42-51 are bitwise those of exp78 and exp79; two
+reruns from scratch match bit for bit; the development claims on BBM seeds 1011, 1015, 1021, 1024, 1026 and BO seeds
+1003, 1005, 1009 reproduce with an independent pipeline. Close calls: TC2 and TC6 each rest on one decision near alpha.
+BBM s54 at 1e-2 is accepted at the deep cut with exact p 1.33e-3 (rejected, TC2 would fail); s47 is rejected at 3.84e-4
+(accepted, TC6 would be met); s46's shallow pass has exact p 1.30e-3. Three shallow tests fall on the other side of
+alpha with the exact null (BO s53, KS s48, KdV s42 at 1e-2), all blocked by their noise ratios. Sensitivity: G 1.1 to
+1.3 gives the same counts, G 1.5 one BO over-count on the fresh seeds, G 1.0 no rescue; a shallow cut at 1.5 or 3
+times the plateau gives the same counts (BBM and BO at 1e-2). The plateau as coded is the median over the top quarter of
+FFT bins (31 bins); over the 16 distinct wavenumbers it would move the shallow cut on 3/200 runs, changing no count.
+Numbers (right; counts; the two-cut count equals exp78's wherever no rescue is listed):
+- Seeds 52-61: noise detected on 100/100. KdV at 1e-3 8/10 (7777776776), at 1e-2 1/10 (6766666666); BO 10/10 and
+  10/10; KS 10/10 and 7/10 at 1e-2 (1211111122: three over-counts by exp78's count, which no added re-test can undo);
+  Burgers 10/10 and 10/10; BBM 10/10 and 9/10 at 1e-2 (s52: count 2, not rescued: the third direction has VR 1.20 at the
+  deep cut and 1.27 at the shallow one, noise ratio 1.03). The gap rule: KdV 1/10 and 0/10, BO 2/10 and 10/10, KS,
+  Burgers and BBM 10/10 at both levels. Median missing at k_true: KdV 1.8e-2 and 0.95, BO 8.9e-5 and 1.6e-2, KS 2.2e-9
+  and 3.2e-7, Burgers 2.6e-9 and 3.8e-7, BBM 2.1e-8 and 2.1e-5.
+- Seeds 42-51: the pencils equal exp78's and exp79's (relative difference 0 on 100/100) and exp78's counts and the gap
+  rule's are reproduced run by run. BBM at 1e-2: rescued s46 (VR 1.40 at the deep cut, 1.165 at the shallow one with
+  p 1e-3, on the threshold; noise ratio 1.014) and s48 (1.19, 1.109 with p 2e-2; 1.024); not rescued s47 (1.195, 1.306;
+  1.027) and s51 (1.38, 1.252; 1.028). Every other cell: no rescue.
+- Over all BBM runs at 1e-2 where exp78's count failed (development 1008-1027: 5, seeds 52-61: 1, seeds 42-51: 4), the
+  rule rescued 6 of 10. The unrescued directions drift at the shallow cut as well (VR 1.25-1.45; drift estimate 0.68-2.4
+  times the deep one), on runs whose deep-cut eigenvectors are among the least accurate (missing at k_true 2.3e-5 to
+  1.3e-4, against 1.5e-6 to 2.3e-5 on the rescued ones).
+Reading: the two-cut re-test is safe -- on 200 registered runs it changed no count outside BBM at 1e-2 and created no
+over-count -- but it repairs only part of the low-pass's damage, 2 of 4 failures on seeds 42-51 and none of one on the
+fresh seeds. What remains is an eigenvector problem, not a test problem: the deep-cut pencil's conserved direction
+carries a drift that the shallower cut does not remove, whereas the pencil built at k < 14 (exp79's diagnosis) counted
+right on all ten of seeds 42-51. The fresh seeds also replicate exp78 out of sample, including its weak spot: KS at
+1e-2 over-counts on 3/10 (2/10 on seeds 42-51), a loss of power that only a deeper cut or a stronger test can repair.
+Next: the directions as well as the test from the shallow cut, with the same power guard (each direction's white
+variance at the shallow cut against the deep one), registered on fresh seeds.
+
+**The two-cut noise-aware count (exp80: exp73 --shallow-factor, conslaw.noise_count_twocut, exp80_twocut.py) --
+development and pre-registration (07.11, night; written after development on data seeds 1001-1027 and before any run
+on seeds 52-61; seeds 42-51 were run for exp78 and exp79, whose BBM failures motivated the rule).**
+Question: exp79's BB1 failed because the low-pass at 10 times the noise plateau makes conserved densities drift (u^2 +
+u_x^2 on BBM at 1e-2). Can a cut chosen against that drift fix the count without losing the power that KS and BO need?
+- One factor does not do it (development, the automatic pipeline with the low-pass factor varied; seeds 1001-1004, BBM
+  1001-1007; right at factor 10 / 5 / 3 / 2 / 1.5). KdV at 1e-3 4/4 down to factor 2 and 3/4 at 1.5 (the span breaks);
+  KdV at 1e-2 1/4 at 10 and 5, 2/4 at 3 and below; BO at 1e-3 4/4 everywhere, at 1e-2 4/4, 1/4, 0/4, 0/4, 0/4 (counts
+  5); KS at 1e-2 4/4 at 10 and 5 (cut k < 10), 2/4 below (k < 11, counts 2); Burgers 4/4 everywhere; BBM 7/7
+  everywhere, its median missing at 1e-2 falling from 6.7e-6 (factor 10) to 1.1e-6 (factor 2). The worst true
+  density's lag-K change on the clean data at the same cut over its lag-1 noise spread (a diagnostic that uses the
+  truth), factor 10 against 2: BBM at 1e-2 0.31-0.80 against 0.08-0.16, KdV at 1e-3 0.48-0.71 against 0.11-0.16, KdV at
+  1e-2 0.98-2.3 against 0.21-0.47, BO at 1e-2 0.51-0.63 against 0.05-0.09. A shallower cut removes the truncation drift,
+  but the added modes raise the noise of functionals with derivatives, and the test stops rejecting non-conserved
+  directions on KS and BO.
+- The two cases differ in how a direction's series responds to the shallower cut (deep-cut eigenvectors held fixed):
+  KS's first non-conserved direction at 1e-2 keeps its drift (0.2-1.3 of the deep white variance) while its white
+  variance grows 2.6-3.0 times from k < 10 to k < 11; BBM's conserved third direction keeps its white variance
+  (1.00-1.03 times) up to the factor-2 cut while its drift goes; BO's nearly conserved fifth direction (clean |lambda|
+  1.3e-3 to 1.7e-3) has white variance 1.05-1.82 times at the factor-2 cut.
+- Rule (conslaw.noise_count_twocut; exp80): pencil, eigenvectors and the first test of every direction as exp78 (deep
+  cut, factor 10, the same Monte Carlo seed). A direction that fails there is re-tested on the same data low-passed at 2
+  times the plateau (the shallow cut: a mode is dropped only where the noise power is at least the signal's), and the
+  pass counts only if the shallow cut raised that direction's white variance (mean squared lag-1 increment) at most
+  G = 1.2 times, so that the pass is not bought with lost power. The two-cut count is never below exp78's. exp73
+  --shallow-factor 2 saves the shallow series (I2) next to the deep one; the pencil is unchanged.
+- Development of the rule (seeds 1001-1007 for KdV, 1001-1014 for BO, 1001-1004 for KS and Burgers, 1001-1027 for BBM;
+  at 1e-3 and 1e-2): the two-cut count equals exp78's on every KdV, BO, KS and Burgers run; with G 1.5 BO at 1e-2 would
+  over-count on 4/14 (the BO directions whose shallow test passes all have noise ratios >= 1.31, those under 1.2 fail it
+  with VR2 >= 2.98). BBM at 1e-2: exp78's count right on 22/27 (the five failures all on 1008-1027), the two-cut count
+  on 26/27 (s1024 not rescued: VR2 1.45 at the shallow cut); the noise ratios of BBM's conserved directions are
+  0.98-1.05. End to end (exp73 --shallow-factor 2, exp80 posthoc) on the five failing seeds: four rescued, missing at
+  the two-cut count equal to missing at k_true (1.5e-6 to 2.3e-5). A drift condition (the shallow drift estimate at
+  most half the deep one) blocked three of the four rescues, the deep eigenvectors' drift estimates being noisy at
+  this effect size, and was dropped; a shallow cut at factor 3 gave the same counts on 1001-1007.
+Predictions. Confirmatory: fresh seeds 52-61 (data seed 1000 + s), five equations at 1e-3 and 1e-2, 100 runs of exp73
+--auto-denoise --save-series --shallow-factor 2, scored by exp80 ("single" = exp78's count, "two-cut" = this rule):
+(TC1) Noise detected on 100/100; on KdV, BO, KS and Burgers at both levels the two-cut count equals the single count
+  on >= 9/10 runs of every cell.
+(TC2) BBM at 1e-2: the two-cut count right on >= 9/10, and at most one single-count failure left unrescued.
+(TC3) No rescue creates an over-count: no run's two-cut count exceeds k_true where its single count did not (100 runs).
+(TC4) BBM at 1e-3: both counts right on >= 9/10.
+(TC5) On every run where the two-cut count exceeds the single count, missing at the two-cut count <= 1e-3.
+Secondary, not blind (seeds 42-51 rerun with the shallow series; the exp79 failures shaped the rule):
+(TC6) The pencils equal exp78's and exp79's registered ones (N within 1e-10 relative on 100/100); BBM at 1e-2 the
+  two-cut count right on >= 9/10 (exp79: the single count 6/10); in the other nine cells the two counts agree on
+  >= 9/10.
+
+**BBM, an equation outside the symbolic-regression library (exp79) -- results (CPU, 06.11, evening; seeds 42-51, 180
+runs in fins_runs/bbm_runs, 50 in bbm_runs/lead (64 trajectories) and 50 in bbm_runs/lead_n16 (the first BB8 run, 16
+trajectories); results/conservation/bbm_noisecount_posthoc.json, bbm_posthoc.json and bbm_summary.{json,md}, by
+exp78_noisecount.py, exp76_ablation.py and exp79_summary.py).**
+Verdicts: BB2-BB7 MET; BB1 NOT MET: the noise-aware count is right on 6/10 at 1e-2 (count 2 on s46, s47, s48, s51)
+against >= 8/10; detection, the counts at 0 and 1e-3 and the three medians meet their bounds, and the gap rule is right
+on 30/30. BB8 NOT MET: at 1e-3 the pencil's median missing is 1.9 and 2.5 times below the leading-term fit's (plain,
+low-passed) against >= 3; its other parts hold. The first BB8 run used the first 16 of the 64 trajectories
+(exp79_lead.py's default then, with the same states and noise draws for those 16; fixed in 1d44f1d, then rerun): there
+BB8 is MET (ratios 7.2 and 7.9), the margin coming from the fit's quarter of the data; the development behind the
+prediction had the same defect (rerun with 64 trajectories: ratios 3.0 and 4.4, no margin).
+Independent check (an agent with its own code on regenerated data): every registered number and the eight verdicts
+reproduce. Order of events: pre-registration commit 21:13:52, registered outputs 21:14:00 to 21:29:02; the addendum
+commit (21:23:03) changed only the log, exp79_summary.py and exp79_lead.py, first lead_n16 output 21:23:26; the fix
+commit 21:33:38, first lead output 21:33:50; the development runs precede the pre-registration commit. Ground truth: an
+exact rational rate matrix on 24 trigonometric states has rank 7 of 10 and null space exactly span{u, u^2 + u_x^2,
+u^3 + 3 u^2}, the three fluxes exist symbolically, and the oracle truth matches to 4.4e-15. Solver: bbm.solve against an
+independent Fourier RK4 (step h/16) differs by at most 8.9e-8 relative (s42, s46; 16 trajectories each); the three
+densities drift by 4e-11 to 7e-11 relative on the median trajectory and by 1.7e-9 to 3.8e-8 on the worst trajectory of
+a seed (the pre-registration's "about 1e-10" holds for typical trajectories). Pencil: I, N and D within 4e-15 of the
+npz files, counts and missing identical; with the exact null (Imhof) the only decisions within a factor 3 of alpha are
+two of BB1's rejections, s47 (p 3.8e-4) and s48 (3.3e-4): had both been accepted, 1e-2 would be 8/10 and BB1 MET.
+Two-stage: Hereman matrices rebuilt from scratch give identical counts and missing on 30/30; the oracle coefficients are
+0.99965 to 1.00032 and 0.49986 to 0.50015. Baselines (90 runs) and leading-term fits (100 with 64 trajectories, 100
+with 16) rerun from their definitions: counts identical, missing to 4 digits; the first 16 trajectories and their noise
+draws are bitwise those of the 64-trajectory data. Reruns from scratch (pencil s46 at 1e-2, reference s43 at 1e-3,
+oracle s45 at 1e-2, the Hereman cache) reproduce bit for bit; the post hoc diagnosis below reproduces (count 3 on all
+ten seeds with the cut at k < 14). Bug found: Hereman's condition misses a constant term of F (the Euler operator
+removes constants, while d/dt int u = 2 pi c). In this batch only the reference fit of s44 at noise 0 has one; with the
+constant seen its count stays 0 and its missing is 1.04 instead of 0.975 (exp75 fixed since: one more row for the
+constant part of D_t rho; no output of the 06.11 two-stage batch has a constant term, only development runs). Notes:
+the table's "count right" is count == 3, so the reference library's clean row reads 7/10 although all ten are wrong by
+BB2's definition; BB5's "within a factor 10" is coded one-sided and holds two-sided (Zhan over pencil 1.00, 1.96,
+0.42); the two-stage route's missing at k_true under noise depends on how it orders its non-conserved directions (by
+Hereman's singular values 0.07-0.23, by rates 0.70-1.0; BB4 holds either way); span{u, u^2, u^3} misses 0.78-0.98 of
+the truth on the registered states (0.65 on the development states).
+Numbers (count right; median missing [range], clean metric):
+- Pencil, automatic pipeline: noise detected on 20/20 noisy runs and on none of the 10 clean (plateau over peak: clean
+  3.3e-34 to 4.6e-34, 1e-3 7.7e-9 to 1.1e-8, 1e-2 7.7e-7 to 1.1e-6). Clean 10/10, 6.7e-16 [0, 1.8e-15]; 1e-3 10/10,
+  2.2e-8 [1.1e-8, 1.1e-7]; 1e-2 6/10 noise-aware and 10/10 gap rule, 2.7e-5 [5.2e-6, 1.3e-4]. Spectrum: the lowest three
+  at most 2.6e-13, 7.6e-8, 3.8e-5, the fourth at least 4.1, 0.11, 0.10. On the four misses the third direction
+  (|lambda| 1.0e-5 to 3.8e-5) has VR 1.19-1.40 (p <= 4e-4), while the lowest three span the truth to 5.2e-6-3.6e-5:
+  a conserved direction rejected.
+- Post hoc diagnosis of the misses (scratchpad script bbm_diag/trunc.py; no verdict changes): the low-pass cuts at
+  k < 11 on every registered 1e-2 run (development: k < 11 on 3/7, k < 12 on 4/7; its smallest p, 2e-3, on a k < 11
+  run). On the clean data low-passed at that cut, the true density u^2 + u_x^2 changes over 64 steps by 0.62-0.95 of
+  the noise spread of its lag-1 increments on the four missed runs, 0.44-0.47 on s42 and s49. With the cut forced to
+  k < 14 the change falls to 0.10-0.16, the count is 3 on all six and missing falls to 4.9e-7-2.3e-6. The variance-ratio
+  test detects a drift that the filter itself creates (u_x^2 weighs the cut modes by k^2).
+- Two-stage, reference library: clean 7/10 count 3 with BBM's laws missed (KdV-type fits -0.37 to -0.44 u_x, -0.017
+  to -0.024 u_xxx, -0.086 to -0.104 (u^2)_x; missing 0.63-0.84) and 3/10 count 0 (fits with undifferentiated terms;
+  missing 0.54-0.99), 0.70 [0.54, 0.99] overall; 1e-3 0/10 (counts 1-2), 0.11 [7.3e-2, 0.23]; 1e-2 0/10 (counts 1-2),
+  0.15 [8.9e-2, 0.19]. Relative residual 0.43-0.55 clean, 0.086-0.15 at 1e-3, 0.040-0.071 at 1e-2.
+- Two-stage, oracle library: 10/10 at every level, 0 [0, 8.9e-16], 2.9e-12 [2.8e-13, 5.5e-11], 2.3e-10 [1.7e-11,
+  7.3e-9]; the fits hold only M(u) and M(u^2), with coefficients within 4.1e-9, 3.2e-5 and 3.5e-4 of 1 and 1/2;
+  residual at most 3.7e-9, 1.1e-4, 1.0e-3.
+- dt: clean 9/10 (s44 counts 2), 1.7e-4 [9.5e-6, 6.0e-3]; 1e-3 10/10, 5.2e-5 [3.4e-5, 3.0e-4]; 1e-2 0/10 (count 6),
+  6.1e-3 [5.1e-4, 4.3e-2]. SID: 0/10 at every level (counts 1-2, 0, 0); 1.5e-4, 5.8e-5, 0.37. Zhan et al.: 10/10 at
+  every level; 4.4e-16 [0, 2.7e-15], 4.3e-8 [1.7e-8, 9.8e-8], 1.1e-5 [7.6e-6, 2.3e-5].
+- Leading-term fit with the degree filtration (64 trajectories): clean 10/10, 4.4e-16 [0, 1.3e-15]; 1e-3 10/10 plain,
+  4.2e-8 [1.3e-8, 1.0e-7], and low-passed, 5.6e-8 [8.6e-9, 2.4e-7]; 1e-2 0/10 with both (count 0), while its fits
+  without the threshold miss 1.2e-5 [7.4e-6, 2.5e-5] plain and 8.9e-5 [9.0e-6, 1.8e-4] low-passed. With 16
+  trajectories: 1e-3 1.6e-7 and 1.7e-7; 1e-2 count 0 on 10/10, fits 1.5e-5 and 2.7e-5.
+Reading: on an equation outside its library the two-stage route fails on 30/30 runs, and nothing in its count shows it:
+on clean data it returns three laws, the right number, but those of a KdV-type surrogate (u, u^2 and a cubic; missing
+0.70); under noise one or two. Only the fit residual (0.04-0.55, against at most 1e-3 with the oracle library) hints
+at the misfit. The pencil reads BBM's three laws from the same data at every level (6.7e-16, 2.2e-8, 2.7e-5; the gap
+rule's count 30/30), better than the route through the identified equation by factors from 5.6e3 (1e-2) to 1e15
+(clean). With a library that holds the equation the two-stage route is the most accurate method here (2.3e-10 at
+1e-2): the pencil's advantage is that it needs no library, not accuracy. Among the equation-free methods BBM is easy:
+in this small class (p 10, densities of order <= 1) Zhan et al.'s threshold does not over-count, and they match the
+pencil (2.4 times lower median at 1e-2, 2 times higher at 1e-3); the leading-term fit, given the leading terms u^d,
+matches it on clean data and at 1e-3 (the pencil 1.9-2.5 times better) and keeps the span at 1e-2, but its threshold
+counts nothing there; dt with differenced u_t fails at 1e-2; SID miscounts everywhere. On the count, the noise-aware
+rule that closed KdV and BO at 1e-3 (exp78) loses a conserved density on 4/10 BBM runs at 1e-2 where the gap rule is
+right on 10/10; post hoc, the low-pass's truncation drift is the cause, so the remedy is the cut (10 times the plateau
+is too deep for BBM at 1e-2), not the rule. For the paper: BBM, with BO (exp75), is the registered case where the
+pencil beats the symbolic-regression route at every noise level; it is not a case of advantage over Zhan et al., nor,
+below 1e-2, over a leading-term fit with the leading terms given. Next: the low-pass cut chosen so that its truncation
+drift stays below the variance-ratio test's resolution, registered on KdV, BO and BBM together.
+
+**BBM addendum: Tang et al.'s leading-term fit without a grading (exp79_lead.py) -- development and pre-registration
+(06.11, night; written after development on data seeds 1001-1007, while the registered runs of BB1-BB7 were running and
+before any of their outputs was read, and before any exp79_lead.py run on seeds 42-51).**
+Question: Tang et al. are the closest work, and their benchmark includes RLW (BBM). exp73's port of their fit works per
+rank of a scaling grading, which BBM lacks, so BB5-BB7 leave it out. With a degree filtration in place of the grading,
+does the leading-term fit match the pencil on BBM?
+- Method (exp79_lead.py): per degree d = 1, 2, 3, u^d fixed to 1 and the class's other monomials of degree <= d fitted
+  to the increments over K 64 from the frozen starts by least squares; a degree counts when the rms drift over the rms
+  of u^d's values is below 1e-3 (exp73.lead_fit's rule, their eq. 2.5). Plain, and on noisy data also low-passed at the
+  noise plateau (as exp73 --denoise); exp79's data and noise draws. The leading terms u, u^2, u^3 are given: knowledge
+  the pencil does not use. Scores: missing at k_true in the clean metric with zero columns for the degrees not counted
+  (as exp73's lead row) and, without the threshold, missing of the three fits.
+- Development (data seeds 1001-1007; count right; median missing [range]): clean 7/7, 1.3e-15 [0, 1.8e-15]; 1e-3 plain
+  7/7, 1.8e-7 [1.8e-8, 3.6e-7], low-passed 7/7, 9.3e-8 [7.6e-9, 2.6e-7] (the pencil 1.1e-8 [5.3e-9, 2.8e-8]); 1e-2 0/7
+  with both (count 0: relative drifts 1.1e-3 to 1.7e-3 at degree 1, 4.4e-3 to 1.2e-2 at degree 2, 1.8e-3 to 3.7e-3 at
+  degree 3), while the three fits without the threshold miss 1.4e-5 [6.0e-6, 2.7e-5] plain and 1.8e-5 [5.2e-6, 4.7e-5]
+  low-passed (the pencil 6.7e-6): the fits keep the span, the published threshold cannot count it. At 1e-3 the degree-2
+  drift is 4.4e-4 to 8.5e-4, up to 0.85 of the threshold.
+Prediction (seeds 42-51; plain and, on noisy data, low-passed):
+(BB8) Right on >= 9/10 clean and on >= 8/10 at 1e-3 (each variant); at 1e-2 right on <= 2/10 (each variant), while the
+  median missing of the three fits without the threshold stays within a factor 10 of the pencil's; at 1e-3 the pencil's
+  median missing at least 3 times below each variant's.
+
+**BBM, an equation outside the symbolic-regression library (exp79: bbm.py, exp73 and exp75 --pde bbm,
+exp79_summary.py) -- development and pre-registration (06.11, evening; written after development on data seeds
+1001-1007, before any run on seeds 42-51).**
+Question: where the two-stage route's library cannot hold the equation, does the pencil still find the conservation
+laws while the route through the identified equation loses them, and how do the equation-free baselines fare? BO was
+the first such case (exp75, clean data only); BBM adds noise and an equation that no explicit local library holds.
+- Equation: Benjamin-Bona-Mahony, u_t + u_x + u u_x - u_xxt = 0 on [0, 2 pi). Explicit form u_t = -(1 - d_x^2)^{-1}
+  d_x (u + u^2 / 2): nonlocal, so no library of terms d_x^k(u^j) holds it (an implicit library with u_xxt among the
+  left-hand terms would; the oracle arm below stands for one). Exactly three conserved densities (Olver 1979): u,
+  u^2 + u_x^2, u^3 + 3 u^2. Data (bbm.py): one to three periodised sech^2 humps (amplitude U(0.5, 4), width U(0.3, 1))
+  on a zero or U(-0.5, 0.5) background; full-circle ETDRK4 with 2/3 dealiasing, 128 x 128 over T = 20 (10 internal
+  steps per save); over the record the three densities drift by about 1e-10 relative, other functionals change by O(1).
+- Class (exp73.OracleLocalClass): jet monomials of degree <= 3 and order <= 2 modulo total derivatives (p 10). Truth:
+  the null space of the functionals' exact rates along the equation on 256 random states (eigenvalues -1.8e-16,
+  -1.1e-17, 4.2e-18, then 6.3e-3), k_true 3; on evaluation states its span and span{u, u^2 + u_x^2, u^3 + 3 u^2}
+  differ by 8.9e-16 (missing, both ways); span{u, u^2, u^3} misses 0.65 of it.
+- Arms (per seed and level 0, 1e-3, 1e-2; corrupt.py's EVAL draws, the same for every method; missing in the clean
+  metric of exp76):
+  pencil -- exp73 --auto-denoise --save-series (exp78's pipeline: noise detection decides between the increments from
+  frozen starts and the low-pass plus lag-difference pencil), count by exp78's noise-aware rule (alpha 1e-3, 10000
+  draws), the gap rule's count also reported;
+  two-stage -- exp75: weak SINDy with the reference library (d_x^k(u^j), j <= 4, k <= 6, and a constant), then
+  Hereman's condition on the identified local equation; with the oracle library BBM's operator -(1 - d_x^2)^{-1} d_x
+  as Fourier-multiplier columns on u and u^2 (the library holds the equation), the identified equation's laws by the
+  ensemble route (as the truth);
+  equation-free baselines -- exp73 --method dt and sid (u_t by fourth-order differences) and zhan, scored by exp76
+  posthoc. Tang et al.'s leading term needs a scaling grading, which BBM lacks: not run.
+- Development (data seeds 1001-1007; count right (counts); median missing [range]):
+  - Pencil: 7/7 at every level, the gap rule the same; 4.4e-16 [0, 1.3e-15] clean, 1.1e-8 [5.3e-9, 2.8e-8] at 1e-3,
+    6.7e-6 [5.4e-6, 1.4e-5] at 1e-2. Spectrum: the lowest three at most 1.7e-13, 7.7e-8, 8.2e-6, the fourth at least
+    5.0, 0.10, 0.10. Noise detected on 14/14 noisy runs and on none of the 7 clean (plateau over peak: clean 3.2e-34 to
+    4.1e-34, 1e-3 6.7e-9 to 9.1e-9, 1e-2 6.7e-7 to 9.1e-7). At 1e-3 the three lowest are below the 1e-6 floor; at
+    1e-2 the second and third are tested: VR 0.90-0.97 and 1.03-1.15 (p 2.0e-3 to 0.31; the third has a small
+    drift, the low-pass's truncation), the fourth VR >= 29.
+  - Two-stage, reference library: clean 5/7 count 3 but the wrong laws (missing 0.67 [0.51, 1.1]), 2/7 count 0; 1e-3
+    0/7 (counts 1-2), 7.4e-2 [5.2e-2, 0.11]; 1e-2 0/7 (count 1), 0.12 [8.8e-2, 0.17]. On clean data 5/7 fits are of
+    KdV type (s1001: -0.396 u_x - 0.020 u_xxx - 0.089 (u^2)_x, relative residual 0.52), whose class holds three
+    exact laws (Hereman singular values 0, 0, 0, then 0.62): right count, wrong laws; two fits add a constant and
+    undifferentiated terms and lose even u. Under noise the fits are truncated series of the inverse operator (u_x,
+    u_xxx, u_5x and the same on u^2; residual 0.055-0.18) with one or two laws. Residual 0.46-0.56 clean, 0.098-0.18 at
+    1e-3, 0.055-0.094 at 1e-2.
+  - Two-stage, oracle library: 7/7 at every level; 8.9e-16 [0, 3.1e-15], 1.2e-12 [0, 2.1e-11], 1.1e-10 [1.0e-11,
+    3.2e-9]; residual 5.6e-10 to 2.4e-9, 9.6e-5 to 1.2e-4, 9.0e-4 to 1.2e-3.
+  - dt: 7/7 clean (4.8e-5 [4.7e-6, 7.8e-4]) and at 1e-3 (9.2e-5 [3.7e-5, 1.4e-4]), 0/7 at 1e-2 (count 6; 6.1e-3
+    [1.6e-3, 9.9e-3]). SID: 0/7 at every level (counts 1, 0, 0; 6.3e-5, 1.1e-4, 0.66). Zhan et al.: 7/7 at every
+    level, 0 [0, 1.8e-15], 2.1e-8 [8.2e-9, 3.9e-8], 7.6e-6 [4.9e-6, 1.7e-5]: on this class (p 10, densities of order
+    <= 1) Zhan's threshold does not over-count, unlike on KdV and BO (exp73: counts 12-20).
+Predictions (seeds 42-51, data seed 1000 + s; missing in the clean metric; "wrong" = count not 3 or missing >= 0.1):
+(BB1) Pencil, automatic pipeline and noise-aware count: noise detected on 20/20 noisy runs and on none of the 10 clean;
+  right on >= 9/10 clean and at 1e-3, >= 8/10 at 1e-2; median missing <= 1e-10, <= 1e-6, <= 1e-4.
+(BB2) Two-stage with the reference library: wrong on >= 9/10 at every level; weak SINDy's relative residual >= 0.02
+  on every run.
+(BB3) Two-stage with the oracle library: right on >= 9/10 at every level, median missing <= 1e-6; residual <= 5e-3 on
+  every run.
+(BB4) The pencil's median missing at least 100 times below the reference two-stage's at every level.
+(BB5) Zhan et al.: right on >= 8/10 at every level, median missing within a factor 10 of the pencil's (or both below
+  1e-14): on BBM the pencil has no advantage over Zhan.
+(BB6) dt: right on >= 8/10 clean and at 1e-3, on <= 2/10 at 1e-2; median missing at least 100 times the pencil's at
+  every level.
+(BB7) SID: right on <= 1/10 at every level.
+Not in this batch: an implicit library (u_xxt among the left-hand terms), other nonlocal equations (Camassa-Holm),
+learned operators on BBM.
+
+**The variance ratio per trajectory (development only; 06.11, evening; data seeds 1001-1007, no registered runs).**
+The refinement suggested by exp78's misses: each trajectory's lag-K increments over its own lag-1 variance from all
+increments, averaged with equal weights (conslaw.variance_ratio_traj); its white-noise null depends only on B, Nt and
+K (conslaw.vr_traj_null, 100000 draws, cached); conslaw.noise_count rule 'traj'. Development at alpha 1e-3, right
+(per trajectory against pooled): KS at 1e-2 4/4 and 4/4, the first non-conserved direction now rejected decisively
+(VR2 1.35-2.12, p < 1e-5, against pooled VR 1.18, p 1e-3, on s1001); BO 4/4 and 4/4 at both levels; Burgers 4/4;
+clean data unchanged; KdV at 1e-3 0/7 against 7/7 (counts 4-6) and at 1e-2 0/7 against 2/7: with every trajectory
+weighed alike the test rejects conserved directions on their small drift (the low-pass's truncation; VR2 1.10-1.28,
+p < 1e-5). Not registered: the rule needs an effect-size criterion (drift relative to the noise), not significance
+alone. exp78's pooled rule stays the noise-aware count.
+
+**The noise-aware count (exp78) -- results (CPU, 06.11; seeds 42-51, 120 runs in fins_runs/nc_runs;
+results/conservation/noisecount_posthoc.json and noisecount_summary.{json,md}, by exp78_noisecount.py).**
+Verdicts: NC1, NC2, NC3, NC4, NC5 MET; NC6 NOT MET (KdV at 1e-2: right on 0/10, one count of 8); NC7 NOT MET (weak
+pencil: KdV 1e-3 3/10 against >= 5, BO 1e-2 5/10 against >= 6).
+Independent check (an agent with its own code on the raw files, with an exact null tail by Imhof inversion instead of
+Monte Carlo): the seven verdicts and every table cell reproduce; the noise-aware counts agree on 120/120 runs, the weak
+arm's on 80/80 and the gap rule's on 200/200, and no accept or reject decision differs; the decisions that hold NC3, NC4
+and NC5 on their thresholds are far from alpha (largest flip probability 7e-5). The pencils equal the registered ones
+bitwise and detection reads only the data. KdV s44 at 1e-3, repeated from scratch, reproduces the JSON and npz bitwise.
+Synthetic series: white noise on a constant rejected on 0/400 (Nt 128), heteroscedastic trajectories on 1/300; a drift
+whose lag-64 change is 0.32 of the noise increment's spread is rejected on 34/60, 0.45 or more on 60/60. Mechanism of
+the misses: the ratio pools raw energy over trajectories, so its power rests on a few of them (effective trajectories
+1.7 to 61, critical VR 1.12 to 1.69), and its denominator uses only the starts s < Nt - K, so a trend in the noise
+variance over the record biases it; this explains the over-counts on KS s49 and s51 and BO s50 (directions with drift
+about 0.5-0.7 of the noise) and the under-count on KdV s43 (a conserved density, its noise growing over the record).
+Latent leniency in exp78's NC1 check (a missing registered pencil or detection flag would have passed; not triggered)
+and conslaw.noise_count's default alpha (0.01, exp78 passes 1e-3) are fixed; the summary is unchanged.
+Numbers (count right, gap rule against the noise-aware count; missing in the clean metric):
+- Noise detection right on 120/120 (plateau over peak: clean 1.6e-34 to 1.1e-33, noisy 2.4e-9 to 3.7e-6); the automatic
+  pipeline rebuilt the registered pencils bitwise (largest relative difference of N: 0).
+- Clean: 10/10 and 10/10 for each of KdV, BO, KS, Burgers.
+- KdV 1e-3: 0/10 against 8/10 (counts 7, 7, 6, 7, 7, 7, 6, 7, 7, 7). On s44 and s48 the seventh direction has VR 1.48
+  and 1.55 (p 3e-4 and < 1e-4); s44 has the largest missing at k_true of the ten (8.5e-2), s48 the third (3.8e-2): the
+  seventh eigenvector mixes in non-conserved content.
+- BO 1e-3: 2/10 against 10/10; BO 1e-2: 10/10 against 9/10 (s50 counts 5: its fifth direction, |lambda| 7.9e-5, VR 1.14,
+  p 0.10; missing with five vectors 1.8e-4 against 2.8e-2 with four, so the fifth carries part of the true span).
+- KS 1e-3 10/10 and 10/10; KS 1e-2 10/10 against 8/10 (s49 and s51 count 2: their second direction, |lambda| 0.11 and
+  0.40, has VR 0.93 and 1.25, p 0.79 and 2.6e-3; mechanism in the check above). Burgers 10/10 at both levels with both
+  rules.
+- KdV 1e-2: 0/10 against 0/10 (counts 6, 2, 6, 6, 6, 8, 6, 5, 6, 6). The registered pencil's lowest seven miss a density
+  on 8/10 (missing at k_true 0.89 [0.37, 1.1]); the rule counts six on 7/10, and those six miss about one density
+  (missing 1.01-1.25); s47 counts 8 (eighth direction VR 1.22, p 5.6e-3; missing with eight vectors 0.26 against 0.37
+  with seven), s43 stops at 2 (third direction VR 1.21, p 1e-4), s49 at 5.
+- Weak pencil with the rule: KdV 3/10 at 1e-3 and 1/10 at 1e-2; BO 10/10 at 1e-3 and 5/10 at 1e-2 (counts 3 on four
+  runs); KS and Burgers 10/10.
+Reading: the variance-ratio rule closes the count failure at 1e-3: KdV from 0/10 to 8/10 and BO from 2/10 to 10/10, with
+clean data and Burgers unchanged at 10/10 and noise detected without a flag on 120/120. It costs one or two runs at 1e-2
+(BO 9/10, KS 8/10): non-conserved directions whose drift is only about half the noise pass when the ratio's power rests
+on a few trajectories or the noise variance changes over the record (KS |lambda| up to 0.40). At 1e-2 on KdV no count
+rule helps, because the lag-difference pencil's lowest seven already miss a density; there the rule counts the
+directions it sees conserved (six on 7/10). On the weak pencil the rule does worse than on the lag-difference pencil
+(KdV 1e-3 3/10): conserved directions of the weak pencil carry the low-pass's truncation drift or a noise share growing
+over the record (two runs each, per the check), which the test reads as drift. For the paper: under noise the count
+should be taken by the variance-ratio rule on the lag-difference pencil, with noise detection deciding the pipeline; KdV
+at 1e-2 stays the limitation (a span problem, not a count problem). Refinements suggested by the misses, not tested: the
+denominator over all lag-1 increments with per-trajectory weights, and a bound on |lambda| for noise-dominated
+directions.
+
+**The noise-aware count (exp78: exp73 --auto-denoise --save-series, exp78_noisecount.py) -- development and
+pre-registration (06.11, day; written after development on data seeds 1001-1007, before any run on seeds 42-51).**
+Question: does a count rule that knows the noise level close the count failure under noise, with the noise subtraction
+switched on only where noise is detected?
+- Pipeline: conslaw.noise_detected compares the median power over the top quarter of wavenumbers with the peak power
+  (threshold 1e-20; development: clean <= 1.2e-33, noise 1e-3 >= 2.0e-9) and decides the pencil: noise detected, the
+  low-pass and the lag-difference pencil (as --denoise); clean, the increments from the frozen starts. On the registered
+  seeds this rebuilds the registered pencils. No subtraction on clean data (the cause of WK1).
+- Count (conslaw.noise_count): walk the eigenvectors in the pencil's order; a direction counts as conserved if |lambda|
+  <= 1e-6 or the variance ratio VR = sum (y(s+K) - y(s))^2 / sum (y(s+1) - y(s))^2 of y = c.I (all starts, K 64) is
+  consistent with white noise: Monte Carlo null (10000 draws) with the per-trajectory variances of y's lag-1 increments,
+  rejection at alpha = 1e-3; the count stops at the first rejection. White noise on a constant gives VR about 1, a
+  steady drift about K^2. Secondary arm: the same rule on the weak-form pencil rebuilt from the saved series (W 65, p 1,
+  noisy runs only).
+- Development (data seeds 1001-1007 for KdV, 1001-1004 for BO, KS, Burgers; 2000 draws; count right with the gap rule
+  against the noise-aware count): KdV clean 7/7 and 7/7; 1e-3 2/7 (counts 5, 5, 5, 6, 7, 6, 7) against 7/7; 1e-2 0/7
+  against 2/7 (counts 6, 7, 6, 6, 6, 6, 7: the lag-difference pencil's lowest seven miss a density on 5/7, missing near
+  1, and the rule counts the six conserved ones). BO clean 4/4 and 4/4; 1e-3 0/4 (counts 5, 7, 5, 5) against 4/4; 1e-2
+  4/4 and 4/4. KS and Burgers 4/4 with both at every level. Weak pencil with the rule: KdV 1e-3 6/7 (5/7 with 10000
+  draws), 1e-2 1/7 (conserved directions there show VR 1.2-1.7, significant: the low-pass's truncation drift); BO 1e-3
+  4/4, 1e-2 3/4. Noise detected right on 76/76. VR of the first non-conserved direction: 8.8-36 (KdV 1e-3), 3.2-24 (KdV
+  1e-2), 1.5-3.4 (BO), above 24 (KS 1e-3, Burgers), 1.18-2.07 (KS 1e-2, the closest call: p 1e-4 for 1.18); passing
+  conserved directions 0.8-1.3. alpha = 1e-2 was also tried: the same on the lag-difference pencil except one KdV 1e-2
+  count (3 instead of 6), worse on the weak pencil (KdV 1e-3 4/7).
+Predictions (seeds 42-51, data seed 1000 + s; alpha 1e-3, 10000 draws, Monte Carlo seeded by the data seed; missing in
+the clean metric):
+(NC1) Noise detection right on 120/120 runs (KdV, BO, KS, Burgers; clean, 1e-3, 1e-2); the automatic pipeline rebuilds
+  the registered pencils (N within 1e-10 relative) on every run.
+(NC2) Clean: the noise-aware count right on 10/10 for each of KdV, BO, KS, Burgers.
+(NC3) KdV at 1e-3: right on >= 8/10 (gap rule 0/10).
+(NC4) BO at 1e-3: right on >= 8/10 (gap rule 2/10); at 1e-2: >= 9/10 (gap rule 10/10).
+(NC5) KS and Burgers at 1e-3 and 1e-2: right on >= 9/10 per equation and level, KS at 1e-2 >= 8/10.
+(NC6) KdV at 1e-2: right on 1 to 5 of 10, the count never above 7 (the registered pencil's lowest seven already miss a
+  density on 8/10, missing > 0.5: the span, not the rule, limits the count there).
+(NC7) Weak pencil with the rule: KdV 1e-3 right on >= 5/10, KdV 1e-2 on <= 4/10; BO 1e-3 >= 8/10, BO 1e-2 >= 6/10.
+Not in this batch: other horizons K for the variance ratio, a rule tied to the truncation of the low-pass, learned
+operators.
+
+**The weak-form pencil under noise (exp77) -- results (CPU, 06.11; seeds 42-51, 60 runs in fins_runs/weak_runs;
+results/conservation/weak_posthoc.json and weak_summary.{json,md}, by exp77_summary.py).**
+Verdicts: WK3, WK4, WK5 MET; WK1 NOT MET (clean KdV: count 7 on 10/10, missing 2.9e-9 on s47, 7.4e-11 and 2.6e-11 on
+s51 and s44, at most 2.8e-12 on the rest); WK2 NOT MET (KdV at 1e-3: count right on 1/10 against the predicted 2-8, and
+the missing moved the other way: below the lag-difference pencil's on 8/10 paired runs, median ratio 0.23 against the
+predicted 1/3 to 3).
+Independent check (an agent with its own code on the raw files): the five verdicts and every table cell reproduce.
+Counts agree on 100/100 rows (weak and lag-difference) and missing within 3.1e-7 relative above 1e-10; the clean metric
+regenerates bitwise; the weak and lag-difference runs read bitwise-identical noisy data (D equal on 40/40 pairs, the
+noise regenerated independently); KdV s46 at 1e-2, repeated from scratch, reproduces the JSON and the npz bitwise.
+pencil_weak gives g = 0 for a constant series (1.3e-16) and a corrected N of zero expectation on pure white noise (400
+draws, Hotelling p = 0.91). WK1 fails through the white-noise subtraction on clean data: there the lag-1 Gram is the
+signal's own fast variation, along s47's eighth eigenvector it removes 0.97 of N, and lambda_8 drops from 3.0e-3 to
+2.0e-4; without the subtraction all ten clean runs count 7 with missing <= 2.1e-12. Read with the median instead of per
+run, WK1 would be met (1.0e-12); no other reading changes a verdict. Text error in the pre-registration: sum_j a_j^2 is
+0.0814 with the trapezoid weights (0.085 is the continuum value); corrected there with a dated note.
+Numbers (missing in the clean metric; medians [ranges]; lag-difference: the registered runs on the same data):
+- KdV clean: count 7 on 10/10, missing 1.0e-12 [8.9e-16, 2.9e-9], graded readout <= 1.7e-8. The two runs with the
+  smallest eighth eigenvalue (s47 2.0e-4, s51 3.5e-4) carry the largest missing.
+- KdV 1e-3: count 6 on 9/10, 7 on s45 (lag-difference 5-6, 0/10); missing 3.8e-3 [1.1e-3, 1.0] against 1.6e-2 [2.7e-3,
+  8.5e-2], below on 8/10. s47 loses a density (0.997: its seventh eigenvalue 2.3e-3 lies next to the eighth 2.9e-3).
+- KdV 1e-2: counts 5, 5, 7, 6, 6, 4, 6, 5, 7, 5 (right on s44 and s50; lag-difference 0/10); missing 9.3e-2 [1.4e-2,
+  0.34] against 0.89 [0.37, 1.1], below on 10/10.
+- Why the count stays wrong (KdV): after the count's clipping at 1e-6, the seventh eigenvalue (rank 14 under noise)
+  stands 34 to 340 times above the sixth at 1e-3 and only 1.2 to 100 times below the eighth, so the gap rule cuts after
+  six; at 1e-2 the ratios are 1.0-120 and 1.4-21.
+- BO clean: count 5 on 9/10 (4 on s44), missing <= 3.0e-14: the fifth eigenvalue, non-conserved, is 4.2e-6 to 2.5e-5,
+  4 to 25 times the count's floor 1e-6, while the sixth is 16 to 150 times larger, so the gap rule counts it.
+- BO 1e-3: count 5 on 9/10 (lag-difference 5 on 8/10); missing 5.0e-5 [5.8e-6, 1.3e-4] against 9.3e-5, below on 8/10.
+- BO 1e-2: count 5 on 8/10 (lag-difference 4 on 10/10); missing 3.3e-2 [1.6e-3, 0.40] against 1.6e-2, below on 4/10.
+Reading: a weak form in time does not close the count failure on noisy KdV (right on 1/10 and 2/10, against 0/10 and
+0/10), but it improves the span: 4.3x at 1e-3 and 9.6x at 1e-2, paired 8/10 and 10/10. At 1e-2 the lag-difference
+pencil loses a density on most runs (missing near 1); the weak pencil keeps the seven within 0.34. The weak drift lowers
+the noise and the truncation's drift, but it lowers the non-conserved signal too, and the rank-14 density's eigenvalue
+still stands closer to the non-conserved ones than to the other conserved ones. On BO the weak drift of the slow
+non-conserved functionals falls to a few times the count's floor and the count goes up by one; there the increments are
+the better pencil. For the paper: the weak form is a span tool for noisy data, not a count fix; the count under noise
+needs a rule that knows the noise level (a threshold from the lag-1 estimate of the noise, not in this batch), the
+subtraction belongs to noisy data only (on clean data it takes the signal's fast variation for noise: WK1), and the
+two-stage route remains ahead on KdV under noise (hard missing 2.1e-9 and 4.7e-7).
+
+**The weak-form pencil under noise (exp77: exp73 --weak) -- development and pre-registration (06.11, morning; written
+after development on data seeds 1001-1007, before any weak-form run on seeds 42-51).**
+Question: the two-stage route wins under noise partly through its weak form, which never differentiates the data in
+time. Does a weak form in time close the pencil's count failure on noisy KdV (count right 0/10 at 1e-3 and at 1e-2 with
+the low-pass and the lag-difference pencil)?
+- Pencil (conslaw.pencil_weak): per trajectory and window of W snapshots, g_w = int psi_w'(t) I(u(t)) dt = -int psi_w
+  dI/dt dt, psi = (1 - s^2)^p on the window (trapezoid weights); N = sum_w g_w g_w^T, D the spread of I over the window
+  starts (for W 65 the starts of the lag-difference pencil). A conserved functional gives g = 0 whatever its value;
+  white noise in time enters with weight sum_j a_j^2 (0.085 for W 65, p 1 [06.11: 0.0814 with the trapezoid weights;
+  0.085 is the continuum value]) instead of 2 for an increment. Its share is subtracted with Sigma_eta from lag-1
+  increments (as the lag-difference pencil does), so N is indefinite and the count uses |lambda|. Settings: W 65 (the
+  horizon of K 64), p 1 (snapshots weighted as a least-squares slope), stride 1; with noise also exp73's low-pass. Same
+  data and noise draws as the registered runs, so every comparison is paired.
+- Development (data seeds 1001-1007 for KdV, 1001-1004 for BO; missing in the clean metric). Tried: W in {33, 65, 97,
+  128}, p in {1, 2, 4}, with and without the subtraction; W 128 over-counts clean KdV (8), W 65 with p 1 and the
+  subtraction kept the best KdV span at 1e-2 among the settings that count 7 on clean KdV. KdV, lag-difference against
+  weak, counts and median missing: 1e-3 counts 5, 5, 5, 6, 7, 6, 7 (right 2/7), 2.9e-3 [1.6e-3, 1.0e-2] against 7, 6, 6,
+  6, 7, 7, 6 (3/7), 6.9e-3 [9.1e-4, 1.7e-2], weak below on 1/7 seeds; 1e-2 counts 5, 5, 3, 6, 6, 5, 5 (0/7), 0.98
+  [0.030, 1.0] against 6, 5, 5, 6, 5, 5, 6 (0/7), 0.059 [3.0e-3, 0.12], weak below on 7/7. Clean KdV (seeds 1001, 1002):
+  count 7, missing <= 1.1e-14. BO: clean counts 5 and 7 (k_true 4; missing <= 1.2e-14): the weak drift of BO's slow
+  non-conserved functionals falls near the count's floor 1e-6; 1e-3 counts 5, 7, 5, 5 for both pencils, median missing
+  1.4e-4 (lag-difference) against 4.6e-5 (weak below on 4/4); 1e-2 counts 4, 4, 4, 4 against 5, 5, 5, 5, missing 2.2e-2
+  against 5.3e-2.
+- Diagnosis (seed 1007): drift over 64 snapshots relative to the clean spread, true rank-12 and rank-14 densities: the
+  low-pass's truncation alone 2.6e-3 and 5.5e-3 at 1e-3 (cut 18), 9.3e-3 and 1.1e-2 at 1e-2 (cut 13); the noise left
+  after it 1.3e-2 and 2.1e-2, 4.7e-2 and 4.5e-2, white in time (a 9-snapshot moving average keeps a third of it). The
+  weak pencil lowers the truncation's Rayleigh quotient 70x (rank 14 at 1e-3: 3.9e-7 against 2.8e-5) and the noise's;
+  restricted to the true span its largest eigenvalue is 2.2e-4 against the lag-difference pencil's 1.8e-3, but the
+  non-conserved signal drops too (first non-conserved direction 1.2e-2 against 2.5e-2); in the full spectrum the seventh
+  eigenvalue is 3.3e-4 against 1.3e-4, a factor 23 below the eighth against 190, and the gap rule takes 6
+  (lag-difference 7 on this seed).
+Predictions (seeds 42-51, data seed 1000 + s; missing in the clean metric; lag-difference numbers from the registered
+runs on the same data):
+(WK1) KdV clean, weak pencil (no low-pass): count 7 on 10/10, missing <= 1e-10.
+(WK2) KdV at 1e-3 (low-pass and weak pencil): count right on 2 to 8 of 10 (more often than the lag-difference pencil's
+  0/10, but the gap is not closed); missing above the lag-difference pencil's on >= 6/10 paired runs, median within 3x
+  of it.
+(WK3) KdV at 1e-2: count right on <= 3/10; median missing <= 0.2 and >= 4x below the lag-difference pencil's, below it
+  on >= 8/10 paired runs.
+(WK4) BO clean: count wrong on >= 5/10, missing <= 1e-10 on 10/10.
+(WK5) BO at 1e-2: count right on <= 3/10 (lag-difference 10/10); at 1e-3: missing below the lag-difference pencil's on
+  >= 7/10 paired runs.
+Not in this batch: windows per equation or several widths at once, a count rule on the weak pencil's own scale, the
+weak form on stepper rollouts.
+
+**The two-stage route and ablations of the conservation pencil (exp75, exp76) -- results (CPU, 06.11; seeds 42-51,
+data seed 1000 + s; 843 new runs in fins_runs/two_stage_runs and fins_runs/ablation_runs, runner
+fins_runs/run_ablation.py; results/conservation/ablation_posthoc.json and ablation_summary.{json,md}, by
+exp76_summary.py).**
+Verdicts as scored by exp76_summary.py: TS1, TS2, TS3, TS4, AB1, AB2, AB4, AB5, AB6, AB7, AB8 MET; AB3 NOT MET: tau =
+1e-10 is right on 36/40 clean runs (the conserved eigenvalues of Burgers s44, s48, s51 lie at 2.8e-10, 8.6e-10 and
+-1.5e-9, four of KdV s44's at 1.1e-10 to 1.6e-10 in modulus); tau = 1e-8, 1e-6, 1e-4 and the gap rule are right on
+40/40, tau = 1e-2 counts 5 for BO on 10/10, and no tau is right on every run on which the gap rule is. Under other
+readings of the wording AB1, AB2 and AB4 are not met (below).
+Independent check (an agent with its own code on the raw files): the twelve verdicts reproduce. Every post hoc row's
+counts (D, diag(D), identity, thresholds) are identical, clean-metric missing agrees within 2.3e-6 relative above 1e-10,
+and the two-stage hard counts recomputed from the identified terms agree on 150/150. Three runs repeated from scratch
+(two-stage KdV s43 at 1e-2, BO s45 with the reference library, raw s47) reproduce every field but the timings. For the
+true KdV the cached Hereman matrix has 7 singular values <= 9.1e-17 (next 0.177), and its null space equals
+jets.conserved_in's (principal cosines 1 to 2e-16). The audit pairs matching states (a shifted pairing gives ratios of
+2-5 at rank 14). eval_rhs keeps wavenumbers 43-63, which the solver's 2/3 rule zeroes (relative difference up to 3.1e-6
+on narrow initial humps, 1.1e-12 with the mask): a difference of definition that no verdict uses. Bug found: the SVD cut
+of conslaw.missing acted on unnormalised columns, and in the noisy data metric the true densities' norms span 42 to
+6.0e14 (n1e-2/fins_kdv_s50), so three of the seven were dropped (missing 5.19 against 2.43, checked with 80 digits).
+Columns are now normalised first; the data-metric fields in the JSONs of this batch's noisy runs (exp73 ablation runs,
+exp75) predate the fix, are wrong by up to 3 dimensions and are read by nothing. The clean metric and every verdict are
+unaffected (round-off changes only); the data-metric numbers are corrected below, in the pre-registration's motivating
+example (2.73, not 5.29) and in the entry of 05.11 (KdV plain at 1e-2: 2.6, not 5.1). Readings that change a verdict:
+AB1 and AB2 per setting instead of pooled over the runs as written (diag(D)'s count above D's on 1/3 learned runs; its
+missing above D's on 7/10 BO denoised runs at 1e-2) are NOT MET; AB4 with the denoised runs of the horizon sweep counted
+as settings (the script scored the settings at K 64; graded below raw at K 2, 4, 8 on 5/10, 5/10, 6/10) is NOT MET.
+Cells at the threshold: AB4 KdV denoised at 1e-2 7/10; AB1 BO clean 8/10 wrong; AB8 wrong on exactly 9/10 for SID
+low-passed on KdV at 1e-3, SID on BO at 1e-3 (both variants) and at 1e-2 (plain), and dt low-passed on BO at 1e-2. The
+same agent then checked every number of this entry against the final outputs; its corrections (one value, four imprecise
+statements, four overstated readings) are applied.
+Numbers (missing in the clean metric; medians over 10 seeds, ranges in brackets):
+- Two-stage, library holding the equation (KdV, KS, Burgers with the reference library; BO with the oracle one): stage 1
+  returns the true terms and the hard count is right on 120/120 runs (clean, 1e-3, 1e-2). Hard missing, clean: KdV
+  6.6e-14, BO 2.6e-10, KS and Burgers <= 6.7e-16. At 1e-3 and 1e-2: KdV 2.1e-9 [1.0e-13, 1.3e-8] and 4.7e-7 [4.1e-8,
+  5.8e-6], BO 4.2e-12 [5.9e-13, 4.0e-11] and 6.0e-10 [8.7e-11, 1.6e-8]. The denoised pencil: KdV 1.6e-2 [2.7e-3,
+  8.5e-2] and 0.89 [0.37, 1.1], count right 0/10 at both levels; BO 9.3e-5 [2.1e-5, 8.6e-4] and 1.6e-2 [6.3e-3,
+  2.8e-2], count right 2/10 and 10/10. KS and Burgers: both routes keep the mass (the pencil 2.2e-9 to 4.7e-7). The
+  pencil reading of the identified equation (its right-hand side evaluated on the noisy states as u_t) miscounts KdV on
+  20/20 (missing 0.87 and 1.2) and KS on 17/20, BO on 2/20.
+- Two-stage, BO with the reference library (no Hilbert transform in it): stage 1 returns local surrogates, on clean data
+  u_t = a u_x + b u_xxx + c (u^2)_x with a 1.19 to 1.44, b -0.124 to -0.138, c -0.474 to -0.490, and with a u_xxxxx term
+  on 19/20 noisy runs. Hard count (in the local class of weight 1, ranks 1-6) 4 on the 10 clean runs, BO's number in
+  its own class, with wrong laws (missing by the functionals' values 0.59 [0.36, 0.99]); 3 on 19/20 noisy runs (missing
+  0.61 [0.48, 0.90] at 1e-3, 0.61 [0.52, 0.88] at 1e-2). The pencil on the exact flow: count 4 on 10/10, missing
+  3.0e-14.
+- Audit (steppers 42-44): stage 1 on the rollouts returns u_t = -0.99985 u_xxx - 2.99908 (u^2)_x, -1.00049 and -3.00219,
+  -0.99792 and -2.99140; hard count 7 on 3/3 (missing 5.9e-8, 2.2e-7, 1.6e-6). One-step drift over spread of the true
+  rank-12 and rank-14 densities: steppers 5.4e-5 and 1.6e-3, 1.4e-2 and 1.5, 2.6e-4 and 7.2e-2; identified equations
+  3.6e-11 and 1.0e-10, 1.5e-11 and 2.7e-11, 3.9e-10 and 3.3e-9 (ratios 1.5e6 and 1.6e7, 9.3e8 and 5.7e10, 6.7e5 and
+  2.2e7); the true equation <= 5.4e-20 and <= 2.5e-17.
+- Normaliser, own count right with D / diag(D) / identity: KdV clean 10/10 / 0/10 (counts 8-9) / 0/10 (3-6); BO clean
+  10/10 / 2/10 / 10/10; KS and Burgers clean 10/10 with each. Denoised KdV and BO (40 runs): diag(D) counts above D's on
+  40/40 (KdV 8-14 against 5-6, BO 11-24 against 4-5); learned 1/3 (2, 7, 3 against 5, 4, 5). Missing at k_true, D
+  against diag(D): KdV denoised 1.6e-2 against 0.77 (1e-3) and 0.89 against 0.97 (1e-2), BO 9.3e-5 against 9.4e-5 and
+  1.6e-2 against 2.5e-2; diag(D) above on 26/30 of AB2's runs; clean <= 6.7e-13 with both. The identity does not contain
+  the span on clean KdV (missing 0.38). Where D is not best: BO denoised at 1e-3, identity right on 9/10, D on 2/10 (5
+  on 8 runs). Where an alternative fails and D does not: KS denoised at 1e-2, diag(D) 5/10; Burgers denoised at 1e-2,
+  identity 0/10.
+- Count rule: clean, tau = 1e-10 36/40, 1e-8 to 1e-4 40/40, 1e-2 30/40, gap 40/40. Over the 453 pencil runs scored post
+  hoc the gap rule is right on 253, the best fixed threshold (1e-4) on 201; each threshold misses 69 to 136 of the gap
+  rule's 253, and on 92 of the 200 runs the gap rule miscounts some threshold is right: BO at K <= 8 (tau <= 1e-8 on
+  40/40, the gap rule on 2/40), KdV denoised (tau = 1e-2 on 13/20, gap 0/20), BO denoised at 1e-3 (tau = 1e-6 10/10,
+  gap 2/10).
+- Readout, median coefficient error, raw eigenvectors against the graded readout: KdV clean 47 against 7.8e-10, BO clean
+  1.9e14 against 6.0e-11 (graded <= 2.1e-8 on 20/20, raw >= 2 on 20/20); KdV denoised 2.3 against 2.8e-2 (graded below
+  on 10/10) and 2.1 against 0.39 (7/10); BO denoised 1.9 against 1.1e-2 and 2.1 against 6.5e-2 (10/10 each); learned
+  5.1 against 0.22 (3/3).
+- No quotient (KdV, 134 monomials): the restricted pencil counts 7 on 10/10, missing 1.0e-13 [7.1e-15, 6.7e-13], and
+  removes 100 directions on 10/10; the plain pencil counts 1 (5 runs) or 38-40 (5 runs), missing 4.1 [3.3, 4.8]; dt
+  with the equation's u_t: plain 39-40, restricted 7 on 10/10 (1.7e-13); Zhan 80-83; SID 86-90 (its seven lowest
+  contain the hierarchy, 1.8e-13).
+- Horizon: KdV clean count 7 at every K from 1 to 64 on 10/10, median missing 3.9e-12 at K 1, 9.3e-14 at K 32, 9.9e-14
+  at K 64; BO clean counts 6-8 at K 1, 5-6 at K 2 and 4, 4-5 at K 8 (right on 2/10), right on 9/10 at K 16 and 10/10 at
+  K 32 and 64; missing <= 3.4e-11 on every run and K for both (medians <= 3.9e-12). KdV 1e-2 denoised: missing 1.6, 1.4,
+  1.1, 1.0, 0.93, 0.89 at K 2, 4, 8, 16, 32, 64.
+- Noise components (count right; missing): KdV 1e-3 plain 0/10, 1.9; low-pass only 0/10, 0.87; lag only 0/10, 1.3;
+  both 0/10, 1.6e-2; at 1e-2 2.0, 1.2, 1.9, 0.89 (0/10 each). BO 1e-3: plain 10/10, 5.3e-4; low-pass 4/10, 2.6e-3; lag
+  3/10, 1.1e-3; both 2/10, 9.3e-5; 1e-2: 10/10, 1.3e-2; 6/10, 5.4e-2; 6/10, 2.8e-2; 10/10, 1.6e-2. KS and Burgers:
+  10/10 plain and denoised, missing plain 1.3e-8 to 2.0e-6, denoised 2.2e-9 to 4.7e-7.
+- Baselines under noise (count right; missing at k_true, plain and low-passed): KdV, each of Zhan, Tang's leading term,
+  SID and dt (u_t by differences) right on 0-1/10, missing 1.1 to 4.0 at 1e-3 and 1.6 to 7.0 at 1e-2 (the pencil 1.6e-2
+  and 0.89). BO: Tang's leading term (grading and leading term given) 10/10 at 1e-3 with 4.8e-7 and 4.1e-7 (the pencil
+  9.3e-5), 0/10 at 1e-2 with 3.0 (the pencil 1.6e-2); Zhan 0/10, 7.5e-4 and 4.2e-3 at 1e-3, 3.2e-2 and 0.44 at 1e-2;
+  SID and dt 0-1/10, 0.32 to 2.1.
+- Registered noise rows re-scored (clean metric; in parentheses the data metric, where they were registered, with
+  conslaw.missing as fixed; verdicts stand): KdV plain 1.88 (1.98) at 1e-3 and 1.98 (2.55) at 1e-2, --denoise 1.6e-2
+  (2.3e-2) and 0.89 (0.82); BO --denoise at 1e-2 1.6e-2 (1.3e-2). The two metrics agree within a factor 1.4.
+Reading:
+(a) The two-stage route. With a library that holds the equation it ties with the pencil on clean data and beats it under
+noise by factors 1.9e6 to 2.6e7 (KdV at 1e-3: 2.1e-9 against 1.6e-2, count right on 10/10 against 0/10): the weak-form
+regression integrates the noise out and the symbolic stage never differentiates the data; the same identified equation
+used as u_t on the noisy states fails inside the pencil on KdV and KS. It fails where the pencil is meant to work.
+Outside its library (BO without the Hilbert transform) it returns wrong laws on 30/30 runs, with BO's count on the 10
+clean ones; the hard count gives no warning, stage 1's relative weak-form residual does on clean data (0.21-0.25,
+against at most 0.014 with a library holding the equation) and at 1e-3 (0.060-0.18), not clearly at 1e-2 (0.032-0.056,
+KdV with its own library 0.024-0.037). Through a learned stepper it recovers the equation the stepper approximates and
+certifies all seven densities, while the stepper breaks ranks 12 and 14 by 5.8 to 10.8 orders more than that equation
+(drift over 64 steps up to 270 times the spread, LA2): it audits the equation it fits, not the operator. The pencil
+needs neither a library nor a form for the operator and measures the operator it is given.
+(b) The components. The count comes from the normaliser: right on 20/20 clean KdV and BO runs with D, 2/20 with diag(D)
+(the SVD baselines' scaling), 10/20 with the identity; under noise diag(D) over-counts on 40/40 denoised runs (on the
+learned runs it counts 2, 7, 3 against D's 5, 4, 5, k_true 7). D is not best everywhere (BO denoised at 1e-3). The
+quotient by total derivatives can be taken from the data: restricting to D's range removes exactly the 100
+total-derivative directions and recovers the hierarchy on 10/10, where every method without a quotient fails or
+over-counts (Zhan and SID 80-90). The graded readout turns mixtures (errors 47 and 1.9e14) into single densities
+(7.8e-10, 6.0e-11) and stays ahead under noise at K 64 (at K 2-8 on KdV at 1e-2 only on 5-6/10). The horizon decides
+BO's count, not its span (the span at every K, the count from K 16). On KdV each noise correction alone helps little
+(1e-3: plain 1.9, low-pass only 0.87, lag only 1.3), together they reach 1.6e-2; at 1e-2 the pair (0.89) beats the
+low-pass alone (1.2) by 1.4x. On BO the plain pencil counts best. Fixed thresholds match the gap rule on clean data from
+1e-8 to 1e-4 (AB3 failed at 1e-10, below the round-off floor of the solve on four runs); across settings neither rule
+dominates (gap rule 253/453, best threshold 201/453).
+(c) For the paper: the two-stage route is the better tool for noisy data from an equation inside a sparse-regression
+library, and should be reported so. The pencil's case rests on black-box operators (the audit of an emulator) and on
+equations outside the library. The pencil's count under noise on KdV (0/20 at 1e-3 and 1e-2) remains the limitation to
+state. Not in this batch, as registered: neural baselines (COMET, ConservNet), the learned arm for BO, KS and Burgers,
+generalised symmetries.
+
+**The two-stage route and ablations of the conservation pencil (exp75, exp76) -- development and pre-registration
+(06.11, night; written after the development runs on data seed 1007, before any run on seeds 42-51).**
+Questions: (a) the solution operator carries the equation, so the natural rival identifies the equation and computes its
+conservation laws symbolically: where does it tie with the pencil, where does it win, where does it fail? (b) which
+component of the pencil carries which property?
+- exp75 (two-stage). Stage 1: reference weak SINDy (pde/method_wsindy.py, exp56's port of Messenger and Bortz 2021; one
+  library for every equation: d_x^k (u^j), j <= 4, k <= 6, and a constant) on exp73's evaluation trajectories with
+  exp73's noise, no extra filter; for BO also an oracle library with H u_xx as a Fourier-multiplier column (the library
+  then holds BO). Stage 2, hard: the identified equation taken as exact. Local F: Hereman's condition E(D_t rho) = 0 in
+  exp73's class (jets.py; linear in F, so M(F) = sum c_j M_j, cached per class), null space of the column-normalised M
+  below 1e-8 x its largest singular value (exp56's reading). BO with a local F: the same in the local class of weight 1,
+  ranks 1-6 (Hereman's calculus has no Hilbert transform), scored by the functionals' values. BO with the oracle
+  library: the rates of exp73's Hilbert class along F on exp73's random ensemble, eigenvalues below its oracle floor
+  1e-10 (as BO's truth). Stage 2, pencil (reported, no prediction): F evaluated on the data states as u_t, then exp73's
+  normaliser and own count. Audit (--op stepper; the steppers 42-44 of LA1-LA4): stage 1 on the stepper's rollouts (K 64
+  from exp73's starts); per true density the one-step drift over spread along the identified equation (rate x step),
+  along the stepper and along the true equation.
+- exp76 posthoc, on the saved pencils of every exp73 fins run (registered clean, noise and learned runs and the new runs
+  below; no new data): normaliser D against diag(D) (each functional scaled by its spread, correlations dropped: the SVD
+  baselines' scaling) and the identity (raw coordinates); count rule: fixed thresholds tau in {1e-10, 1e-8, 1e-6, 1e-4,
+  1e-2} on |lambda| against the gap rule; readout: per true density the best single eigenvector of the k_true lowest
+  against the best vector of the graded readout (coefficient error after scaling both to the true density's largest
+  spread-scaled coefficient, over the whole class, in spread-scaled coordinates: mixing with other ranks counts).
+- exp76 raw: KdV without the quotient (every monomial of ranks 1-14: 134, with 100 total-derivative directions): the
+  pencil as is; the pencil restricted to the range of D (D scaled by each density field's rms, eigen-directions below
+  1e-12 x the largest removed: a data-driven quotient, as a total derivative's integral does not vary across states);
+  exp73's dt row with the equation's u_t (plain and restricted); Zhan; SID with the equation's u_t.
+- New exp73 runs: horizons K in {1, 2, 4, 8, 16, 32} (KdV and BO clean; KdV 1e-2 denoised from K 2); noise components
+  (--denoise with --no-lagdiff or --no-lowpass) for KdV and BO at 1e-3 and 1e-2, BO plain at both and denoised at 1e-3,
+  KS and Burgers plain and denoised at both; the ported baselines (Zhan, Tang's leading term, SID and dt with u_t by
+  differences) at 1e-3 and 1e-2, with and without the low-pass (the lag correction is the pencil's own).
+- Scoring change for this batch: missing and containment in the D metric of the clean evaluation states at the frozen
+  starts (K 64, every 32), for every row. The registered noise rows were scored in the metric of the data they read,
+  which on noisy states weights high-order monomials by the noise's derivatives (development, KdV plain at 1e-2: 5.29
+  [06.11: 2.73; the 5.29 included the rank cut of conslaw.missing fixed after the runs] in that metric, 2.05 in the
+  clean one); they are re-scored, both numbers reported, their verdicts stand as registered.
+
+Development (data seed 1007; missing in the clean metric):
+- Two-stage, clean: stage 1 returns the true terms (KdV -1.000 u_xxx - 3.000 (u^2)_x; KS; Burgers; BO with the oracle
+  library 0.99994 H u_xx - 0.49998 (u^2)_x); hard counts 7, 1, 1, 4; missing 4.9e-13, 0, 0, 3.2e-10 (the pencil 2.2e-14,
+  0, 0, 4.4e-15). At 1e-3 / 1e-2 the true terms again (KdV -1.00002, -3.00006 / -0.99988, -3.00077), hard counts right
+  everywhere; missing KdV 7.2e-11 / 2.9e-7, BO (oracle) 3.3e-11 / 7.0e-10, against the denoised pencil's 1.6e-3 /
+  5.1e-2 and 2.4e-5 / 2.4e-2. BO with the reference library: local surrogates (clean 1.448 u_x - 0.1205 u_xxx - 0.490
+  (u^2)_x, KdV-type: hard count 4, missing 0.30; 1e-3 with a constant and a u term: count 0, missing 0.59; 1e-2: count
+  3, missing 0.36). The pencil reading of the identified equation on noisy states fails the count (KdV 6, 6; KS 10, 4).
+- Audit (stepper s7): stage 1 on the rollouts -1.00031 u_xxx - 3.00091 (u^2)_x, hard count 7. One-step drift over spread
+  of ranks 2-14: stepper 1.1e-9, 3.3e-9, 7.0e-9, 4.5e-8, 4.4e-6, 8.4e-5, 1.3e-2; identified equation 4e-37 ... 2.0e-14;
+  the pencil through the rollouts (K 64) 9.3e-5, 1.9e-4, 4.0e-4, 7.2e-4, 3.1e-3, 5.8e-2, 1.0.
+- Normaliser, own counts D / diag(D) / identity: KdV clean 7 / 8 / 5; BO clean 4 / 5 / 4; KS, Burgers 1 / 1 / 1; KdV
+  denoised 1e-3 7 / 8 / 1, 1e-2 5 / 7 / 1; BO denoised 1e-2 3 / 11 / 3; learned s7 5 / 13 / 4. Missing at k_true, D /
+  diag(D): clean both <= 2.3e-14; KdV denoised 1.6e-3 / 2.7e-2 and 5.1e-2 / 0.91; BO denoised 1e-2 2.4e-2 / 0.73;
+  learned 1.05 / 1.62.
+- Count rule, counts at tau = 1e-10, 1e-8, 1e-6, 1e-4, 1e-2 (gap rule): KdV clean 7, 7, 7, 7, 7 (7); BO clean 4, 4, 4,
+  4, 5 (4); KdV denoised 1e-3 0, 1, 4, 6, 7 (7), 1e-2 0, 0, 2, 5, 7 (5); BO denoised 1e-2 0, 0, 3, 4, 6 (3); learned s7
+  0, 0, 0, 1, 5 (5).
+- Readout, median coefficient error raw / graded: KdV clean 28 / 4.3e-9; BO clean 1e14 / 6.9e-10 (mixtures inside a
+  degenerate cluster); KdV denoised 1e-3 2.5 / 3.2e-2, 1e-2 2.3 / 0.22; learned 4.2 / 0.35.
+- No quotient (134 monomials): the scaled D has 100 eigenvalues <= 1.3e-16 x its largest, then 6.9e-10; restricted
+  pencil count 7, missing 2.4e-14; plain pencil count 1, missing 3.67; dt (equation's u_t) plain 40, restricted 7
+  (4.4e-14); Zhan 80; SID 86.
+- Horizon, exact clean: KdV count 7 at every K (missing 2.9e-12 at K 1 to 2.2e-14 at 64); BO 9, 5, 5, 5, 4, 4, 4 at K 1,
+  2, 4, 8, 16, 32, 64 (missing <= 2.2e-13 at every K). KdV 1e-2 denoised: counts 4, 5, 5, 5, 5, 5, missing 1.52, 1.50,
+  1.01, 1.01, 0.96, 5.1e-2 at K 2, 4, 8, 16, 32, 64.
+- Noise components, missing (own count): KdV 1e-3 plain 1.87 (4), low-pass 1.00 (5), lag 1.18 (4), both 1.6e-3 (7);
+  1e-2 plain 2.05 (3), low-pass 1.08 (5), lag 1.88 (3), both 5.1e-2 (5). BO 1e-3 plain 2.8e-4 (4), low-pass 2.4e-3 (4),
+  lag 5.7e-3 (5), both 2.4e-5 (5); 1e-2 plain 1.2e-2 (4), low-pass 3.4e-2 (8), lag 1.1e-2 (4), both 2.4e-2 (3). KS and
+  Burgers: count 1 in every variant, missing <= 2e-6.
+- Baselines under noise, count and missing at k_true (plain and low-passed, both levels): KdV Zhan 12-16, 1.2-2.3; Tang
+  0-4, 3.0-7.0; SID 4-13, 2.3-3.6; dt 2-3, 2.0-2.6. BO Zhan 11-12, 2.5e-4 (1e-3 plain) to 1.0; Tang at 1e-3 count 4,
+  missing 6.0e-7 and 6.6e-7, at 1e-2 count 1, missing 3.0; SID 4-7, 1.2-2.5; dt 1 or 23-24, 0.8-1.5.
+
+Predictions (seeds 42-51, data seed 1000 + s; audit: steppers 42-44; missing in the clean metric):
+(TS1) A library holding the equation, clean data: hard count = k_true on >= 9/10 for KdV, KS and Burgers (reference
+  library) and BO (oracle library), missing <= 1e-6: a tie with the pencil.
+(TS2) The same libraries at 1e-3 and 1e-2: hard count = k_true on >= 8/10 per equation and level, and the hard reading's
+  median missing below the denoised pencil's for KdV and BO at both levels: when its library holds the equation, the
+  two-stage route wins under noise.
+(TS3) BO with the reference library: missing >= 0.1 on >= 9/10 at every level (clean, 1e-3, 1e-2); the pencil's on the
+  exact flow <= 1e-10.
+(TS4) Audit: stage 1 on the rollouts returns only the two KdV terms on >= 2/3 and the hard count is 7 on >= 2/3 (the
+  identified equation certifies every density); the stepper's one-step drift over spread exceeds the identified
+  equation's by >= 1e6 for rank 14 and by >= 1e3 for rank 12, on 3/3.
+(AB1) diag(D): own count wrong on >= 7/10 for KdV and for BO, exact clean (D: 10/10, registered); over the denoised runs
+  (KdV and BO at 1e-3 and 1e-2) and the learned runs, diag(D)'s count above D's on >= 80% of the runs. The identity:
+  count wrong on >= 7/10 for KdV clean.
+(AB2) Missing at k_true with diag(D) above D's on >= 80% of the denoised runs of KdV (1e-3, 1e-2) and BO (1e-2); exact
+  clean: both <= 1e-10.
+(AB3) Exact clean (40 runs): every tau in {1e-10, 1e-8, 1e-6, 1e-4} and the gap rule right on >= 38/40; tau = 1e-2
+  over-counts BO on >= 5/10. Over all posthoc runs, no fixed tau is right on every run on which the gap rule is right.
+(AB4) Exact clean KdV and BO: the graded readout's median error <= 1e-6 on 10/10 per equation, the raw eigenvectors'
+  >= 1 on >= 9/10; denoised and learned runs: graded below raw on >= 2/3 per setting.
+(AB5) No quotient: the restricted pencil counts 7 with missing <= 1e-10 and removes exactly 100 directions on 10/10; the
+  plain pencil's count is wrong on 10/10; dt with the equation's u_t: plain wrong and restricted 7 on 10/10; Zhan and SID
+  count >= 50 on 10/10.
+(AB6) Horizon: KdV clean count 7 at every K on >= 9/10 per K; BO clean count wrong at K 1 and 2 on >= 7/10 each, right
+  at K 32 on >= 9/10; missing <= 1e-10 at every K for both. KdV 1e-2 denoised: median missing at K 64 below that at
+  every K <= 32.
+(AB7) Noise components, KdV: the median missing with both components below each single component's and plain's at both
+  levels, by >= 10x at 1e-3. BO: the plain pencil's count right on >= 7/10 at both levels (BO's class stops at rank 6).
+(AB8) Baselines under noise. KdV: every baseline's count wrong on >= 9/10 at both levels, with and without the low-pass;
+  its median missing >= 10x the denoised pencil's at 1e-3 and above it at 1e-2. BO: Tang at 1e-3 right on >= 7/10 with
+  median missing below the denoised pencil's, at 1e-2 wrong on >= 7/10; Zhan wrong on >= 9/10 at both levels; SID and dt
+  wrong on >= 9/10 on both equations at both levels.
+Not in this batch: neural baselines (COMET, ConservNet), the learned arm for BO, KS and Burgers, generalised symmetries.
+
+**Conservation laws through learned KdV steppers (exp73, exp74 --op stepper) -- results (CPU, 05.11; steppers
+S_theta_kdv_s{42,43,44}_mixedkdv73_stepper.pt trained here with exp73_steppers.py, 50-55 min each on one thread, the
+notebook's commands; outputs in fins_runs/cons_learned; results/conservation/learned_summary.{json,md}).**
+Steppers: held-out increment error 0.007, 0.011, 0.006; rollout error against the data increment after 1 / 64 steps
+0.008 / 0.005, 0.021 / 0.016, 0.010 / 0.008 (seeds 42, 43, 44). Missing values below use the corrected metric (these
+runs came after the fix).
+- Densities: own count 5, 4, 5; missing of ranks 2-10 in the five lowest 0.026, 0.095, 0.030. Drift over spread of the
+  true densities (ranks 2-14): s42 4.3e-5, 3.8e-5, 7.1e-5, 1.5e-4, 5.7e-3, 1.7, 28; s43 4.5e-4, 1.4e-3, 2.8e-3, 4.8e-3,
+  3.6e-2, 6.8, 270; s44 2.6e-5, 4.7e-5, 6.5e-5, 1.3e-4, 1.3e-3, 0.093, 1.9.
+- Multipliers through the Jacobian: own count 3, 3, 2; 1 and u exact; u^2 + c u_xx with c = 0.303 and 0.312 (error 2.8e-2,
+  2.0e-2) on s42, s43; on s44 the third lies at 4.6e-4 below the next 4.3e-3, but the largest ratio falls before it.
+Verdicts: LA1 NOT MET (s43: missing 0.095, count 4); LA2 NOT MET (s43: rank 10 at 3.6e-2); LA3 NOT MET (s44 counts 2:
+no rank-4 multiplier read); LA4 MET (3 < 5, 3 < 4, 2 < 5).
+Reading: the audit of a learned emulator by its own spectrum of conservation laws. Steppers with about 1 % one-step
+error keep ranks 2-8 of the hierarchy at their error on every seed, rank 10 only on the two better ones (s43, twice the
+error, breaks it), and break ranks 12 and 14 on every seed. Their Jacobians carry two or three multipliers: fewer laws
+through the tangent than through the rollouts on 3/3, as FINS's C^1 floors sit above the C^0 ones. The counts are
+fragile at this error: the registered thresholds held on the better seeds only.
+
+**Conserved densities, fluxes and multipliers (exp73, exp74) -- results (CPU, 05.11; seeds 42-51, 270 runs;
+results/conservation/summary.{json,md}; runs in fins_runs/cons_runs, runner fins_runs/run_exp73.py).**
+Scoring defect found after the runs: conslaw.missing orthonormalised both spans in the unscaled D metric
+(eigendecomposition of the Gram, 1e-14 relative cut). D's diagonal runs from 1.9e3 (mass) to 1.1e18 (rank 14), and on
+clean/fins_kdv_s43 the Gram of the true densities has eigenvalues 44.8 to 1.06e18: float64 returns the two smallest as
+155 and 334 (exact 44.8 and 254), the cut drops two directions, and the five kept "orthonormal" columns have D-norm^2
+0.998631, which is the reported missing 1.37e-3, while every true density's containment is 1.000000 (independent check,
+60-digit arithmetic). The same computation understates failures (KdV dt with FD u_t: median 0.91 registered, 1.6
+correct). conslaw.missing and conslaw.containment now scale D to unit diagonal and take SVD bases with a relative cut
+(a QR version used in between would have scored zero columns as overlap; no run had any, the numbers are identical;
+06.11: not identical on noisy data -- the SVD cut, singular values below 1e-12 of the largest, acted on unnormalised
+columns and dropped true directions when their norms spanned about 12 orders or more; columns are now normalised first,
+see the entry of 06.11);
+the registered computation is kept as conslaw.missing_unscaled. Both verdict sets are below; the JSON fields "missing",
+"missing_own" and "containment" of the runs carry the registered computation, exp73_summary.py recomputes the
+corrected one from the saved pencils.
+Verdicts, registered computation: CL2, CL3, CL4, CL6, CL8, MU1, MU2, MU3 MET; CL1 NOT MET (missing <= 1e-4 on 9/10:
+s43's 1.4e-3 is the defect; count 7 and coefficients on 10/10); CL5 NOT MET (equation's u_t <= 1e-5 on 7/10, the same
+defect; FD u_t >= 0.5 on 9/10); CL7 NOT MET (--denoise at 1e-2 <= 0.2 on 1/10).
+Verdicts, corrected missing (post hoc): CL1, CL2, CL3, CL4, CL5, CL6, CL8, MU1, MU2, MU3 MET; CL7 NOT MET (--denoise at
+1e-3 <= 0.05 on 7/10, at 1e-2 <= 0.2 on 0/10; plain at 1e-3 >= 0.5 on 10/10).
+Numbers (corrected missing; medians [ranges] over 10 seeds):
+- KdV, exact flow: own count 7 on 10/10, missing 9.9e-14 [4.4e-15, 6.7e-13]; the hierarchy read by rank with integer
+  coefficients, largest coefficient error by rank 0, 0, 8.1e-9, 9.1e-9, 2.0e-8, 3.1e-7, 1.1e-5 (ranks 2-14); drift over
+  spread of the true densities <= 3.8e-13. Fluxes in weak form (largest error over seeds): 1.8e-11, 2.4e-8, 7.7e-7,
+  2.9e-5, 1.5e-3 (ranks 2-10).
+- BO: own count 4 on 10/10, missing 3.0e-14 [0, 4.7e-13]; coefficient errors <= 2.8e-10 (rank 3), 7.7e-7 (rank 4).
+  With Tao's invariants of u_t + H u_xx = u u_x (arXiv:math/0307289; the same H, the repository's equation under
+  x -> -x): int rho_3 = -I_2 and (3/2) int rho_4 = I_3 (independent check, residual <= 3e-16).
+- KS and Burgers: own count 1 (mass), missing <= 9e-16, 10/10.
+- Ported baselines, KdV clean: dt with FD u_t count 4-5, missing 1.6 [0.85, 1.9]; sid with FD u_t count 11-15, 1.7
+  [0.97, 2.0]; with the equation's u_t both find the span (1.8e-13 and 1.7e-13) and sid's published threshold counts
+  13-15; zhan finds the span (7.9e-14) and counts 14-20; lead (grading and Miura leading term given) count 7, missing
+  2.9e-14, coefficient errors at most 9.1e-6. BO: dt FD count 3, 0.095 [0.040, 0.17]; sid FD 6-9, 0.10; zhan 12-14,
+  1.1e-15; lead 4, 2.2e-16. KS and Burgers: dt and sid 1/1; zhan counts 5 (KS) and 1-2 (Burgers).
+- Noise, KdV: plain at 1e-3 count 4, missing 2.0 [1.8, 2.2]; dt FD at 1e-3 count 1-24, 2.3; --denoise at 1e-3 count 5-6,
+  missing 0.023 [0.0071, 0.089], every density's containment >= 0.998 (rank 14: 0.99857 on s44); at 1e-2 count 5-6,
+  0.82 [0.20, 1.0] (the
+  development seed's 0.053 was not representative): ranks 2-10 stay inside the seven lowest (containment >= 0.998),
+  ranks 12 and 14 do not jointly (median 0.995 and 0.978, lowest 0.971 and 0.917); plain at 1e-2 count 3-4,
+  2.6 [2.3, 2.8] (06.11: the edit of 05.11 evening to [1.8, 2.8], 2.4 and 5.1 was wrong, those values came from the
+  rank cut fixed on 06.11; the values first written stand). BO --denoise at
+  1e-2: count 4 on 10/10, 0.013 [0.0055, 0.024].
+- Multipliers (exp74): own count 5 on 10/10, missing <= 3.4e-13; coefficient errors <= 1.3e-6; Helmholtz defects
+  <= 9.6e-7. Pairing with exp46's spans: D_x Lambda shares >= 0.99999999999999 at ranks 2, 4, 6 on 30/30, Lambda = 1 a
+  Casimir; operators: weight 1 D_x, weight 3 (1/4) D^3 + u D + (1/2) u_x (Magri's D^3 + 4 u D + 2 u_x) on 30/30, lowest
+  eigenvalue <= 1.4e-14, next >= 0.37. Qualifier (independent check): MU2 and MU3 score against exp46's three lowest
+  eigenvectors, exp46's true dimension; exp46's own count is 2, 2, 3 (its J4 not met), and at that count they hold on
+  10/30 pairs (rank-6 share 0.71-0.73 on exp46 seeds 42, 43).
+- Post hoc, without a span dimension (exp74_pairing_pencil.py, results/conservation/pairing_pencil.json): exp46's
+  pencil as the symmetry test. Rayleigh quotients of D_x Lambda (ranks 2, 4, 6) under exp46's pencil are at most 3.7e-5
+  of exp46's first non-symmetry eigenvalue (lambda4 2.4e-7 to 1.4e-6) on 30/30 pairs; the operator pencils
+  sum_j I_j^T N I_j against sum_j I_j^T D I_j return D_x and (1/4) D^3 + u D + (1/2) u_x on 30/30, lowest <= 1.4e-11,
+  next >= 0.060.
+- Fluxes are now computed for every read density of the requested ranks (the registered runs computed them only for
+  densities matched to a hierarchy density, which decided which fluxes were printed, not their values).
+Reading: through the exact flow the pencil returns every conservation law of the class on every seed -- the KdV hierarchy
+to rank 14, the nonlocal Benjamin-Ono densities, KS's and Burgers' mass -- without the equation or u_t, with fluxes from
+the data in weak form to rank 10. The time-derivative null space (Kaiser et al., SID) fails on KdV because u_t is
+aliased at the data's step, and SID's and Zhan et al.'s published thresholds over-count; with the grading and the
+leading term given, Tang et al.'s normalisation reads the same densities (it cannot count or find a second density of
+one rank). Noise is the weak point: the low-pass plus lag-difference pencil keeps the span to 1e-3 (median 0.023) and
+at 1e-2 keeps ranks 2-10 but not 12 and 14 together; BO, with lower derivatives, keeps all four at 1e-2. The adjoint transport reads the
+multipliers directly, and their pairing with FINS's symmetry spectra returns KdV's two Hamiltonian operators --
+through exp46's pencil on every pair; through spans only at exp46's true dimension.
+Post hoc (05.11 evening; the same data regenerated, no new conditions): which ingredient gives the count. FINS's gap
+rule applied to the baselines' own spectra does not fix them (KdV: Zhan 0/10, SID with the equation's u_t 0/10; BO:
+Zhan 0/10). Zhan et al.'s time-centred values with the pencil's normaliser (spread of the functionals over the start
+states) and the gap rule count 7 on 10/10 (KdV) and 4 on 10/10 (BO), missing 7.9e-14 and 1.3e-15; the rate null space
+with the same normaliser and the equation's u_t counts 7 on 10/10. The count comes from normalising the drift by the
+spread over states (ConservNet's within/between ratio, solved exactly), not from the rule or from increments: Zhan's
+threshold acts on the drift at unit coefficient norm, which combinations with little spread over the data pass without
+being conserved. On clean exact data the increments add nothing to the span or the count; they let the pencil run
+through an operator from arbitrary states (stepper rollouts) and carry the lag-difference noise correction. The
+baselines were given this experiment's class (quotient by total derivatives, grading); SID and Zhan et al. as published
+have no quotient, and null Lagrangians would enter their null spaces.
+
+**Conservation laws through learned KdV steppers (exp73, exp74 --op stepper) -- development and pre-registration
+(05.11, written before seeds 42-44).**
+Steppers: exp73_steppers.py, exp39's recipe ('mixed' initial data, 1024 trajectories, T 0.05, 128 snapshots, FNO
+64 modes, no positional embedding, 400 epochs, unroll 4, loss on u) with the trajectories integrated by kdv.py; the
+evaluation data and the class of the exact arm. Densities: K = 64 rollout steps from the snapshots 0 and 32 of every
+evaluation trajectory. Multipliers: VJPs through 16 stepper steps.
+Development (stepper seed 7, CPU 1 thread, about 75 min of training with other jobs running; held-out increment error
+0.007; data seed 1007):
+- Rollout error relative to the data increment 0.011 after 1 step, 0.008 after 64.
+- Densities: lowest eigenvalues 2.1e-5, 1.1e-4, 3.6e-4, 8.1e-4, 3.3e-3, then 0.20; own count 5 (ratio 60). The five
+  lowest contain the hierarchy's ranks 2-10 at 1.000, 1.000, 1.000, 1.000, 0.998 (missing of those five 0.021); ranks
+  12 and 14 at 0.953 and 0.933. Drift over spread of each true density through the stepper (Rayleigh quotients, the
+  audit): 9.3e-5, 1.9e-4, 4.0e-4, 7.2e-4, 3.1e-3, 5.8e-2, 1.0 for ranks 2-14 (exact flow <= 7e-14): the stepper keeps
+  the first five laws at about its own error and breaks ranks 12 and 14. Mass is not exact (relative drift about 1 %).
+  The graded readout does not separate the five (ranks read 2.9-10.4 with leaks 0.55-1.0); a per-rank projection
+  readout reads ranks 2, 4, 6 with coefficient errors 0, 0, 3.4e-3 and ranks 8, 10 at 0.20, 0.35: at this error the
+  span is found and the individual coefficients above rank 6 are not.
+- Multipliers (VJPs): lowest 4.2e-5, 7.0e-5, 7.7e-5, then 4.5e-3; own count 3 (ratio 58): 1, u, u^2 + 0.319 u_xx
+  (coefficient error 1.3e-2 against 1/3); rank 6 is lost. The stepper's Jacobian carries fewer laws than its rollouts
+  (3 against 5), as FINS's C^1 floors are above the C^0 ones.
+Predictions (stepper seeds 42-44, data seed 1000 + s; Colab notebook experiments/colab/
+FINS_nb15_conservation_learned_colab.ipynb; scored by exp73_summary.py --learned):
+(LA1) densities: the five lowest directions contain ranks 2-10 with missing <= 0.05 on 3/3; own count 5 on >= 2/3.
+(LA2) audit: Rayleigh quotients of ranks 2-10 <= 1e-2 and of ranks 12, 14 >= 1e-2 on 3/3.
+(LA3) multipliers: own count 3 on >= 2/3; 1 and u with coefficient error <= 1e-3 and u^2 + u_xx/3 with <= 5e-2, on 3/3.
+(LA4) the multiplier count is below the density count on 3/3.
+
+**Conserved densities, fluxes and multipliers from the solution operator (exp73, exp74) -- development and
+pre-registration (05.11, written before the final seeds).**
+Line D of the research plan (conservation laws, generalised symmetries, neural generators): FINS's machinery turned from
+symmetries to conservation laws, no equation and no time derivative of the data.
+- Densities (exp73). Class: jet monomials modulo total derivatives (jets.quotient_basis keeps a monomial when its Euler
+  image is independent of those kept: ker E = im D_x, Olver Thm 4.7), graded by Hereman's rank with w(u) = a - 1 from
+  FINS's scaling readout (results/exponent: KdV a-hat 3.01 -> 2, BO 2.00 -> 1); ungraded for KS and Burgers. BO:
+  monomials in u_k and H u_k (at most one H factor), the quotient read from autograd gradients (nljets.py; on KdV it
+  returns the symbolic representatives at every rank 1-12). Functionals I(u) = int rho dx on 4x zero-padded grids.
+  Pencil N = sum d d^T over the increments d = I(Phi_k u_s) - I(u_s), k = 1..K (exact flow: the data's own later
+  snapshots; learned: rollouts), D = spread of I over the start states; ascending generalised eigenpairs; own count as
+  FINS's (largest ratio above 1e-6); graded readout = eigenvectors of diag(rank) projected on the discovered span.
+  Scoring only: jets.conserved_in (KdV, KS, Burgers: exact rationals) and, for BO, the null space of the equation's
+  rates on a fixed random ensemble (graded the same way).
+- Fluxes (exp73 --fluxes): rho_t + J_x = 0 in weak form, test functions psi(t) e^{ikx} (psi = (1 - s^2)^8 over 65
+  snapshots, every 16; k = 1..8): i k int J^ psi dt = int rho^ psi' dt, least squares over every jet monomial of rank
+  R + w(u); no u_t, no rho_t.
+- Noise (--denoise): the snapshots low-passed from the first wavenumber whose mean power falls below 10x the noise
+  plateau (median power over the top quarter of wavenumbers), and the pencil N = sum_s d_K d_K^T - d_1 d_1^T over all
+  starts (white noise adds the same covariance at every lag; the drift of a non-conserved functional grows with it),
+  eigenvalues ordered by modulus.
+- Multipliers (exp74, cosym.py): for conserved I, D Phi^T grad I(Phi u) = grad I(u), so Lambda = E(rho) is carried by
+  the adjoint linearised flow (FINS carries symmetry characteristics by the tangent map). Class: the constant and every
+  jet monomial of rank 1..8; residual of the adjoint transport over one horizon of 16 snapshots, VJPs through kdv.flow
+  (the discrete map) or a stepper; normaliser sum ||Lambda(u_s)||^2. Helmholtz test of a read multiplier: E of its
+  homotopy density int_0^1 u Lambda(s u) ds equals Lambda iff Lambda is variational.
+- Pairing (exp74 --pair): exp46's symmetry spans of KdV (results/jets/kdv_s{42,43,44}.npz, the three lowest, exact
+  operator, weight <= 7). Share of D_x Lambda in a span (KdV's Hamiltonian operator maps multipliers to symmetries); and,
+  without D_x given, operators B = sum beta c(u) D^j of weight w with B Lambda inside the span for every read multiplier
+  whose image stays in exp46's class, as one more pencil.
+- Ported baselines (exp73 --method; same class, data and scores): dt -- null space of the rates dI/dt, u_t from
+  fourth-order differences or the equation (Kaiser, Kutz, Brunton, arXiv:1811.00961; their KRONIC code builds the same
+  Gamma); sid -- SID (Liu, Sturm, Bharadwaj, Silva, Tegmark, PRE 109, L023301, 2024; github.com/KindXiaoming/SID,
+  model.py find_cq read): SVD of the spread-scaled rate matrix, count s / sum(s) < 1e-4; zhan -- Zhan, Elben, Huang,
+  Tong (PRX Quantum 5, 010350, 2024; no code): SVD of the time-centred, spread-scaled functionals, count rms singular
+  value < 0.02; lead -- Tang, Taylor, Chen, Adcock (Proc. R. Soc. A 481, 20240904, 2025; PySR-CQ not released): per rank
+  the Miura leading term u^m fixed, the rest by least squares of the snapshot-pair drift (their eq. 2.5), a rank
+  counted when rms drift / rms of the leading functional < 1e-3. Read but not ported: AI Poincare 1 and 2 (ODEs; 2.0
+  needs f), Lu, Dangovski, Soljacic 2023 (formula-free count; JAX/OTT; a candidate count baseline), ConservNet,
+  ConCerNet, neural deflation (neural, ODEs), COMET and FINDE (neural PDE densities; they need u_t) -- candidates for
+  the neural class.
+- Found on the way: the benchmark KdV solver (pde/data_generation.PDESolver.solve_kdv) averages the ETDRK4 contour over
+  the upper half circle; for KdV's imaginary symbol i k^3 the coefficients are off, and int u^2 drifts by 5.7e-4 of its
+  spread over T = 0.5 on 16 humps trajectories (kdv.py, full circle as bo.py and ks.py: 3.9e-13). The symmetry
+  experiments keep that solver (their floors were measured through it); the conservation-law experiments use kdv.py.
+- Data: KdV 'humps' (one to three periodised sech^2 humps, a in [0.5, 4], w in [0.3, 1], background 0 or U[-0.5, 0.5]),
+  64 trajectories, 128 x 128 over T = 0.05 (the steppers' grid); BO the same with periodised Lorentzians
+  (bo.initial 'broad'), T = 1 (over 0.2 the non-conserved functionals drift too little for the count: lambda5 2.4e-4 at
+  K 64, own count 8 at K 16); KS 'mixed' attractor states (zero-mean data give int u no spread); Burgers five random
+  modes on a background, nu = 0.05, T = 1. Recipe frozen: n 64, K 64, every 32.
+
+Development (data seed 1007; no final seed run):
+- KdV, 34 densities (ranks 1-14): own count 7 (ranks 2-14), lambda8 / lambda7 5.1e5, missing 8.3e-6; graded readout
+  returns the hierarchy (u; u^2; u_x^2 - 2u^3; u_xx^2 - 10 u u_x^2 + 5u^4; ...; rank 14 with ten terms), coefficient
+  errors 0 to 4.7e-6. Fluxes (ranks 2-10): 5.9e-12, 3.8e-9, 3.3e-7, 1.0e-5, 7.2e-4 (ranks 12, 14: 5.5e-2, 3.5 in
+  development, not read). K 16 instead of 64: own count 7, missing 6.4e-9.
+- BO, 26 densities (ranks 1-6): own count 4 (u; u^2; u^3/3 + u_x Hu; u^4/12 + u u_x Hu + (2/3) u_x^2), ratio 1.0e3,
+  missing 1.5e-13, coefficient errors <= 3.2e-7. No rank-5 or -6 density in this class (with two H factors the oracle
+  adds int (Hu)^2 = int u^2 - (int u)^2 / L and a cubic analogue, functions of lower laws; not used).
+- KS, Burgers (20 densities each): own count 1 (mass), missing 0 (lambda2 44 and 0.37).
+- Baselines on KdV: dt with FD u_t own count 4, missing 1.43; with the equation's u_t 7, 6.5e-7; sid FD 12, 1.49; sid
+  oracle 14, 6.5e-7; zhan 16, 8.3e-6; lead 7, 8.3e-6. BO: dt FD 3, 0.087; sid FD 9, 0.070; zhan 12, 1.7e-13; lead 4,
+  3.5e-12. KS and Burgers: dt FD 1, 0; sid FD 1, 0; zhan 5 and 3, 0.
+- Noise, KdV: 1e-3 plain own count 4, missing 1.09; dt FD 2, 1.07; --denoise 7, 2.9e-3. 1e-2: plain 3, 1.09;
+  --denoise 5, 0.053 (all seven inside the span at 0.96-1.00). BO --denoise: 1e-3 own count 5, missing 2.5e-5; 1e-2 3,
+  0.022.
+- Multipliers (exp74, class 22 to rank 8): own count 5 (1; u; u^2 + u_xx/3; u^3 + u u_xx + u_x^2/2 + u_4x/10; rank 8),
+  ratio 5.7e2, missing 1.2e-6, coefficient errors <= 5.7e-7, Helmholtz defects <= 4.0e-7. Pairing on exp46 seeds 42-44:
+  D_x Lambda shares 1.000000 at ranks 2, 4, 6, Lambda = 1 a Casimir; operators: weight 1 D_x (one monomial); weight 3
+  (1/4) D^3 + u D + (1/2) u_x, i.e. Magri's second Hamiltonian operator D^3 + 4 u D + 2 u_x, lowest 7.8e-15 / 1.4e-14 /
+  1.6e-15, next 0.46 / 0.39 / 0.37. Weight 5 is not identifiable with the two multipliers whose images stay in exp46's
+  class (not registered).
+
+Predictions (final: seeds 42-51, data seed 1000 + s; the frozen recipe; classes as above):
+(CL1) KdV, fins: own count 7 on >= 9/10; missing <= 1e-4 on 10/10; graded coefficient error <= 1e-4 at every rank
+<= 12 and <= 1e-3 at rank 14 on >= 9/10.
+(CL2) BO, fins: own count 4 and missing <= 1e-8 on >= 9/10.
+(CL3) KS and Burgers, fins: own count 1 and missing <= 1e-8 on 10/10 each.
+(CL4) KdV fluxes of the read densities: coefficient error <= 1e-4 at ranks 2-6 and <= 1e-3 at rank 8 on 10/10;
+<= 1e-2 at rank 10 on >= 8/10.
+(CL5) KdV dt: with FD u_t missing >= 0.5 on >= 8/10 (expected failure: u_t aliased at the data's step); with the
+equation's u_t missing <= 1e-5 on 10/10.
+(CL6) KdV, the ported counts as published: sid (equation's u_t) count != 7 and zhan count != 7, each on >= 8/10; lead
+(grading and leading term given) count 7 and missing <= 1e-4 on >= 9/10.
+(CL7) KdV noise: at 1e-3 plain missing >= 0.5 on >= 8/10; --denoise missing <= 0.05 at 1e-3 and <= 0.2 at 1e-2 on
+>= 8/10.
+(CL8) BO: fins missing below dt's (FD u_t) on 10/10; --denoise at 1e-2 missing <= 0.1 on >= 8/10.
+(MU1) exp74, exact: own count 5 on >= 9/10; missing <= 1e-4 on 10/10; Helmholtz defect <= 1e-4 for every read
+multiplier on >= 9/10.
+(MU2) D_x Lambda share >= 0.9999 at ranks 2, 4, 6 on every (data seed, exp46 seed) pair (30); Lambda = 1 maps to 0.
+(MU3) weight-1 operator D_x; weight 3: the lowest eigenvector within 1e-3 of (1/4, 1, 1/2) on (D^3, u D, u_x)
+(normalised on u D), next eigenvalue >= 0.1, on 30/30.
+Learned operators (a KdV stepper of seed 7 is training on kdv.py's data, exp73_steppers.py) and a neural density class
+are registered separately.
+
+### Earlier entries (both lines start from f9c3057)
+
 
 **Paper figures (16.10; no new runs).**
 paper_figures/: figstyle.py (shared style; categorical slots 1-3 validated on white), make_fig_method.py (KdV soliton

@@ -1,0 +1,48 @@
+== fkdv nsub 16
+[fkdv] seed 0: n 256, dt 0.01, nsub 16, nt 33, K 8; u in [-1.32, 1.95]; relative change over K 1.35; class 37 monomials; 84 pairs (10 s)
+     all (37 -> 37): reference rank 2, FINS -2.5e-17 2.5e-09 7.4e-08 9.8e-08 | reference -2.6e-15 -1.1e-16 2.3e-10 2.2e-08 | gap 29.8, missing 0.0268
+      w2 (1 -> 1): reference rank 0, FINS 2.5e-04 | reference 1.0e-04
+    w2.5 (1 -> 1): reference rank 1, FINS 4.6e-29 | reference 1.9e-27 | gap inf, missing 0.0000
+      w3 (2 -> 2): reference rank 0, FINS 1.5e-05 3.0e-02 | reference 1.3e-06 1.9e-01
+      w4 (4 -> 4): reference rank 1, FINS 6.7e-09 3.6e-02 1.2e-01 1.3e-01 | reference 2.5e-18 1.3e-01 1.8e-01 2.3e-01 | gap 5.4e+06, missing 0.0000
+      w5 (8 -> 8): reference rank 0, FINS 2.2e-07 2.4e-02 9.0e-02 9.6e-02 | reference 2.3e-08 4.7e-02 1.0e-01 1.2e-01
+    w5.5 (10 -> 10): reference rank 0, FINS 3.4e-06 2.0e-02 9.4e-02 1.6e-01 | reference 9.2e-06 2.7e-02 5.5e-02 9.5e-02
+== fkdv nsub 64
+[fkdv] seed 0: n 256, dt 0.01, nsub 64, nt 33, K 8; u in [-1.32, 1.95]; relative change over K 1.35; class 37 monomials; 84 pairs (32 s)
+     all (37 -> 37): reference rank 2, FINS 3.6e-17 3.8e-13 6.1e-10 2.2e-08 | reference 4.3e-16 1.9e-15 2.3e-10 2.2e-08 | gap 1.61e+03, missing 0.0000
+      w2 (1 -> 1): reference rank 0, FINS 2.5e-04 | reference 1.0e-04
+    w2.5 (1 -> 1): reference rank 1, FINS 4.4e-29 | reference 1.9e-27 | gap inf, missing 0.0000
+      w3 (2 -> 2): reference rank 0, FINS 1.5e-05 3.0e-02 | reference 1.3e-06 1.9e-01
+      w4 (4 -> 4): reference rank 1, FINS 2.3e-13 3.6e-02 1.2e-01 1.3e-01 | reference 3.3e-18 1.3e-01 1.8e-01 2.3e-01 | gap 1.57e+11, missing 0.0000
+      w5 (8 -> 8): reference rank 0, FINS 1.3e-07 2.4e-02 9.0e-02 9.6e-02 | reference 2.3e-08 4.7e-02 1.0e-01 1.2e-01
+    w5.5 (10 -> 10): reference rank 0, FINS 3.3e-06 2.0e-02 9.4e-02 1.6e-01 | reference 9.2e-06 2.7e-02 5.5e-02 9.5e-02
+== bo nsub 16
+[bo] seed 0: n 256, dt 0.01, nsub 16, nt 33, K 8; u in [-1.03, 2.00]; relative change over K 0.74; class 57 monomials; 84 pairs (14 s)
+     all (57 -> 45): reference rank 3, FINS -6.3e-18 9.0e-18 7.4e-12 3.4e-09 | reference -9.7e-17 9.5e-17 3.5e-16 8.9e-10 | gap 461, missing 0.0000
+      w2 (8 -> 6): reference rank 1, FINS -7.3e-18 1.7e-05 1.4e-02 2.8e-02 | reference -3.3e-17 5.2e-06 1.1e-01 1.1e-01 | gap inf, missing 0.0000
+      w3 (18 -> 14): reference rank 1, FINS -8.6e-18 2.9e-06 9.4e-04 1.5e-03 | reference -2.0e-16 1.3e-07 2.4e-02 2.6e-02 | gap inf, missing -0.0000
+      w4 (28 -> 22): reference rank 1, FINS 4.9e-12 1.6e-08 1.5e-03 2.3e-03 | reference -7.8e-18 3.6e-09 1.7e-02 1.7e-02 | gap 3.22e+03, missing 0.0000
+== bo nsub 64
+[bo] seed 0: n 256, dt 0.01, nsub 64, nt 33, K 8; u in [-1.03, 2.00]; relative change over K 0.74; class 57 monomials; 84 pairs (40 s)
+     all (57 -> 45): reference rank 3, FINS -1.5e-16 -4.3e-17 7.3e-12 3.4e-09 | reference 3.8e-17 2.6e-16 7.1e-16 8.9e-10 | gap 462, missing 0.0000
+      w2 (8 -> 6): reference rank 1, FINS 2.2e-17 1.7e-05 1.4e-02 2.8e-02 | reference -7.4e-17 5.2e-06 1.1e-01 1.1e-01 | gap 7.53e+11, missing 0.0000
+      w3 (18 -> 14): reference rank 1, FINS -2.1e-17 2.9e-06 9.4e-04 1.5e-03 | reference 3.0e-16 1.3e-07 2.4e-02 2.6e-02 | gap inf, missing -0.0000
+      w4 (28 -> 22): reference rank 1, FINS 4.9e-12 1.6e-08 1.5e-03 2.3e-03 | reference -1.7e-17 3.6e-09 1.7e-02 1.7e-02 | gap 3.22e+03, missing 0.0000
+== mkdv nsub 32
+[mkdv] seed 0: n 256, dt 0.002, nsub 32, nt 33, K 8; u in [-1.87, 1.53]; relative change over K 0.87; class 29 monomials; 84 pairs (15 s)
+     all (29 -> 29): reference rank 3, FINS 1.4e-16 2.3e-15 6.2e-11 3.3e-05 | reference -3.3e-13 -5.8e-17 -1.9e-17 3.0e-09 | gap 5.35e+05, missing 0.0000
+      w2 (2 -> 2): reference rank 1, FINS 2.1e-29 9.3e-02 | reference 5.9e-28 2.5e-01 | gap 4.37e+27, missing -0.0000
+      w3 (3 -> 3): reference rank 0, FINS 5.6e-04 1.4e-01 3.1e-01 | reference 6.8e-07 2.4e-01 4.0e-01
+      w4 (5 -> 5): reference rank 1, FINS 1.0e-14 1.7e-01 2.7e-01 3.8e-01 | reference -3.6e-17 1.0e-01 3.8e-01 4.2e-01 | gap 1.69e+13, missing 0.0000
+      w5 (7 -> 7): reference rank 0, FINS 6.9e-05 1.5e-01 2.4e-01 2.9e-01 | reference 6.2e-09 6.4e-02 1.5e-01 3.7e-01
+      w6 (10 -> 10): reference rank 1, FINS 1.3e-11 1.2e-01 2.2e-01 2.6e-01 | reference 3.3e-18 5.0e-02 1.1e-01 2.1e-01 | gap 9.59e+09, missing 0.0000
+== mkdv nsub 128
+[mkdv] seed 0: n 256, dt 0.002, nsub 128, nt 33, K 8; u in [-1.87, 1.53]; relative change over K 0.87; class 29 monomials; 84 pairs (56 s)
+     all (29 -> 29): reference rank 3, FINS -1.2e-16 3.8e-17 4.7e-16 3.3e-05 | reference -3.6e-14 -2.8e-17 -2.0e-17 3.0e-09 | gap 7.07e+10, missing 0.0000
+      w2 (2 -> 2): reference rank 1, FINS -2.1e-22 9.3e-02 | reference 4.2e-22 2.5e-01 | gap inf, missing 0.0000
+      w3 (3 -> 3): reference rank 0, FINS 5.6e-04 1.4e-01 3.1e-01 | reference 6.8e-07 2.4e-01 4.0e-01
+      w4 (5 -> 5): reference rank 1, FINS 1.2e-16 1.7e-01 2.7e-01 3.8e-01 | reference -1.4e-17 1.0e-01 3.8e-01 4.2e-01 | gap 1.47e+15, missing 0.0000
+      w5 (7 -> 7): reference rank 0, FINS 6.9e-05 1.5e-01 2.4e-01 2.9e-01 | reference 6.2e-09 6.4e-02 1.5e-01 3.7e-01
+      w6 (10 -> 10): reference rank 1, FINS 3.5e-17 1.2e-01 2.2e-01 2.6e-01 | reference -1.1e-17 5.0e-02 1.1e-01 2.1e-01 | gap 3.54e+15, missing 0.0000
+
+[exited with code 0]

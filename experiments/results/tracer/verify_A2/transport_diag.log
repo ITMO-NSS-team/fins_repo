@@ -1,0 +1,11 @@
+finite-rotation check of Q at t0 (rel err q, c): (1.7587911058878847e-05, 8.221652584104313e-08)
+seed0_beta0_n128_L16.0_dealiasTrue {'rotation': '8.7419e-03', 'S': '8.4240e-03', 'heat boost': '9.0086e-02'}
+seed0_beta0_n128_L16.0_dealiasFalse {'rotation': '8.7419e-03', 'S': '8.4240e-03', 'heat boost': '9.0086e-02'}
+seed0_beta0_n96_L16.0_dealiasTrue {'rotation': '8.7419e-03', 'S': '8.4240e-03', 'heat boost': '9.0086e-02'}
+seed0_beta0_n128_L24.0_dealiasTrue {'rotation': '1.7333e-03', 'S': '3.4798e-03', 'heat boost': '9.0340e-02'}
+seed0_beta0_n128_L32.0_dealiasTrue {'rotation': '5.4951e-04', 'S': '1.9294e-03', 'heat boost': '9.0355e-02'}
+seed1_beta0_n128_L16.0_dealiasTrue {'rotation': '3.9047e-03', 'S': '1.2135e-02', 'heat boost': '5.5600e-02'}
+seed1_beta0_n128_L16.0_dealiasFalse {'rotation': '3.9047e-03', 'S': '1.2135e-02', 'heat boost': '5.5600e-02'}
+seed1_beta0_n96_L16.0_dealiasTrue {'rotation': '3.9047e-03', 'S': '1.2135e-02', 'heat boost': '5.5600e-02'}
+seed1_beta0_n128_L24.0_dealiasTrue {'rotation': '7.6232e-04', 'S': '5.5723e-03', 'heat boost': '5.6708e-02'}
+seed1_beta0_n128_L32.0_dealiasTrue {'rotation': '2.4063e-04', 'S': '3.1738e-03', 'heat boost': '5.7070e-02'}

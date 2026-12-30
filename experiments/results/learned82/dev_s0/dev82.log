@@ -1,0 +1,55 @@
+[bo s0] stepper: modes 64, width 64, layers 4, 1073793 parameters, float32 on cpu; budget 1000, batch 32, roll 4; data (512, 33, 256)
+  step 1000: loss 2.162e-05; held-out error over increment, steps 1..4: 4.40e-03 4.33e-03 4.35e-03 4.38e-03 (310 s)
+saved /home/claude/work/runsA/dev82/learned82/stepper_bo_s0_b1000_m64_w64_r4.pt (310 s)
+[bo s0 b1000] held-out error over increment, steps 1..8: 4.7e-03 4.6e-03 4.6e-03 4.6e-03 4.6e-03 4.6e-03 4.6e-03 4.6e-03 (123 s)
+     all (57 -> 45): learned 4.4e-06 8.9e-06 1.2e-05 | exact -1.1e-16 6.4e-17 5.4e-16 | eta 1.1e-01, Weyl gap 1.1e-02 | missing learned 1.0029, exact 0.0000
+      w4 (28 -> 22): learned 2.9e-05 3.6e-05 4.4e-03 | exact -7.3e-17 1.9e-07 4.2e-03 | eta 9.4e-02, Weyl gap 3.9e-02 | missing learned 0.0022, exact -0.0000
+[bo s0] stepper: modes 64, width 64, layers 4, 1073793 parameters, float32 on cpu; budget 4000, batch 32, roll 4; data (512, 33, 256)
+  step 1000: loss 1.354e-05; held-out error over increment, steps 1..4: 3.56e-03 3.52e-03 3.50e-03 3.50e-03 (305 s)
+  step 2000: loss 2.788e-06; held-out error over increment, steps 1..4: 1.98e-03 1.93e-03 1.91e-03 1.90e-03 (595 s)
+  step 3000: loss 3.145e-06; held-out error over increment, steps 1..4: 1.40e-03 1.36e-03 1.35e-03 1.34e-03 (886 s)
+  step 4000: loss 8.348e-07; held-out error over increment, steps 1..4: 1.13e-03 1.09e-03 1.07e-03 1.06e-03 (1183 s)
+saved /home/claude/work/runsA/dev82/learned82/stepper_bo_s0_b4000_m64_w64_r4.pt (1183 s)
+[bo s0 b4000] held-out error over increment, steps 1..8: 9.5e-04 9.3e-04 9.2e-04 9.1e-04 9.0e-04 8.9e-04 8.9e-04 8.9e-04 (122 s)
+     all (57 -> 45): learned 3.7e-07 6.4e-07 1.4e-06 | exact -1.1e-16 6.4e-17 5.4e-16 | eta 9.8e-02, Weyl gap 1.1e-02 | missing learned 0.9999, exact 0.0000
+      w4 (28 -> 22): learned 5.3e-06 6.4e-06 4.3e-03 | exact -7.3e-17 1.9e-07 4.2e-03 | eta 8.3e-02, Weyl gap 3.7e-02 | missing learned 0.0003, exact -0.0000
+[fkdv s0] stepper: modes 64, width 64, layers 4, 1073793 parameters, float32 on cpu; budget 1000, batch 32, roll 4; data (512, 33, 256)
+  step 1000: loss 1.063e-05; held-out error over increment, steps 1..4: 2.96e-03 2.68e-03 2.63e-03 2.64e-03 (300 s)
+saved /home/claude/work/runsA/dev82/learned82/stepper_fkdv_s0_b1000_m64_w64_r4.pt (300 s)
+[fkdv s0 b1000] held-out error over increment, steps 1..8: 3.1e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.1e-03 3.1e-03 3.2e-03 (89 s)
+     all (37 -> 37): learned 5.4e-07 3.5e-06 5.8e-06 | exact 2.7e-17 5.8e-17 2.4e-08 | eta 8.5e-02, Weyl gap 6.2e-03 | missing learned 0.0661, exact 0.0000
+      w4 (4 -> 4): learned 8.5e-06 3.6e-02 1.5e-01 | exact -3.0e-17 3.6e-02 1.5e-01 | eta 3.0e-02, Weyl gap 2.9e-03 | missing learned 0.0000, exact 0.0000
+    w5.5 (10 -> 10): learned 8.8e-04 1.7e-02 1.6e-01 | exact 6.9e-04 1.7e-02 1.6e-01 | eta 1.4e-02, Weyl gap 3.4e-03
+[fkdv s0] stepper: modes 64, width 64, layers 4, 1073793 parameters, float32 on cpu; budget 4000, batch 32, roll 4; data (512, 33, 256)
+  step 1000: loss 1.007e-05; held-out error over increment, steps 1..4: 2.80e-03 2.73e-03 2.75e-03 2.83e-03 (295 s)
+  step 2000: loss 1.803e-06; held-out error over increment, steps 1..4: 1.34e-03 1.24e-03 1.20e-03 1.20e-03 (582 s)
+  step 3000: loss 2.010e-06; held-out error over increment, steps 1..4: 1.18e-03 1.11e-03 1.09e-03 1.10e-03 (864 s)
+  step 4000: loss 9.099e-07; held-out error over increment, steps 1..4: 9.76e-04 8.80e-04 8.36e-04 8.20e-04 (1155 s)
+saved /home/claude/work/runsA/dev82/learned82/stepper_fkdv_s0_b4000_m64_w64_r4.pt (1155 s)
+[fkdv s0 b4000] held-out error over increment, steps 1..8: 1.0e-03 9.8e-04 9.6e-04 9.5e-04 9.5e-04 9.5e-04 9.5e-04 9.5e-04 (91 s)
+     all (37 -> 37): learned 6.9e-08 5.2e-07 1.1e-06 | exact 2.7e-17 5.8e-17 2.4e-08 | eta 4.8e-02, Weyl gap 4.4e-03 | missing learned 0.0379, exact 0.0000
+      w4 (4 -> 4): learned 1.4e-06 3.6e-02 1.5e-01 | exact -3.0e-17 3.6e-02 1.5e-01 | eta 2.6e-02, Weyl gap 1.2e-03 | missing learned 0.0000, exact 0.0000
+    w5.5 (10 -> 10): learned 7.3e-04 1.7e-02 1.6e-01 | exact 6.9e-04 1.7e-02 1.6e-01 | eta 8.5e-03, Weyl gap 8.0e-04
+[bob s0] stepper: modes 64, width 64, layers 4, 1073793 parameters, float32 on cpu; budget 4000, batch 32, roll 4; data (512, 33, 256)
+  step 1000: loss 2.123e-05; held-out error over increment, steps 1..4: 4.02e-03 3.92e-03 3.86e-03 3.82e-03 (288 s)
+  step 2000: loss 4.704e-06; held-out error over increment, steps 1..4: 2.22e-03 2.14e-03 2.09e-03 2.04e-03 (575 s)
+  step 3000: loss 3.664e-06; held-out error over increment, steps 1..4: 1.45e-03 1.38e-03 1.35e-03 1.32e-03 (864 s)
+  step 4000: loss 7.771e-07; held-out error over increment, steps 1..4: 1.09e-03 1.02e-03 9.91e-04 9.66e-04 (1149 s)
+saved /home/claude/work/runsA/dev82/learned82/stepper_bob_s0_b4000_m64_w64_r4.pt (1150 s)
+[bob s0 b4000] held-out error over increment, steps 1..8: 1.0e-03 1.0e-03 9.9e-04 9.7e-04 9.5e-04 9.4e-04 9.2e-04 9.1e-04 (120 s)
+     all (57 -> 45): learned 3.3e-07 9.3e-07 4.0e-06 | exact 4.5e-17 5.9e-17 1.6e-08 | eta 1.1e-01, Weyl gap 8.0e-03 | missing learned 0.0135, exact -0.0000
+      w4 (28 -> 22): learned 5.3e-06 8.7e-06 5.8e-03 | exact 2.5e-09 1.9e-06 5.4e-03 | eta 9.5e-02, Weyl gap 2.4e-02
+   bo s0 b  1000: one-step 4.7e-03; u_x floor 6.6e-06; w4: learned 2.9e-05 (rho 4.4), eta 9.4e-02, exact -7.3e-17; certified lower sqrt -8.9e-02, upper 9.9e-03; missing 0.0022, class 1.0029
+   bo s0 b  4000: one-step 9.5e-04; u_x floor 5.2e-07; w4: learned 5.3e-06 (rho 10.2), eta 8.3e-02, exact -7.3e-17; certified lower sqrt -8.1e-02, upper 7.4e-03; missing 0.0003, class 0.9999
+ fkdv s0 b  1000: one-step 3.1e-03; u_x floor 1.2e-06; w5.5: learned 8.8e-04 (rho 745.7), eta 1.4e-02, exact 6.9e-04; certified lower sqrt +1.5e-02, upper 1.9e-03; missing None, class 0.0661
+ fkdv s0 b  4000: one-step 1.0e-03; u_x floor 1.3e-07; w5.5: learned 7.3e-04 (rho 5640.6), eta 8.5e-03, exact 6.9e-04; certified lower sqrt +1.9e-02, upper 1.3e-03; missing None, class 0.0379
+  bob s0 b  4000: one-step 1.0e-03; u_x floor 5.8e-07; w4: learned 5.3e-06 (rho 9.2), eta 9.5e-02, exact 2.5e-09; certified lower sqrt -9.3e-02, upper 9.6e-03; missing None, class 0.0135
+Weyl's bound holds at 40/40 levels
+L0: MET (40/40) -- Weyl's bound at every level of every run
+L1: NOT MET ({'bo': 1, 'fkdv': 1, 'bob': 0}) -- the u_x floor at budget 4000 is below a quarter of its value at 1000
+L2: MET (1) -- bo, budget 4000: the lowest at w4 is K4, missing < 0.05
+L3: MET (1) -- fkdv, budget 4000, w5.5: rho >= 100.0, learned / exact in (0.8, 1.5), certified lower bound > 0
+L4: NOT MET ({'bo': 2, 'bob': 0}) -- bo and bob, w4: rho < 100.0 at every budget (bob: the breaking is below the stepper's floor)
+L5: MET ({'bo': 1, 'fkdv': 1}) -- from budget 1000 to 4000, w*'s learned quotient falls to <= 0.5 for bo and stays above for fkdv
+
+[exited with code 0]

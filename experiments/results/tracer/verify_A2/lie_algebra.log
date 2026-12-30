@@ -1,0 +1,113 @@
+[exact kappa=0.05] dim=15 proj_rank=12 projectable=15 decay_dim=7 proj_decay_rank=7
+    xi=1*1
+    xi=1*x; eta=1*y; tau=2*t
+    xi=1*y; eta=-1*x
+    xi=1*t; phi=-1*y
+    xi=1*y*t; eta=-1*x*t; phi=-1/2*x*x+-1/2*y*y
+    xi=1*t*t; phi=-2*y*t
+    eta=1*1
+    eta=1*t; phi=1*x
+    eta=1*t*t; phi=2*x*t
+    tau=1*1
+    phi=1*1
+    phi=1*t
+    phi=1*t*t
+    chi=1*1
+    chi=1*C
+   named exact: ['d_x', 'd_y', 'd_t', 'rot = x d_y - y d_x', 'S = x d_x + y d_y + 2t d_t', 'd_c', 'c d_c', 't d_x - y d_psi', 't d_y + x d_psi', 't^2 d_x - 2ty d_psi', 't^2 d_y + 2tx d_psi', 't rot + (x^2+y^2)/2 d_psi', 'd_psi', 't d_psi', 't^2 d_psi']
+[exact kappa=0.05 beta=0.5] dim=10 proj_rank=7 projectable=10 decay_dim=5 proj_decay_rank=5
+    xi=1*1
+    xi=1*t; phi=-1*y
+    xi=1*t*t; phi=-2*y*t
+    eta=1*1
+    tau=1*1
+    phi=1*1
+    phi=1*t
+    phi=1*t*t
+    chi=1*1
+    chi=1*C
+   named exact: ['d_x', 'd_y', 'd_t', 'd_c', 'c d_c', 't d_x - y d_psi', 't^2 d_x - 2ty d_psi', 'd_psi', 't d_psi', 't^2 d_psi']
+[seed 42 rounded3] params=aq=-1, bq=-1, ac=-1, bc=-1, kx=0.05, ky=0.05, be=0
+    dim=15 proj_rank=12 projectable=15 decay_dim=7 proj_decay_rank=7
+[seed 42 unrounded] params=aq=-1.00000052, bq=-1.000006537, ac=-0.9999998535, bc=-0.9999998093, kx=0.04999998238, ky=0.04999998318, be=0
+    dim=8 proj_rank=5 projectable=8 decay_dim=5 proj_decay_rank=5
+     basis: xi=1*1
+     basis: xi=1*x; eta=1*y; tau=2*t
+     basis: eta=1*1
+     basis: tau=1*1
+     basis: phi=1*1
+     basis: phi=1*t
+     basis: phi=1*t*t
+     basis: chi=1*C
+     d_x                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_y                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_t                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     rot = x d_y - y d_x          broken  max|coef| q-eq=6.017e-06 c-eq=4.419e-08
+     S = x d_x + y d_y + 2t d_t   EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_c                          broken  max|coef| q-eq=0.000e+00 c-eq=4.419e-08
+     c d_c                        EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t d_x - y d_psi              broken  max|coef| q-eq=5.199e-07 c-eq=1.465e-07
+     t d_y + x d_psi              broken  max|coef| q-eq=6.537e-06 c-eq=1.907e-07
+     t^2 d_x - 2ty d_psi          broken  max|coef| q-eq=1.040e-06 c-eq=2.931e-07
+     t^2 d_y + 2tx d_psi          broken  max|coef| q-eq=1.307e-05 c-eq=3.815e-07
+     t rot + (x^2+y^2)/2 d_psi    broken  max|coef| q-eq=1.203e-05 c-eq=1.907e-07
+     t rot - (x^2+y^2)/2 d_psi    broken  max|coef| q-eq=2.000e+00 c-eq=2.000e+00
+     d_psi                        EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t d_psi                      EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t^2 d_psi                    EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+[seed 47 rounded3] params=aq=-1, bq=-1, ac=-1, bc=-1, kx=0.05, ky=0.05, be=0
+    dim=15 proj_rank=12 projectable=15 decay_dim=7 proj_decay_rank=7
+[seed 47 unrounded] params=aq=-0.9999959325, bq=-0.9999972343, ac=-0.9999999687, bc=-0.9999999636, kx=0.04999999, ky=0.0499999806, be=0
+    dim=8 proj_rank=5 projectable=8 decay_dim=5 proj_decay_rank=5
+     basis: xi=1*1
+     basis: xi=1*x; eta=1*y; tau=2*t
+     basis: eta=1*1
+     basis: tau=1*1
+     basis: phi=1*1
+     basis: phi=1*t
+     basis: phi=1*t*t
+     basis: chi=1*C
+     d_x                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_y                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_t                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     rot = x d_y - y d_x          broken  max|coef| q-eq=1.302e-06 c-eq=1.880e-08
+     S = x d_x + y d_y + 2t d_t   EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_c                          broken  max|coef| q-eq=0.000e+00 c-eq=5.130e-09
+     c d_c                        EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t d_x - y d_psi              broken  max|coef| q-eq=4.067e-06 c-eq=3.129e-08
+     t d_y + x d_psi              broken  max|coef| q-eq=2.766e-06 c-eq=3.642e-08
+     t^2 d_x - 2ty d_psi          broken  max|coef| q-eq=8.135e-06 c-eq=6.258e-08
+     t^2 d_y + 2tx d_psi          broken  max|coef| q-eq=5.531e-06 c-eq=7.284e-08
+     t rot + (x^2+y^2)/2 d_psi    broken  max|coef| q-eq=4.067e-06 c-eq=3.642e-08
+     t rot - (x^2+y^2)/2 d_psi    broken  max|coef| q-eq=2.000e+00 c-eq=2.000e+00
+     d_psi                        EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t d_psi                      EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t^2 d_psi                    EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+[seed 51 rounded3] params=aq=-1, bq=-1, ac=-1, bc=-1, kx=0.05, ky=0.05, be=0
+    dim=15 proj_rank=12 projectable=15 decay_dim=7 proj_decay_rank=7
+[seed 51 unrounded] params=aq=-0.9999968368, bq=-0.9999956809, ac=-0.9999997672, bc=-0.9999998035, kx=0.04999997484, ky=0.04999998093, be=0
+    dim=8 proj_rank=5 projectable=8 decay_dim=5 proj_decay_rank=5
+     basis: xi=1*1
+     basis: xi=1*x; eta=1*y; tau=2*t
+     basis: eta=1*1
+     basis: tau=1*1
+     basis: phi=1*1
+     basis: phi=1*t
+     basis: phi=1*t*t
+     basis: chi=1*C
+     d_x                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_y                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_t                          EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     rot = x d_y - y d_x          broken  max|coef| q-eq=1.156e-06 c-eq=3.637e-08
+     S = x d_x + y d_y + 2t d_t   EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     d_c                          broken  max|coef| q-eq=0.000e+00 c-eq=3.637e-08
+     c d_c                        EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t d_x - y d_psi              broken  max|coef| q-eq=3.163e-06 c-eq=2.328e-07
+     t d_y + x d_psi              broken  max|coef| q-eq=4.319e-06 c-eq=1.965e-07
+     t^2 d_x - 2ty d_psi          broken  max|coef| q-eq=6.326e-06 c-eq=4.657e-07
+     t^2 d_y + 2tx d_psi          broken  max|coef| q-eq=8.638e-06 c-eq=3.929e-07
+     t rot + (x^2+y^2)/2 d_psi    broken  max|coef| q-eq=4.319e-06 c-eq=2.328e-07
+     t rot - (x^2+y^2)/2 d_psi    broken  max|coef| q-eq=2.000e+00 c-eq=2.000e+00
+     d_psi                        EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t d_psi                      EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00
+     t^2 d_psi                    EXACT   max|coef| q-eq=0.000e+00 c-eq=0.000e+00

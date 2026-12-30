@@ -1,0 +1,35 @@
+[beta] determining system 1905 x 105 (5 s; null space 0 s): dimension 10; projectable 10 (projection onto (x, y, t, c) of rank 7), vertical 3, decaying-compatible 5 (projection of rank 5)
+  smallest singular values (rows normalised): 0.0e+00 4.5e-19 3.0e-18 8.1e-18 1.1e-17 1.5e-17 1.7e-17 4.6e-17 7.9e-17 1.1e-16 4.2e-02 5.5e-02 5.5e-02 5.5e-02 5.7e-02 7.1e-02 7.4e-02 8.0e-02 8.5e-02 8.5e-02 8.5e-02 8.6e-02 8.6e-02 8.6e-02
+  basis (reduced echelon form):
+    d_x
+    t d_x - y d_psi
+    t**2 d_x - 2*t*y d_psi
+    d_y
+    d_t
+    d_psi
+    t d_psi
+    t**2 d_psi
+    d_c
+    c d_c
+  projectable basis:
+    d_x
+    t d_x - y d_psi
+    t**2 d_x - 2*t*y d_psi
+    d_y
+    d_t
+    d_psi
+    t d_psi
+    t**2 d_psi
+    d_c
+    c d_c
+  vertical basis:
+    d_psi
+    t d_psi
+    t**2 d_psi
+  decaying-compatible basis:
+    d_x
+    d_y
+    d_t
+    d_c
+    c d_c
+  named fields in the algebra: d_x: yes, d_y: yes, d_t: yes, rotation: no, S: no, D1 = t d_t - psi d_psi: no, D2 = x d_x + y d_y + 2 psi d_psi: no, boost_x = t d_x - y d_psi: yes, boost_y = t d_y + x d_psi: no, accel_x = t^2 d_x - 2 t y d_psi: yes, accel_y = t^2 d_y + 2 t x d_psi: no, frame = t rotation + (x^2 + y^2)/2 d_psi: no, frame' = t rotation - (x^2 + y^2)/2 d_psi: no, d_psi: yes, t d_psi: yes, t^2 d_psi: yes, d_c: yes, c d_c: yes, c^2 d_c: no

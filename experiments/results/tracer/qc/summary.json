@@ -1,0 +1,422 @@
+[
+ {
+  "seed": 42,
+  "q": "-1 adv_x -1.00001 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 6.707993718234102e-05,
+  "c_resid": 1.3749555011045203e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04604 Lap^1(c^1)",
+  "crot_resid": 0.6676449093032099,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.667509496441329,
+  "gate_ref": false
+ },
+ {
+  "seed": 43,
+  "q": "-1 adv_x -1 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 1.589596598505956e-05,
+  "c_resid": 1.2482891693228658e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04626 Lap^1(c^1)",
+  "crot_resid": 0.6850492657385597,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.68402521639715,
+  "gate_ref": false
+ },
+ {
+  "seed": 44,
+  "q": "-1 adv_x -1 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 3.120123004524644e-05,
+  "c_resid": 1.4055977317652058e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.0441 Lap^1(c^1)",
+  "crot_resid": 0.6496011743368074,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6495606480554321,
+  "gate_ref": false
+ },
+ {
+  "seed": 45,
+  "q": "-0.999996 adv_x -0.999997 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 9.671925275038519e-05,
+  "c_resid": 1.3515756692757103e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04685 Lap^1(c^1)",
+  "crot_resid": 0.6862131703015902,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6495738257369693,
+  "gate_ref": false
+ },
+ {
+  "seed": 46,
+  "q": "-0.999996 adv_x -0.999997 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 4.2650184117497635e-05,
+  "c_resid": 1.5476377579649252e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04546 Lap^1(c^1)",
+  "crot_resid": 0.6531049056064995,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6530504032121578,
+  "gate_ref": false
+ },
+ {
+  "seed": 47,
+  "q": "-0.999996 adv_x -0.999997 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 8.338416183618342e-05,
+  "c_resid": 1.2376600586130502e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04877 Lap^1(c^1)",
+  "crot_resid": 0.6285474428902886,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6263610055561092,
+  "gate_ref": false
+ },
+ {
+  "seed": 48,
+  "q": "-0.999999 adv_x -1 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 4.337841632999038e-05,
+  "c_resid": 1.3870897364926908e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04217 Lap^1(c^1)",
+  "crot_resid": 0.7266632250153481,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6811243896812591,
+  "gate_ref": false
+ },
+ {
+  "seed": 49,
+  "q": "-0.999993 adv_x -1 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 7.78017433124541e-05,
+  "c_resid": 1.525199380212415e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04103 Lap^1(c^1)",
+  "crot_resid": 0.6740495439427667,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6603769429711837,
+  "gate_ref": false
+ },
+ {
+  "seed": 50,
+  "q": "-0.999997 adv_x -0.999999 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 4.337121816895557e-05,
+  "c_resid": 1.3233401136910106e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04734 Lap^1(c^1)",
+  "crot_resid": 0.6515717729138615,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6456244733015898,
+  "gate_ref": false
+ },
+ {
+  "seed": 51,
+  "q": "-0.999997 adv_x -0.999996 adv_y",
+  "c": "+0.05 dy^2(c^1) +0.05 dx^2(c^1) -1 adv_x -1 adv_y",
+  "q_resid": 4.830393792153766e-05,
+  "c_resid": 1.454808499317928e-06,
+  "gate_qc": true,
+  "fit_count": 12,
+  "fit_obs": 5,
+  "fit_obs_names": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "c d_c"
+  ],
+  "dim": 15,
+  "proj": 12,
+  "decay": 7,
+  "proj_ok": true,
+  "decay_ok": true,
+  "crot": "+0.04461 Lap^1(c^1)",
+  "crot_resid": 0.670094894929432,
+  "crot_alg": {
+   "dim": 14,
+   "observed_in": 6,
+   "S_in": true,
+   "outside_obs7": 7,
+   "in_H": 7,
+   "contains": {
+    "d_x": true,
+    "d_y": true,
+    "d_t": true,
+    "rotation": true,
+    "d_c": true,
+    "c_dc": true
+   }
+  },
+  "gate_rot": false,
+  "ref_resid": 0.6683787601033133,
+  "gate_ref": false
+ }
+]

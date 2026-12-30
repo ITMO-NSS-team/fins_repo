@@ -1,0 +1,7520 @@
+{
+ "cells": {
+  "kdv_0": {
+   "pde": "kdv",
+   "noise": 0.0,
+   "k_true": 7,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     7,
+     7,
+     7
+    ],
+    "right": 3,
+    "missing": [
+     5.284661597215745e-14,
+     8.881784197001252e-16,
+     1.9984014443252818e-14
+    ],
+    "laws": 7.0,
+    "laws_values": 7.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "cos_off": 1.1401379859028512e-10
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.0000122226911525,
+    "cos_off": 0.0003722540191870423,
+    "unconverged": 1,
+    "trainings": 3,
+    "minutes": 6.60951855580012
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 6.957061103114139,
+    "cos_off": 0.007253694782695726,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.081050900618235
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.000000066481064,
+    "cos_off": 3.0666758958250705e-05,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.265586213270823
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 5.0128350110732125,
+    "cos_off": 6.860748459362585e-05,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.424998927116394
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 6.0957770459948435,
+    "cos_off": 0.016257855998108188,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 0.6151354948679606
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     8,
+     8,
+     8
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 4.0,
+    "laws_values": 4.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     },
+     "103": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 5.0
+     },
+     "104": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     }
+    },
+    "missing": 1.4656428145485805,
+    "cos_off": 0.0023428388280287995,
+    "unconverged": 8,
+    "trainings": 27,
+    "minutes": 16.99297689596812
+   },
+   "comet-long": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 4.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 2.639047213337715,
+    "cos_off": 0.0018144221385274634,
+    "unconverged": 1,
+    "trainings": 9,
+    "minutes": 151.92267941236497
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 4.0,
+    "laws_values": 4.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     }
+    },
+    "missing": 2.035507458609982,
+    "cos_off": 0.0021850678707278698,
+    "unconverged": 9,
+    "trainings": 9,
+    "minutes": 18.910529800256093
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     8,
+     8,
+     8
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 3.0
+     },
+     "103": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 3.0346894313393062,
+    "cos_off": 0.0049044702502955015,
+    "unconverged": 0,
+    "trainings": 27,
+    "minutes": 14.159327216943105
+   },
+   "finde-long": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 3.402593089434357,
+    "cos_off": 0.001978460360471918,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 97.35976653496424
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 3.0622134209241665,
+    "cos_off": 0.003513359272146758,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 15.65233252843221
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     3,
+     3,
+     3
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4
+    ],
+    "by_seed": {
+     "102": {
+      "count": 3,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 3,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 3.0
+     },
+     "104": {
+      "count": 3,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 4.000605379002975,
+    "cos_off": 0.00012718650404168626,
+    "unconverged": 9,
+    "trainings": 12,
+    "minutes": 2.236395212014516
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 6.945259650528607,
+    "cos_off": 0.0015986365298892467,
+    "unconverged": 7,
+    "trainings": 8,
+    "minutes": 2.3265607992808026
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     3
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4
+    ],
+    "by_seed": {
+     "102": {
+      "count": 3,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 4.995417523487807,
+    "cos_off": 0.00015190518732905773,
+    "unconverged": 3,
+    "trainings": 4,
+    "minutes": 2.277642548084259
+   }
+  },
+  "kdv_0.001": {
+   "pde": "kdv",
+   "noise": 0.001,
+   "k_true": 7,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     8,
+     7,
+     8
+    ],
+    "right": 1,
+    "missing": [
+     0.030993818723335842,
+     0.0011153940849002453,
+     0.005681560132275276
+    ],
+    "laws": 7.0,
+    "laws_values": 6.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "cos_off": 0.00023960396044424715
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.000004664771625,
+    "cos_off": 0.00035182510752413256,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.338474710782369
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.0000000561154465,
+    "cos_off": 3.200948601272407e-05,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.2424624840418497
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     8,
+     8,
+     8
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 4.0,
+    "laws_values": 4.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     },
+     "103": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 5.0
+     },
+     "104": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     }
+    },
+    "missing": 1.317489663983284,
+    "cos_off": 0.003085191856396329,
+    "unconverged": 3,
+    "trainings": 27,
+    "minutes": 17.411149410406747
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     8,
+     8,
+     8
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 3.0
+     },
+     "103": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 3.0
+     },
+     "104": {
+      "count": 8,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 3.0321203268730197,
+    "cos_off": 0.006057187507138823,
+    "unconverged": 0,
+    "trainings": 27,
+    "minutes": 14.353121356169384
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     1
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4
+    ],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [
+       4
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 1,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 5.000037776470423,
+    "cos_off": 0.0010133999940285467,
+    "unconverged": 1,
+    "trainings": 8,
+    "minutes": 1.8974522034327188
+   }
+  },
+  "kdv_0.01": {
+   "pde": "kdv",
+   "noise": 0.01,
+   "k_true": 7,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     6,
+     7,
+     6
+    ],
+    "right": 1,
+    "missing": [
+     1.0837916165491959,
+     1.1063791230180948,
+     2.003076906787188
+    ],
+    "laws": 5.0,
+    "laws_values": 5.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "cos_off": 0.0003073261205548889
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.00015198929561,
+    "cos_off": 0.003605643428922682,
+    "unconverged": 1,
+    "trainings": 3,
+    "minutes": 6.256211225191752
+   },
+   "conservnet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.002883953312352,
+    "cos_off": 0.004880004088054411,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 6.607082112630208
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 6.955451096907439,
+    "cos_off": 0.0071685839391218975,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 7.1341211239496864
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.00000063300108,
+    "cos_off": 0.00045666097320340844,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.3086015065511067
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 4.700156001764611,
+    "cos_off": 0.00021341888806711596,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.3987635890642802
+   },
+   "concernet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       2
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 6.000000910848126,
+    "cos_off": 0.0004819525061444755,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.280139962832133
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 6.047565289226471,
+    "cos_off": 0.014313753107529425,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 0.6111360033353169
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     8,
+     8,
+     8
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 4.0,
+    "laws_values": 4.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 3.0
+     },
+     "103": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     },
+     "104": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     }
+    },
+    "missing": 1.8460308283330256,
+    "cos_off": 0.00805298184315719,
+    "unconverged": 0,
+    "trainings": 27,
+    "minutes": 17.092495532830558
+   },
+   "comet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 4.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     }
+    },
+    "missing": 1.9639235603889809,
+    "cos_off": 0.004657386212202052,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 19.42330436706543
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 4.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "laws_n": 4.0
+     }
+    },
+    "missing": 1.9037386022541836,
+    "cos_off": 0.003098551025211554,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 18.84623562892278
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     8,
+     8,
+     8
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 8,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 2.990856740840878,
+    "cos_off": 0.006852732597939299,
+    "unconverged": 0,
+    "trainings": 27,
+    "minutes": 14.206511700153351
+   },
+   "finde-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 3.35281951826145,
+    "cos_off": 0.007023561353432165,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 15.712660992145539
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     8
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4,
+     6
+    ],
+    "by_seed": {
+     "102": {
+      "count": 8,
+      "laws": [
+       2,
+       4,
+       6
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 2.978172300962464,
+    "cos_off": 0.008798229841485285,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 15.45255005757014
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     0,
+     0,
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 7.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.2171189665794373
+   },
+   "deflation-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 7.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.2370118101437886
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 7.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.43866421381632487
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     3
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     2,
+     4
+    ],
+    "by_seed": {
+     "102": {
+      "count": 3,
+      "laws": [
+       2,
+       4
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 4.857955439364433,
+    "cos_off": 0.00012575868378829035,
+    "unconverged": 3,
+    "trainings": 4,
+    "minutes": 2.3275140722592673
+   }
+  },
+  "bo_0": {
+   "pde": "bo",
+   "noise": 0.0,
+   "k_true": 4,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "right": 3,
+    "missing": [
+     2.615685446016869e-13,
+     7.105427357601002e-15,
+     2.169375790117556e-13
+    ],
+    "laws": 4.0,
+    "laws_values": 4.0,
+    "law_ranks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "cos_off": 2.4360137999790697e-12
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.000003528001452,
+    "cos_off": 0.00020382545627723922,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.646681714057922
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 3.9757507211530503,
+    "cos_off": 0.0054316076470521625,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.09791111946106
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.000000051165695,
+    "cos_off": 3.7265273308763686e-05,
+    "unconverged": 3,
+    "trainings": 3,
+    "minutes": 1.4048366785049438
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 2.008069373050117,
+    "cos_off": 5.938371477382034e-05,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 1.4472253839174907
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 3.056918807614505,
+    "cos_off": 0.024499674832434468,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.6398282368977865
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     5,
+     5,
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     1,
+     2,
+     3
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.15293591078719104,
+    "cos_off": 0.004069291402797883,
+    "unconverged": 0,
+    "trainings": 18,
+    "minutes": 10.992208234469096
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     1,
+     2,
+     3
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 0.11970743372006387,
+    "cos_off": 0.0036925360360544014,
+    "unconverged": 0,
+    "trainings": 6,
+    "minutes": 11.994601015249888
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     5,
+     5,
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.44215806103786015,
+    "cos_off": 0.0047415821418709155,
+    "unconverged": 0,
+    "trainings": 18,
+    "minutes": 8.27070079644521
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.33920100527170693,
+    "cos_off": 0.003601894704193697,
+    "unconverged": 0,
+    "trainings": 6,
+    "minutes": 8.987373713652293
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     3,
+     3
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 1,
+    "right_fire": 1,
+    "right_seeds": [
+     102
+    ],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 3,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 3,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 1.0114131006686373,
+    "cos_off": 0.00020578819681893416,
+    "unconverged": 8,
+    "trainings": 13,
+    "minutes": 2.2628347198168437
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 2.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 3.9591947607546194,
+    "cos_off": 0.001066388064823428,
+    "unconverged": 2,
+    "trainings": 5,
+    "minutes": 1.4902869542439778
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     3
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 3,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 1.0465655146497594,
+    "cos_off": 9.31585165535891e-05,
+    "unconverged": 2,
+    "trainings": 4,
+    "minutes": 2.300669813156128
+   }
+  },
+  "bo_0.001": {
+   "pde": "bo",
+   "noise": 0.001,
+   "k_true": 4,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "right": 3,
+    "missing": [
+     0.00702801968340605,
+     0.001301199364627914,
+     0.002122768693079813
+    ],
+    "laws": 4.0,
+    "laws_values": 4.0,
+    "law_ranks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "cos_off": 2.1084764186444366e-05
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.00000476431142,
+    "cos_off": 0.00019583272250127707,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.542607426643372
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.0000000429767977,
+    "cos_off": 3.307132977907714e-05,
+    "unconverged": 1,
+    "trainings": 3,
+    "minutes": 1.3914654533068338
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     5,
+     5,
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     1,
+     2,
+     3
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.1489230543453932,
+    "cos_off": 0.003961892976283157,
+    "unconverged": 2,
+    "trainings": 18,
+    "minutes": 10.902198600769044
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     5,
+     5,
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.5747815279648312,
+    "cos_off": 0.0030034388983823687,
+    "unconverged": 0,
+    "trainings": 18,
+    "minutes": 8.206919916470845
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 2.000008760156149,
+    "cos_off": 0.00045725830915023985,
+    "unconverged": 3,
+    "trainings": 9,
+    "minutes": 1.8942898114522297
+   }
+  },
+  "bo_0.01": {
+   "pde": "bo",
+   "noise": 0.01,
+   "k_true": 4,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "right": 3,
+    "missing": [
+     0.06634298452450516,
+     0.4445028097576831,
+     0.05031557137939857
+    ],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "law_ranks": [
+     1,
+     2,
+     3
+    ],
+    "cos_off": 0.00021071562266130556
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.0000023005100784,
+    "cos_off": 0.00020902125985714106,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.400320835908254
+   },
+   "conservnet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.0000007755571048,
+    "cos_off": 0.000250743833075784,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 7.261505393187205
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 3.9760031173917767,
+    "cos_off": 0.004776142947033131,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.149769175052643
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.00000004142757,
+    "cos_off": 1.8172974005187266e-05,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.3913355429967245
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.0144027465406626,
+    "cos_off": 3.416400891483131e-05,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.440647335847219
+   },
+   "concernet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.00000004047561,
+    "cos_off": 2.2050431405130353e-05,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.4411083340644837
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 3.0677042458849164,
+    "cos_off": 0.030013054770830196,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.6987612644831339
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     5,
+     5,
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "laws_n": 3.0
+     },
+     "104": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.13669280195074873,
+    "cos_off": 0.0038065228961770402,
+    "unconverged": 0,
+    "trainings": 18,
+    "minutes": 11.055046153068542
+   },
+   "comet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     1,
+     2,
+     3
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.15016435450449128,
+    "cos_off": 0.003975373156085024,
+    "unconverged": 0,
+    "trainings": 6,
+    "minutes": 12.091114326318104
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [
+     1,
+     2,
+     3
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2,
+       3
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.12771379848153241,
+    "cos_off": 0.005916175404311945,
+    "unconverged": 0,
+    "trainings": 6,
+    "minutes": 11.965982401371003
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     5,
+     5,
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.5,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 5,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 5,
+      "laws": [
+       1
+      ],
+      "laws_n": 1.5
+     }
+    },
+    "missing": 0.7932688623872948,
+    "cos_off": 0.004775213113751805,
+    "unconverged": 0,
+    "trainings": 18,
+    "minutes": 8.191023313999176
+   },
+   "finde-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.3371138194991583,
+    "cos_off": 0.0031850900958044106,
+    "unconverged": 0,
+    "trainings": 6,
+    "minutes": 9.218512642383576
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.4793973287715765,
+    "cos_off": 0.013547827272420555,
+    "unconverged": 0,
+    "trainings": 6,
+    "minutes": 9.003736062844593
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     0,
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 1,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 4.0,
+    "cos_off": 0.002743444567848482,
+    "unconverged": 0,
+    "trainings": 4,
+    "minutes": 1.2055700182914735
+   },
+   "deflation-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 4.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.2219126343727111
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 4.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.4149965763092041
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     5
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [
+     1,
+     2
+    ],
+    "by_seed": {
+     "102": {
+      "count": 5,
+      "laws": [
+       1,
+       2
+      ],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.64665327228619,
+    "cos_off": 0.00014079214748810839,
+    "unconverged": 4,
+    "trainings": 5,
+    "minutes": 2.6605477213859556
+   }
+  },
+  "bbm_0": {
+   "pde": "bbm",
+   "noise": 0.0,
+   "k_true": 3,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     3,
+     3,
+     3
+    ],
+    "right": 3,
+    "missing": [
+     0.0,
+     0.0,
+     4.440892098500626e-16
+    ],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "law_ranks": [],
+    "cos_off": 1.17853958343545e-10
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.0000006442920584,
+    "cos_off": 0.00019195189540983787,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.3228684147199
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 2.9973831995457907,
+    "cos_off": 0.0038274827712852233,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.0129546840985615
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.0000000298782385,
+    "cos_off": 2.4109950106136147e-05,
+    "unconverged": 3,
+    "trainings": 3,
+    "minutes": 1.2456762631734213
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.000000002315602,
+    "cos_off": 3.0162228702875174e-05,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 1.34044060309728
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 2.051536927680443,
+    "cos_off": 0.005468828377072485,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 0.5733729680379231
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.6880290410473113,
+    "cos_off": 0.016408394509622785,
+    "unconverged": 3,
+    "trainings": 15,
+    "minutes": 8.61146252155304
+   },
+   "comet-long": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.503062682891745,
+    "cos_off": 0.02085687430404779,
+    "unconverged": 0,
+    "trainings": 5,
+    "minutes": 76.38350526889165
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.3038905175779001,
+    "cos_off": 0.01862810114443228,
+    "unconverged": 0,
+    "trainings": 5,
+    "minutes": 9.60499966541926
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.27895594499250786,
+    "cos_off": 0.00519397509909004,
+    "unconverged": 0,
+    "trainings": 15,
+    "minutes": 6.285797723134359
+   },
+   "finde-long": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.38824093204391974,
+    "cos_off": 0.0072650631341605225,
+    "unconverged": 0,
+    "trainings": 5,
+    "minutes": 41.90857773224513
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.25993663269310585,
+    "cos_off": 0.005772038435071878,
+    "unconverged": 0,
+    "trainings": 5,
+    "minutes": 6.7470028638839725
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     3,
+     4,
+     3
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 2,
+    "right_fire": 2,
+    "right_seeds": [
+     102,
+     104
+    ],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 3,
+      "laws": [],
+      "laws_n": 3.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 3.0
+     },
+     "104": {
+      "count": 3,
+      "laws": [],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 0.004331205253728099,
+    "cos_off": 0.0001511124916434355,
+    "unconverged": 8,
+    "trainings": 12,
+    "minutes": 2.136055394013723
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 2.992096099902759,
+    "cos_off": 0.004226834066843542,
+    "unconverged": 3,
+    "trainings": 4,
+    "minutes": 1.0820999224980672
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 0.004906590159545088,
+    "cos_off": 0.0012435307495697336,
+    "unconverged": 2,
+    "trainings": 4,
+    "minutes": 2.1034620642662047
+   }
+  },
+  "bbm_0.001": {
+   "pde": "bbm",
+   "noise": 0.001,
+   "k_true": 3,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     3,
+     3,
+     3
+    ],
+    "right": 3,
+    "missing": [
+     5.296525107389982e-08,
+     3.903949312711319e-07,
+     1.3349783545280047e-07
+    ],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "law_ranks": [],
+    "cos_off": 9.139614718967408e-06
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.0000006292543215,
+    "cos_off": 0.0001338701385625903,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.572375603516897
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.0000000294591933,
+    "cos_off": 2.394739272753981e-05,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.2139019250869751
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.626361583507222,
+    "cos_off": 0.018267884774559266,
+    "unconverged": 2,
+    "trainings": 15,
+    "minutes": 8.667221426963806
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.2689748796969076,
+    "cos_off": 0.006121384012025015,
+    "unconverged": 0,
+    "trainings": 15,
+    "minutes": 6.48194561402003
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     4,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 3.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 1.0000054834957561,
+    "cos_off": 0.00025402779171183567,
+    "unconverged": 2,
+    "trainings": 10,
+    "minutes": 1.8228615562121073
+   }
+  },
+  "bbm_0.01": {
+   "pde": "bbm",
+   "noise": 0.01,
+   "k_true": 3,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     3,
+     3,
+     3
+    ],
+    "right": 3,
+    "missing": [
+     1.3691610294630507e-05,
+     0.00014784966599812321,
+     8.015922441639844e-05
+    ],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "law_ranks": [],
+    "cos_off": 0.00023782369528732027
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.0000002822458764,
+    "cos_off": 0.00011880317839407299,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.288817155361175
+   },
+   "conservnet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.000000873243506,
+    "cos_off": 0.00040086674501525375,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 6.902099847793579
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 2.9980437477319435,
+    "cos_off": 0.00516536701141883,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 6.917415463924408
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.000000030784536,
+    "cos_off": 2.0176041051690098e-05,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.212757647037506
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.000000002998207,
+    "cos_off": 2.6730695483900363e-05,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.3613529086112977
+   },
+   "concernet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.0000000110434835,
+    "cos_off": 1.833773418231056e-05,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.2534986019134522
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 2.0452979917716685,
+    "cos_off": 0.00780200394502687,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 0.5170723597208658
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.9022877632589963,
+    "cos_off": 0.020065808091457502,
+    "unconverged": 5,
+    "trainings": 15,
+    "minutes": 8.627552775541941
+   },
+   "comet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.41960351477880553,
+    "cos_off": 0.015120344562666888,
+    "unconverged": 0,
+    "trainings": 5,
+    "minutes": 9.657386970520019
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 2.0,
+    "null_values": 2.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.24780060708627594,
+    "cos_off": 0.020751110894867912,
+    "unconverged": 2,
+    "trainings": 5,
+    "minutes": 9.712645435333252
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     4,
+     4,
+     4
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.2595992461288248,
+    "cos_off": 0.005698646115185259,
+    "unconverged": 0,
+    "trainings": 15,
+    "minutes": 6.192268669605255
+   },
+   "finde-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.3030031905623276,
+    "cos_off": 0.006743931750109916,
+    "unconverged": 0,
+    "trainings": 5,
+    "minutes": 6.973139770825704
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 2.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 0.2721121743042425,
+    "cos_off": 0.010530024760078353,
+    "unconverged": 0,
+    "trainings": 5,
+    "minutes": 6.984976851940155
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 2.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 2.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 1.000098175183934,
+    "cos_off": 0.00036880284066713855,
+    "unconverged": 1,
+    "trainings": 9,
+    "minutes": 1.7472740451494853
+   },
+   "deflation-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 2.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 2.0
+     }
+    },
+    "missing": 1.0000528540687021,
+    "cos_off": 0.0004236564104036838,
+    "unconverged": 1,
+    "trainings": 3,
+    "minutes": 1.8310557047526042
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     4
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 4,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 2.9960076033760172,
+    "cos_off": 0.005266920515658234,
+    "unconverged": 0,
+    "trainings": 4,
+    "minutes": 1.0924875060717265
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     3
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 1,
+    "right_fire": 1,
+    "right_seeds": [
+     102
+    ],
+    "failed": [],
+    "laws": 3.0,
+    "laws_values": 3.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 3,
+      "laws": [],
+      "laws_n": 3.0
+     }
+    },
+    "missing": 0.0004433898788409607,
+    "cos_off": 0.00010042802095877066,
+    "unconverged": 1,
+    "trainings": 4,
+    "minutes": 2.1124522924423217
+   }
+  },
+  "burgers_0": {
+   "pde": "burgers",
+   "noise": 0.0,
+   "k_true": 1,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     1,
+     1
+    ],
+    "right": 3,
+    "missing": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "law_ranks": [],
+    "cos_off": 4.839972938639063e-10
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.4488238307241996e-05,
+    "cos_off": 0.0038367141914975307,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.903046731154124
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.9983627881916886,
+    "cos_off": 0.01493824288432713,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.071556464831034
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 7.94680067195408e-07,
+    "cos_off": 0.0009811968332190844,
+    "unconverged": 2,
+    "trainings": 3,
+    "minutes": 1.2041806340217591
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 7.893916232348808e-07,
+    "cos_off": 0.0015769589766409893,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 1.156393309434255
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.5286179178322088,
+    "cos_off": 0.048544250003786794,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.5946179946263631
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     2,
+     1
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 2,
+    "right_fire": 2,
+    "right_seeds": [
+     102,
+     104
+    ],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 1,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 1,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.00020646401995999542,
+    "cos_off": 0.010826744085938637,
+    "unconverged": 6,
+    "trainings": 9,
+    "minutes": 4.693763629595439
+   },
+   "comet-long": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     1
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 1,
+    "right_fire": 1,
+    "right_seeds": [
+     102
+    ],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 1,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.646559066200483e-05,
+    "cos_off": 0.0015676127821729596,
+    "unconverged": 3,
+    "trainings": 3,
+    "minutes": 41.82642121315003
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     1
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 1,
+    "right_fire": 1,
+    "right_seeds": [
+     102
+    ],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 1,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.00036025957105040307,
+    "cos_off": 0.0091728023812812,
+    "unconverged": 1,
+    "trainings": 3,
+    "minutes": 5.083500719070434
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0017156570199775012,
+    "cos_off": 0.046893337308913575,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 3.274222461382548
+   },
+   "finde-long": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.8835838334951838e-05,
+    "cos_off": 0.01845259557903764,
+    "unconverged": 2,
+    "trainings": 3,
+    "minutes": 18.932114418347677
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0015820160794338678,
+    "cos_off": 0.04451206695925072,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 3.5926769018173217
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 8.501300219343477e-08,
+    "cos_off": 0.00181657776584778,
+    "unconverged": 5,
+    "trainings": 6,
+    "minutes": 1.6993417739868164
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.9813050239237389,
+    "cos_off": 0.008795545826955766,
+    "unconverged": 0,
+    "trainings": 2,
+    "minutes": 0.6742345293362936
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 8.477209184620804e-08,
+    "cos_off": 0.0018302811886174884,
+    "unconverged": 2,
+    "trainings": 2,
+    "minutes": 1.7237905263900757
+   }
+  },
+  "burgers_0.001": {
+   "pde": "burgers",
+   "noise": 0.001,
+   "k_true": 1,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     1,
+     1
+    ],
+    "right": 3,
+    "missing": [
+     5.52730328284845e-07,
+     2.4836312371712133e-06,
+     1.8692455755475734e-07
+    ],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "law_ranks": [],
+    "cos_off": 0.0011388535035834326
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.35094450221529e-05,
+    "cos_off": 0.003974885464023416,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.410737903912862
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 7.977430526717733e-07,
+    "cos_off": 0.001027406872464378,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.1967324376106263
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0019379474395793683,
+    "cos_off": 0.02401148706386535,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 4.822227919101715
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0015999570795509621,
+    "cos_off": 0.04153261857130842,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 3.291289667288462
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     1
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 1,
+    "right_fire": 1,
+    "right_seeds": [
+     104
+    ],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 1,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 3.294061456438069e-06,
+    "cos_off": 0.002473153098911012,
+    "unconverged": 2,
+    "trainings": 6,
+    "minutes": 1.7024575352668763
+   }
+  },
+  "burgers_0.01": {
+   "pde": "burgers",
+   "noise": 0.01,
+   "k_true": 1,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     1,
+     1
+    ],
+    "right": 3,
+    "missing": [
+     0.00010348938339593827,
+     9.113447820258136e-05,
+     2.584825565316029e-05
+    ],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "law_ranks": [],
+    "cos_off": 0.019480916047360304
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.7394157417971456e-05,
+    "cos_off": 0.004660140106611747,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.468023904164633
+   },
+   "conservnet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 2.8144909032912224e-05,
+    "cos_off": 0.005017979155977294,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 6.764669064680735
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.9981729560793529,
+    "cos_off": 0.01649915303979597,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.048330922921498
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.8036488865780242e-06,
+    "cos_off": 0.0014552946148589335,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.1334317008654275
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.7962866927789811e-06,
+    "cos_off": 0.001537990517640378,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.1707213719685872
+   },
+   "concernet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.8185346676302672e-06,
+    "cos_off": 0.0015637575727799917,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.172454309463501
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.712299521151051,
+    "cos_off": 0.05235283799949367,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.5757482886314392
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.005362371180731407,
+    "cos_off": 0.03646950289186089,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 4.658528411388398
+   },
+   "comet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0022060578207409587,
+    "cos_off": 0.0877956914990671,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 5.150934684276581
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.002676070560961641,
+    "cos_off": 0.028751533203704535,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 5.146498974164327
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0003574498666714665,
+    "cos_off": 0.007921415640542447,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 3.2262065688769024
+   },
+   "finde-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0023821359033200373,
+    "cos_off": 0.022817845233706505,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 3.653479266166687
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0014154212661220411,
+    "cos_off": 0.03891492754185205,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 3.692108754316966
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     0,
+     0,
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 1.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.123571014404297
+   },
+   "deflation-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 1.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.1605634967486063
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 1.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.3820266683896383
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 8.03515641245589e-08,
+    "cos_off": 0.0021281083916384605,
+    "unconverged": 2,
+    "trainings": 2,
+    "minutes": 1.6638825813929239
+   }
+  },
+  "ks_0": {
+   "pde": "ks",
+   "noise": 0.0,
+   "k_true": 1,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     1,
+     1
+    ],
+    "right": 3,
+    "missing": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "law_ranks": [],
+    "cos_off": 1.7189979031290284e-12
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.7125471481638233e-05,
+    "cos_off": 0.0005986717005744574,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.975167357921601
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.9999956872837048,
+    "cos_off": 0.08098200133181607,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.10825974146525
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0002991359864974452,
+    "cos_off": 0.0020943721619339937,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.3083840449651083
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.10447843380737637,
+    "cos_off": 0.030983160102388017,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.3613967021306357
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.03259903330161501,
+    "cos_off": 0.02490813154810175,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.6858909567197163
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     0
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.0007419547631492551,
+    "cos_off": 0.03908061746571198,
+    "unconverged": 6,
+    "trainings": 8,
+    "minutes": 4.941683534781138
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0009479908830904438,
+    "cos_off": 0.02525564026070877,
+    "unconverged": 3,
+    "trainings": 3,
+    "minutes": 5.269154834747314
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0006339359526897348,
+    "cos_off": 0.1618925336879281,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 3.448530654112498
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.007254905012759716,
+    "cos_off": 0.5528149468048327,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 3.696124517917633
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 5.59524274690304e-08,
+    "cos_off": 0.0005174821636030841,
+    "unconverged": 5,
+    "trainings": 6,
+    "minutes": 1.8425311009089151
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.9811656916305912,
+    "cos_off": 0.08868156694727228,
+    "unconverged": 1,
+    "trainings": 2,
+    "minutes": 0.8464255531628927
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 5.5139030674666856e-08,
+    "cos_off": 0.0013389452485675622,
+    "unconverged": 1,
+    "trainings": 2,
+    "minutes": 1.8108946204185485
+   }
+  },
+  "ks_0.001": {
+   "pde": "ks",
+   "noise": 0.001,
+   "k_true": 1,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     1,
+     1
+    ],
+    "right": 3,
+    "missing": [
+     0.00022225623031246755,
+     2.472894513788626e-05,
+     0.00024226180342551418
+    ],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "law_ranks": [],
+    "cos_off": 0.010626061664881713
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.3913537266097009e-05,
+    "cos_off": 0.0006243147214168267,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.544104973475139
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.00037532274866058923,
+    "cos_off": 0.0028766499746924615,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.3405267000198364
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0004806656765407591,
+    "cos_off": 0.040953049785398085,
+    "unconverged": 6,
+    "trainings": 9,
+    "minutes": 5.031017216046651
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.012978820957251003,
+    "cos_off": 0.1148180106097349,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 3.4534907579421996
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103,
+     104
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.5584948778735175e-06,
+    "cos_off": 0.0010682976541990955,
+    "unconverged": 2,
+    "trainings": 6,
+    "minutes": 1.8667646050453186
+   }
+  },
+  "ks_0.01": {
+   "pde": "ks",
+   "noise": 0.01,
+   "k_true": 1,
+   "pencil": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     1,
+     1,
+     1
+    ],
+    "right": 3,
+    "missing": [
+     0.011822285056108106,
+     0.15208603983049784,
+     0.07616621830987269
+    ],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "law_ranks": [],
+    "cos_off": 0.056458767943367044
+   },
+   "conservnet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.1294895779889735e-05,
+    "cos_off": 0.0005708783944003571,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 6.498017275333405
+   },
+   "conservnet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.821223965176033e-05,
+    "cos_off": 0.0006345278153560608,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 6.9288735349973045
+   },
+   "conservnet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.9999709126806242,
+    "cos_off": 0.09804574799221871,
+    "unconverged": 1,
+    "trainings": 1,
+    "minutes": 7.456525826454163
+   },
+   "concernet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     null,
+     null,
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     },
+     "104": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.00013040381205470242,
+    "cos_off": 0.0017123555561271023,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 1.3478704849878946
+   },
+   "concernet-Kktrue": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0015114414808868326,
+    "cos_off": 0.0036142773491173114,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.423010778427124
+   },
+   "concernet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0008650628621085232,
+    "cos_off": 0.002890901987821777,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.387823232014974
+   },
+   "concernet-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     null
+    ],
+    "can_fire": [],
+    "right": null,
+    "right_fire": null,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": null,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.037899387964904385,
+    "cos_off": 0.02012576984571305,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.7861019055048625
+   },
+   "comet": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.031356439895072696,
+    "cos_off": 0.4436712915693583,
+    "unconverged": 2,
+    "trainings": 9,
+    "minutes": 4.828977207342784
+   },
+   "comet-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.001628496745582464,
+    "cos_off": 0.019741592891317945,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 5.305628454685211
+   },
+   "comet-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.042467410719195575,
+    "cos_off": 0.41830359885075713,
+    "unconverged": 1,
+    "trainings": 3,
+    "minutes": 5.546152671178182
+   },
+   "finde": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     2,
+     2,
+     2
+    ],
+    "can_fire": [
+     102,
+     103
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.01622636689850787,
+    "cos_off": 0.14898814869719706,
+    "unconverged": 0,
+    "trainings": 9,
+    "minutes": 3.4424612283706666
+   },
+   "finde-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 0.0021180983866223024,
+    "cos_off": 0.13499240279380345,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 3.9187441229820252
+   },
+   "finde-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 0.0219368485885007,
+    "cos_off": 0.08385396009494112,
+    "unconverged": 0,
+    "trainings": 3,
+    "minutes": 3.7314688920974732
+   },
+   "deflation": {
+    "seeds": [
+     102,
+     103,
+     104
+    ],
+    "counts": [
+     0,
+     0,
+     2
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "103": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     },
+     "104": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 1.0,
+    "cos_off": 0.007845931695264721,
+    "unconverged": 0,
+    "trainings": 4,
+    "minutes": 1.326313062508901
+   },
+   "deflation-lowpass": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 1.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 1.2819023251533508
+   },
+   "deflation-mlp": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     0
+    ],
+    "can_fire": [],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 0.0,
+    "laws_values": 0.0,
+    "null_laws": 0.0,
+    "null_values": 0.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 0,
+      "laws": [],
+      "laws_n": 0.0
+     }
+    },
+    "missing": 1.0,
+    "cos_off": null,
+    "unconverged": 0,
+    "trainings": 1,
+    "minutes": 0.5912780364354452
+   },
+   "deflation-ut-equation": {
+    "seeds": [
+     102
+    ],
+    "counts": [
+     2
+    ],
+    "can_fire": [
+     102
+    ],
+    "right": 0,
+    "right_fire": 0,
+    "right_seeds": [],
+    "failed": [],
+    "laws": 1.0,
+    "laws_values": 1.0,
+    "null_laws": 1.0,
+    "null_values": 1.0,
+    "law_ranks": [],
+    "by_seed": {
+     "102": {
+      "count": 2,
+      "laws": [],
+      "laws_n": 1.0
+     }
+    },
+    "missing": 5.6773751477834367e-08,
+    "cos_off": 0.002195651279451553,
+    "unconverged": 1,
+    "trainings": 2,
+    "minutes": 1.8241586526234945
+   }
+  }
+ },
+ "verdicts": {
+  "NB1": {
+   "verdict": "MET",
+   "detail": "pencil clean: right 15/15 (15 registered), largest missing 2.6e-13"
+  },
+  "NB2": {
+   "verdict": "MET",
+   "detail": "22 comparisons on BBM, Burgers, KS where the rule can fire"
+  },
+  "NB3": {
+   "verdict": "NOT MET",
+   "detail": "10 baseline cells (gradient shares, clean; KdV ranks 8-14, BO ranks 3-4); kdv comet identifies rank(s) [8]; bo comet identifies rank(s) [3]"
+  },
+  "NB4": {
+   "verdict": "NOT MET",
+   "detail": "9 cells (clean BBM, Burgers, KS); bbm deflation right on 2; burgers comet right on 2"
+  },
+  "ND1": {
+   "verdict": "NOT MET",
+   "detail": "2 long-budget runs on clean KdV; comet seed 102 identifies KdV rank(s) [8]"
+  },
+  "ND2": {
+   "verdict": "NOT MET",
+   "detail": "4 long-budget runs on clean BBM and Burgers; burgers comet seed 102 counts right (1)"
+  },
+  "budget check": {
+   "verdict": "budget-limited: comet",
+   "detail": "6 paired runs; comet: kdv seed 102: count 8 -> 8, laws 4 -> 3, ranks [2, 4, 6, 8] -> [2, 4, 6, 8]; bbm seed 102: count 4 -> 4, laws 1 -> 0, ranks [] -> []"
+  }
+ }
+}

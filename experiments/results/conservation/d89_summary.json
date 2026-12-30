@@ -1,0 +1,67 @@
+{
+ "verdicts": {
+  "DH0": {
+   "text": "references: one cosymmetry per level (bo 0-4, fkdv 0, 1.5, 3, bob 0); bo one symmetry per level 2-5",
+   "met": true,
+   "detail": {
+    "bo": "10/10",
+    "fkdv": "10/10",
+    "bob": "10/10"
+   }
+  },
+  "DH1": {
+   "text": "multipliers: own count = reference count = theory at the theory's weights; missing < 1e-6; Helmholtz < 1e-6",
+   "met": false,
+   "detail": {
+    "bo": "10/10",
+    "fkdv": "8/10",
+    "bob": "10/10"
+   }
+  },
+  "DH2": {
+   "text": "symmetries: bo r* 4 with w5 exact and missing < 0.05; bob r* 2 with w4, w5 approximate; fkdv r* 2",
+   "met": false,
+   "detail": {
+    "bo": "8/10",
+    "bob": "10/10",
+    "fkdv": "10/10"
+   }
+  },
+  "DH3": {
+   "text": "Noether shares >= 1 - 1e-9 (bo weights 1-4, fkdv 1.5, 3) and the constant a Casimir",
+   "met": false,
+   "detail": {
+    "bo": "8/10",
+    "fkdv": "10/10"
+   }
+  },
+  "DH4": {
+   "text": "weight-1 operator D_x: other coefficients < 1e-4 (bo), 1e-6 (fkdv); next eigenvalue > 1e-2",
+   "met": false,
+   "detail": {
+    "bo": "8/10",
+    "fkdv": "8/10"
+   }
+  },
+  "DH5": {
+   "text": "bo's fifth density: exact by refinement (refined <= 1e-10), rate < 1e-8; its local part > 1e-6",
+   "met": true,
+   "detail": {
+    "bo": "10/10"
+   }
+  }
+ },
+ "missing": [],
+ "seeds": [
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131
+ ]
+}

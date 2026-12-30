@@ -1,0 +1,74 @@
+{
+ "config": {
+  "what": "eval",
+  "aug": "obs",
+  "seed": 44,
+  "seeds": "42,43,44",
+  "runs": "/content/drive/MyDrive/fins_runs/results/tracer/consequence",
+  "cache": "/content/tracer_cache",
+  "device": null,
+  "tag": "",
+  "kappa": 0.05,
+  "D": 0.05,
+  "w": 4,
+  "n_traj": 1024,
+  "n_test": 32,
+  "width": 32,
+  "modes": 40,
+  "layers": 4,
+  "steps": 10000,
+  "batch": 32,
+  "lr": 0.001,
+  "log_every": 500,
+  "ckpt_every": 1000,
+  "n": 128,
+  "L": 16.0,
+  "score": 4.5,
+  "nt": 51,
+  "dt": 0.05,
+  "nsub": 2,
+  "K": 8,
+  "fp64": true,
+  "threads": 0,
+  "save": "/content/drive/MyDrive/fins_runs/results/tracer79_runs/conseq_obs_s44"
+ },
+ "dtype": "torch.float64",
+ "errors": {
+  "indist": {
+   "one": 0.0034002137461191574,
+   "K": 0.010329289245568573
+  },
+  "blob": {
+   "one": 0.0034469074314876194,
+   "K": 0.010391707832602829
+  },
+  "tilt": {
+   "one": 0.003216280396262468,
+   "K": 0.009456504582974163
+  }
+ },
+ "affine": {
+  "3,0": {
+   "one": 0.003734657628580569,
+   "K": 0.01117439251040913
+  },
+  "0.3,0": {
+   "one": 0.0040099511992649035,
+   "K": 0.011390549942656899
+  },
+  "1,1": {
+   "one": 0.003411270267487352,
+   "K": 0.010398947973658607
+  },
+  "2,-1": {
+   "one": 0.0035710493806986425,
+   "K": 0.010693243242143127
+  }
+ },
+ "commute": {
+  "rotation 90": 0.0017986561680363102,
+  "rotation 30": 0.0015579594432566712,
+  "rotation 2": 0.0004611083255194577
+ },
+ "seconds": 102.61798000335693
+}

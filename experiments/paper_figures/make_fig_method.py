@@ -84,7 +84,7 @@ def main():
                 arrowprops=dict(arrowstyle="<->", color=fs.SECOND, lw=0.6, shrinkA=0, shrinkB=0))
     ax.text(K + 0.9, np.sqrt(lam[K] * lam[K - 1]), f"gap ×{lam[K] / lam[K - 1]:.0f}", fontsize=6, color=fs.INK,
             va="center")
-    ax.text(K + 0.9, lam[K - 1] / 6, "algebra, $k=4$", fontsize=6, color=fs.INK, ha="left", va="center")
+    ax.text(K + 0.9, lam[K - 1] / 6, "algebra, $k_B=4$", fontsize=6, color=fs.INK, ha="left", va="center")
     fs.tidy(ax)
     fig.text(0.585, 0.97, "(b)", fontsize=7, color=fs.INK, va="top", fontweight="bold")
     fig.text(0.81, 0.97, r"$Nc=\lambda Dc$ over the class, learned stepper", fontsize=6.5, color=fs.SECOND,

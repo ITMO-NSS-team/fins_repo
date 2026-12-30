@@ -1,0 +1,292 @@
+[
+ {
+  "seed": 42,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 5.472850799560547
+ },
+ {
+  "seed": 43,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 5.571733713150024
+ },
+ {
+  "seed": 44,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 5.425082445144653
+ },
+ {
+  "seed": 45,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 5.192570209503174
+ },
+ {
+  "seed": 46,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 5.4144861698150635
+ },
+ {
+  "seed": 47,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 7.972653150558472
+ },
+ {
+  "seed": 48,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 8.502764463424683
+ },
+ {
+  "seed": 49,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 8.188875675201416
+ },
+ {
+  "seed": 50,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 8.393698930740356
+ },
+ {
+  "seed": 51,
+  "dim": 8,
+  "projectable": 8,
+  "vertical": 3,
+  "proj": 5,
+  "decay": 5,
+  "kept": [
+   "d_x",
+   "d_y",
+   "d_t",
+   "S",
+   "d_psi",
+   "t d_psi",
+   "t^2 d_psi",
+   "c d_c"
+  ],
+  "basis": [
+   "d_x",
+   "x d_x + y d_y + 2*t d_t",
+   "d_y",
+   "d_t",
+   "d_psi",
+   "t d_psi",
+   "t**2 d_psi",
+   "c d_c"
+  ],
+  "seconds": 8.502972841262817
+ }
+]
